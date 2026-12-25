@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <rect width="120" height="120" rx="28" fill="#1B3B2B"/>
+  <circle cx="60" cy="60" r="46" stroke="#D4A853" stroke-opacity="0.4" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="41" stroke="#D4A853" stroke-opacity="0.7" stroke-width="1"/>
+  <!-- Mortar -->
+  <path d="M35 67 C35 84 46 92 60 92 C74 92 85 84 85 67 Z" fill="#D4A853"/>
+  <rect x="32" y="63" width="56" height="6" rx="3" fill="#ECCF8A"/>
+  <rect x="49" y="90" width="22" height="5" rx="2.5" fill="#D4A853"/>
+  <!-- Stem -->
+  <path d="M60 63 V31" stroke="#ECCF8A" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Center Leaf -->
+  <path d="M60 49 C51 43 51 31 60 24 C69 31 69 43 60 49 Z" fill="#ECCF8A"/>
+  <!-- Left Leaf -->
+  <path d="M58 58 C46 57 38 49 36 39 C47 40 55 48 58 58 Z" fill="#D4A853"/>
+  <!-- Right Leaf -->
+  <path d="M62 58 C74 57 82 49 84 39 C73 40 65 48 62 58 Z" fill="#D4A853"/>
+  <!-- Seed dots -->
+  <circle cx="60" cy="18" r="2.2" fill="#F9F4EA"/>
+  <circle cx="46" cy="24" r="1.6" fill="#F9F4EA"/>
+  <circle cx="74" cy="24" r="1.6" fill="#F9F4EA"/>
+</svg>

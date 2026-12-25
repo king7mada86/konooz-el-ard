@@ -1,0 +1,23 @@
+{
+  "appId": "com.kunuzalard.store",
+  "appName": "عطارة كنوز الأرض",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#1B3B2B"
+  },
+  "ios": {
+    "backgroundColor": "#1B3B2B",
+    "contentInset": "always"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1800,
+      "backgroundColor": "#1B3B2B",
+      "showSpinner": false
+    }
+  }
+}

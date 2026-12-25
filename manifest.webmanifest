@@ -1,0 +1,50 @@
+{
+  "name": "عطارة كنوز الأرض - متجر الطبيعة والأعشاب",
+  "short_name": "كنوز الأرض",
+  "description": "أجود البهارات والأعشاب الطبية والزيوت الطبيعية وعسل النحل الخام والمكسرات — توصيل لجميع محافظات مصر.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF7F0",
+  "theme_color": "#1B3B2B",
+  "categories": ["shopping", "food", "lifestyle", "health"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "المتجر",
+      "short_name": "المتجر",
+      "description": "تصفح جميع منتجات عطارة كنوز الأرض",
+      "url": "./index.html#shop",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "تتبع الطلب",
+      "short_name": "طلباتي",
+      "description": "تتبع حالة طلبك الحالي",
+      "url": "./index.html#track",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

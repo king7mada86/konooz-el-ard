@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>عطارة كنوز الأرض | بهارات، أعشاب طبية، زيوت طبيعية وعسل خام</title>
+  <meta name="description" content="عطارة كنوز الأرض — متجرك وتطبيقك المتخصص في أجود البهارات المطحونة طازجاً، الأعشاب الطبية العضوية، الزيوت المعصورة على البارد، العسل الجبلي الخام والمكسرات الفاخرة مع توصيل لجميع محافظات مصر." />
+  <meta name="theme-color" content="#1B3B2B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="كنوز الأرض" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- الخطوط العربية من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- شريط الإعلانات العلوي -->
+  <div class="announcement-bar">
+    شحن مجاني لجميع الطلبات فوق <strong>500 ج.م</strong> • احصل على خصم 10% بكود
+    <button type="button" class="coupon-copy" id="copyTopCoupon" title="اضغط للنسخ والتفعيل">KUNUZ10</button>
+    • توصيل سريع لكل محافظات مصر
+  </div>
+
+  <!-- الهيدر الرئيسي -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="عطارة كنوز الأرض">
+        <div class="brand-mark">
+          <img src="assets/icons/favicon.svg" alt="شعار عطارة كنوز الأرض" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">خيرات الطبيعة بين يديك</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#home" class="nav-link active">الرئيسية</a>
+        <a href="#categories" class="nav-link">الأقسام</a>
+        <a href="#shop" class="nav-link">المتجر</a>
+        <a href="#recipes" class="nav-link">دليل الأعشاب</a>
+        <a href="#mobile-app" class="nav-link">التطبيق</a>
+        <a href="#track" class="nav-link">تتبع طلبك</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openSearchIconBtn" aria-label="البحث عن منتج">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="openWishBtn" aria-label="قائمة المفضلة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge-count hidden" id="wishBadge">0</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="سلة التسوق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-label">السلة</span>
+          <span class="badge-inline hidden" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم الافتتاحي (Hero) -->
+    <section class="hero" id="home">
+      <img src="assets/images/hero-apothecary.jpg" alt="بهارات وأعشاب وزيوت طبيعية من عطارة كنوز الأرض" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-eyebrow">الأصالة المصرية والنقاء المضمون</div>
+        <h1 class="hero-title">كنوز الأرض من قلب الطبيعة إلى بيتك</h1>
+        <p class="hero-desc">
+          منتجات منتقاة بعناية من أفضل المزارع المصرية والعالمية: بهارات تُطحن طازجة يومياً، أعشاب طبية عضوية، زيوت معصورة على البارد، وعسل نحل جبلي خام يأتيك حيثما كنت.
+        </p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-gold" id="heroShopCta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            تسوّق الآن
+          </a>
+          <button type="button" class="btn btn-glass js-install-app" id="heroInstallCta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="2" width="12" height="20" rx="3" />
+              <path d="M12 18h.01" />
+            </svg>
+            تثبيت تطبيق كنوز الأرض
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <strong>+120</strong>
+            منتج طبيعي وأصلي
+          </div>
+          <div class="hero-meta-item">
+            <strong>100%</strong>
+            خام بدون إضافات أو ألوان
+          </div>
+          <div class="hero-meta-item">
+            <strong>27 محافظة</strong>
+            توصيل سريع وآمن لباب البيت
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط المميزات والثقة -->
+    <section class="trust-strip" aria-label="مميزاتنا">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <h3>جودة ونقاء مضمون</h3>
+            <p>فحص دقيق قبل التعبئة وضمان استرجاع كامل</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <div>
+            <h3>طحن وعصر طازج يومياً</h3>
+            <p>للاحتفاظ بكامل الزيوت الطيارة والنكهة الأصلية</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13" rx="2" />
+              <path d="m16 8 4 0 3 3v5h-7V8Z" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+          </div>
+          <div>
+            <h3>توصيل لكل محافظات مصر</h3>
+            <p>خلال 24 – 72 ساعة مع إمكانية الدفع عند الاستلام</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
+            </svg>
+          </div>
+          <div>
+            <h3>استشارات عطارة مجانية</h3>
+            <p>خبراؤنا جاهزون لمساعدتك في اختيار الخلطة المناسبة</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- أقسام المتجر -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">تصفح حسب احتياجك</span>
+            <h2 class="section-title">أقسام عطارة كنوز الأرض</h2>
+          </div>
+          <a href="#shop" class="btn btn-outline btn-sm">عرض جميع المنتجات</a>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- المتجر والمنتجات -->
+    <section class="section section-alt" id="shop">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">اختر الوزن أو الحجم المناسب لك</span>
+            <h2 class="section-title">منتجاتنا المختارة بعناية</h2>
+            <p class="section-desc">اضغط على أي منتج لمعرفة فوائده ومصدره وطريقة الاستخدام المثلى.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-pills" id="categoryPills" role="tablist" aria-label="تصفية الأقسام"></div>
+          <div class="search-sort-group">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input type="search" id="searchInput" placeholder="ابحث عن زعفران، عسل، زيت..." aria-label="البحث في المنتجات" />
+            </div>
+            <select id="sortSelect" class="sort-select" aria-label="ترتيب المنتجات">
+              <option value="featured">الأكثر مبيعاً</option>
+              <option value="rating">الأعلى تقييماً</option>
+              <option value="price-asc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc">السعر: من الأعلى للأقل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-summary" id="resultsSummary"></div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- عرض البوكس الحصري -->
+    <section class="bundle-section">
+      <div class="container">
+        <div class="bundle-card">
+          <div class="bundle-content">
+            <span class="bundle-kicker">عرض لفترة محدودة</span>
+            <h2 class="bundle-title">صندوق كنوز الأرض للعناية والمناعة</h2>
+            <p class="bundle-desc">جمعنا لك أشهر أربعة منتجات طبيعية لدينا في صندوق واحد أنيق مثالي لبيتك أو كهدية صحية راقية.</p>
+            <ul class="bundle-list">
+              <li>عسل سدر جبلي خام 250 جم</li>
+              <li>زيت حبة البركة عصرة أولى 60 مل</li>
+              <li>خلطة المشروب الذهبي 150 جم</li>
+              <li>كركديه أسواني كامل 250 جم</li>
+            </ul>
+            <div class="bundle-price-row">
+              <span class="bundle-new-price">499 ج.م</span>
+              <span class="bundle-old-price">625 ج.م</span>
+              <span class="bundle-save">وفّر 126 ج.م</span>
+            </div>
+            <div>
+              <button type="button" class="btn btn-gold" id="addBundleBtn">أضف الصندوق للسلة الآن</button>
+            </div>
+          </div>
+          <div class="bundle-media">
+            <img src="assets/images/hero-apothecary.jpg" alt="صندوق كنوز الأرض للعناية والمناعة" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- دليل العطارة والوصفات -->
+    <section class="section" id="recipes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">حكمة الطبيعة وتقاليدها</span>
+            <h2 class="section-title">دليل الأعشاب والوصفات الطبيعية</h2>
+            <p class="section-desc">طرق التحضير الصحيحة لتحقيق أقصى فائدة من كل عشبة وزيت وتابل في مطبخك.</p>
+          </div>
+        </div>
+        <div class="recipes-grid" id="recipesGrid"></div>
+      </div>
+    </section>
+
+    <!-- قسم تطبيق الموبايل -->
+    <section class="section section-alt" id="mobile-app">
+      <div class="container app-showcase">
+        <div>
+          <span class="section-kicker">تجربة تسوق أسرع على هاتفك</span>
+          <h2 class="section-title">تطبيق «عطارة كنوز الأرض» في جيبك</h2>
+          <p class="section-desc">
+            نفس الهوية وجودة المنتجات داخل تطبيق موبايل سريع وخفيف يعمل على Android و iPhone مباشرة كتطبيق ويب تقدمي (PWA)، كما أن المشروع جاهز بالكامل للتصدير كتطبيق أصلي عبر Capacitor.
+          </p>
+
+          <div class="app-features">
+            <div class="app-feat">
+              <h4>تثبيت فوري بدون مساحة</h4>
+              <p>يُضاف إلى شاشتك الرئيسية بأيقونة كنوز الأرض ويفتح بملء الشاشة.</p>
+            </div>
+            <div class="app-feat">
+              <h4>يعمل حتى مع ضعف الإنترنت</h4>
+              <p>يحفظ الصور والأقسام لتصفح سريع في أي مكان وزمان.</p>
+            </div>
+            <div class="app-feat">
+              <h4>عروض وكوبونات حصرية</h4>
+              <p>استخدم الكود WELCOME15 لخصم 15% على طلبك الأول من التطبيق.</p>
+            </div>
+            <div class="app-feat">
+              <h4>إعادة الطلب وتتبع لحظي</h4>
+              <p>راقب حالة طلبك من الطحن والتجهيز حتى وصوله إلى باب منزلك.</p>
+            </div>
+          </div>
+
+          <div class="app-buttons">
+            <button type="button" class="btn btn-primary js-install-app" id="appSectionInstallBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              تثبيت التطبيق الآن
+            </button>
+            <button type="button" class="btn btn-outline" data-close-ignore onclick="document.getElementById('track').scrollIntoView({behavior:'smooth'})">
+              جرّب تتبع الطلبات
+            </button>
+          </div>
+          <p class="store-note">متوافق مع أجهزة Android و iPhone وجميع المتصفحات الحديثة.</p>
+        </div>
+
+        <div class="phone-wrapper">
+          <div class="phone-frame" aria-label="معاينة تفاعلية لتطبيق عطارة كنوز الأرض">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <div>
+                  <div class="phone-topbar-title">عطارة كنوز الأرض</div>
+                  <div class="phone-topbar-sub">توصيل طازج لباب البيت</div>
+                </div>
+                <img src="assets/icons/favicon.svg" alt="" style="width:30px; height:30px; border-radius:8px;" />
+              </div>
+              <div class="phone-body" id="phoneScreenBody"></div>
+              <div class="phone-tabbar">
+                <button type="button" class="phone-tab active" data-ptab="home">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  الرئيسية
+                </button>
+                <button type="button" class="phone-tab" data-ptab="cats">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  الأقسام
+                </button>
+                <button type="button" class="phone-tab" data-ptab="offers">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                  العروض
+                </button>
+                <button type="button" class="phone-tab" data-ptab="orders">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+                  طلباتي
+                </button>
+              </div>
+            </div>
+          </div>
+          <span class="phone-caption">اضغط على التبويبات بالأسفل لتجربة شاشة التطبيق</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- تتبع الطلب -->
+    <section class="section" id="track">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">متابعة شحنتك خطوة بخطوة</span>
+            <h2 class="section-title">تتبع طلبك</h2>
+          </div>
+        </div>
+
+        <div class="tracking-box">
+          <form class="tracking-search-row" id="trackingForm">
+            <input type="text" id="trackingInput" placeholder="أدخل رقم الطلب مثال: KE-1042" value="KE-1042" aria-label="رقم الطلب" />
+            <button type="submit" class="btn btn-primary">تتبع الآن</button>
+          </form>
+          <div class="recent-orders-chips" id="recentOrdersChips"></div>
+          <div class="tracking-result" id="trackingResult"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-link">
+          <div class="brand-mark">
+            <img src="assets/icons/favicon.svg" alt="شعار عطارة كنوز الأرض" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">عطارة كنوز الأرض</span>
+            <span class="brand-sub">خيرات الطبيعة بين يديك</span>
+          </div>
+        </a>
+        <p>متخصصون في أجود البهارات والأعشاب الطبية والزيوت المعصورة على البارد وعسل النحل الجبلي الخام. نختار لك كل حبة بعناية لنضمن لك الطعم الأصيل والجودة التي تليق ببيتك.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul class="footer-links">
+          <li><a href="#categories">الأقسام</a></li>
+          <li><a href="#shop">المتجر</a></li>
+          <li><a href="#recipes">دليل الأعشاب والوصفات</a></li>
+          <li><a href="#mobile-app">تطبيق الهاتف</a></li>
+          <li><a href="#track">تتبع طلبك</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>خدمة العملاء</h4>
+        <ul class="footer-links">
+          <li><span>الشحن لجميع محافظات مصر</span></li>
+          <li><span>الدفع عند الاستلام / فودافون كاش</span></li>
+          <li><span>إنستاباي / بطاقة بنكية</span></li>
+          <li><span>استبدال وضمان نقاء كامل</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul class="footer-links">
+          <li><span>📍 شارع المعز لدين الله، القاهرة</span></li>
+          <li><span>📞 0100 000 0000 (واتساب وخدمة عملاء)</span></li>
+          <li><span>✉️ info@kunuzalard.eg</span></li>
+          <li><span>🕐 يومياً من 10 صباحاً حتى 11 مساءً</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <span>موقع وتطبيق متجر إلكتروني متكامل (PWA)</span>
+    </div>
+  </footer>
+
+  <!-- شريط التنقل السفلي للتطبيق على الموبايل -->
+  <nav class="mobile-bottom-nav" aria-label="تنقل التطبيق">
+    <a href="#home" class="mobile-nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>الرئيسية</span>
+    </a>
+    <a href="#categories" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>الأقسام</span>
+    </a>
+    <button type="button" class="mobile-nav-item" id="mobileCartBtn" aria-label="السلة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="mobile-nav-badge hidden" id="mobileCartBadge">0</span>
+      <span>السلة</span>
+    </button>
+    <a href="#track" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+      <span>طلباتي</span>
+    </a>
+    <a href="#mobile-app" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+      <span>التطبيق</span>
+    </a>
+  </nav>
+
+  <!-- الخلفية المظللة والأدراج والنوافذ -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- درج السلة -->
+  <aside class="drawer" id="cartDrawer" aria-label="سلة التسوق">
+    <div class="drawer-header">
+      <h3>سلة التسوق</h3>
+      <button type="button" class="close-btn" data-close aria-label="إغلاق">×</button>
+    </div>
+    <div class="shipping-progress" id="shippingProgress"></div>
+    <div class="drawer-body" id="cartDrawerBody"></div>
+    <div class="drawer-footer" id="cartDrawerFooter"></div>
+  </aside>
+
+  <!-- درج المفضلة -->
+  <aside class="drawer" id="wishDrawer" aria-label="قائمة المفضلة">
+    <div class="drawer-header">
+      <h3>المفضلة</h3>
+      <button type="button" class="close-btn" data-close aria-label="إغلاق">×</button>
+    </div>
+    <div class="drawer-body" id="wishDrawerBody"></div>
+  </aside>
+
+  <!-- نافذة تفاصيل المنتج -->
+  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
+    <div class="modal-header">
+      <h3 id="quickViewTitle">تفاصيل المنتج</h3>
+      <button type="button" class="close-btn" data-close aria-label="إغلاق">×</button>
+    </div>
+    <div class="modal-body" id="quickViewBody"></div>
+  </div>
+
+  <!-- نافذة الوصفة -->
+  <div class="modal" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="recipeModalTitle">
+    <div class="modal-header">
+      <h3 id="recipeModalTitle">الوصفة</h3>
+      <button type="button" class="close-btn" data-close aria-label="إغلاق">×</button>
+    </div>
+    <div class="modal-body" id="recipeModalBody"></div>
+  </div>
+
+  <!-- نافذة إتمام الطلب -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-header">
+      <h3 id="checkoutTitle">إتمام الطلب</h3>
+      <button type="button" class="close-btn" data-close aria-label="إغلاق">×</button>
+    </div>
+    <div class="modal-body" id="checkoutBody"></div>
+  </div>
+
+  <!-- نافذة دليل تثبيت التطبيق -->
+  <div class="modal" id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle" style="max-width:520px;">
+    <div class="modal-header">
+      <h3 id="installGuideTitle">تثبيت تطبيق عطارة كنوز الأرض</h3>
+      <button type="button" class="close-btn" data-close aria-label="إغلاق">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--ink-secondary); margin-bottom:1rem; font-size:0.94rem;">
+        يمكنك تثبيت الموقع مباشرة كتطبيق على شاشة هاتفك بدون الحاجة لمتجر التطبيقات:
+      </p>
+      <div style="background:var(--bg-ivory); border:1px solid var(--border); border-radius:14px; padding:1rem; margin-bottom:0.85rem;">
+        <strong style="color:var(--emerald); display:block; margin-bottom:0.3rem;">📱 على هواتف Android (Chrome)</strong>
+        <p style="font-size:0.88rem; color:var(--ink-muted);">اضغط على قائمة المتصفح (⋮) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+      </div>
+      <div style="background:var(--bg-ivory); border:1px solid var(--border); border-radius:14px; padding:1rem; margin-bottom:1.15rem;">
+        <strong style="color:var(--emerald); display:block; margin-bottom:0.3rem;">🍎 على هواتف iPhone (Safari)</strong>
+        <p style="font-size:0.88rem; color:var(--ink-muted);">اضغط على أيقونة المشاركة (Share) أسفل الشاشة ثم اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" data-close>حسناً، فهمت</button>
+    </div>
+  </div>
+
+  <!-- الإشعارات -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
