@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kunuz-al-ard-v2';
+const CACHE_NAME = 'kunuz-al-ard-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,9 @@ const CORE_ASSETS = [
   './js/data.js',
   './js/app.js',
   './manifest.webmanifest',
-  './assets/icons/favicon.svg',
+  './assets/icons/favicon-64.png',
+  './assets/icons/logo.jpg',
+  './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/images/hero-apothecary.jpg',

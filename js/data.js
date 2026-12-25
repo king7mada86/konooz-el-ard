@@ -4,17 +4,18 @@
 
 const STORE_CONFIG = {
   brandName: 'عطارة كنوز الأرض',
-  tagline: 'أصالة الطبيعة المصرية بين يديك',
+  tagline: 'من أرضنا .. لطبقك',
   currency: 'ج.م',
   freeShippingThreshold: 500,
   coupons: {
     KUNUZ10: { discountPercent: 10, label: 'خصم 10% بمناسبة إطلاق المتجر والتطبيق' },
     WELCOME15: { discountPercent: 15, label: 'خصم 15% لأول طلب عبر التطبيق' },
   },
-  whatsappPhone: '201000000000', // استبدله برقم واتساب المتجر الفعلي
-  displayPhone: '0100 000 0000',
-  email: 'info@kunuzalard.eg',
-  address: 'شارع المعز لدين الله، القاهرة، مصر',
+  whatsappPhone: '201115988939',
+  displayWhatsapp: '01115988939',
+  displayPhone: '01009552444',
+  email: 'hamadan457@gmail.com',
+  address: 'أسوان مركز ادفو الكلح شرق نجع الشهيد صلاح نصر',
 };
 
 const CATEGORIES = [
