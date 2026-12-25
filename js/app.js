@@ -1069,6 +1069,26 @@
       showTrackingResult(document.getElementById('trackingInput')?.value);
     });
 
+    // طلبات الجملة للمطاعم والمحلات عبر واتساب
+    document.getElementById('wholesaleForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('wsName').value.trim();
+      const business = document.getElementById('wsBusiness').value.trim();
+      const gov = document.getElementById('wsGov').value.trim();
+      const phone = document.getElementById('wsPhone').value.trim();
+      const items = document.getElementById('wsItems').value.trim();
+      const msg = encodeURIComponent(
+        `مرحباً عطارة كنوز الأرض — طلب عرض سعر جملة:\n` +
+        `• الاسم: ${name}\n` +
+        `• المطعم/المحل: ${business}\n` +
+        `• المحافظة: ${gov}\n` +
+        `• الهاتف: ${phone}\n` +
+        `• الأصناف والكميات: ${items}`
+      );
+      showToast('جاري فتح واتساب لإرسال طلب الجملة...');
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappPhone}?text=${msg}`, '_blank', 'noopener');
+    });
+
     // تبويبات محاكي الهاتف
     document.querySelectorAll('.phone-tab').forEach((tab) => {
       tab.addEventListener('click', () => {

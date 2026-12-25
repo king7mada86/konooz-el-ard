@@ -52,6 +52,7 @@
         <a href="#home" class="nav-link active">الرئيسية</a>
         <a href="#categories" class="nav-link">الأقسام</a>
         <a href="#shop" class="nav-link">المتجر</a>
+        <a href="#wholesale" class="nav-link">الجملة</a>
         <a href="#recipes" class="nav-link">دليل الأعشاب</a>
         <a href="#mobile-app" class="nav-link">التطبيق</a>
         <a href="#track" class="nav-link">تتبع طلبك</a>
@@ -277,8 +278,70 @@
             <h2 class="section-title">دليل الأعشاب والوصفات الطبيعية</h2>
             <p class="section-desc">طرق التحضير الصحيحة لتحقيق أقصى فائدة من كل عشبة وزيت وتابل في مطبخك.</p>
           </div>
+          <a href="articles/index.html" class="btn btn-outline btn-sm">تصفح جميع المقالات</a>
         </div>
         <div class="recipes-grid" id="recipesGrid"></div>
+      </div>
+    </section>
+
+    <!-- قسم طلبات الجملة للمطاعم والمحلات -->
+    <section class="section" id="wholesale" style="padding-top:0;">
+      <div class="container">
+        <div class="wholesale-card">
+          <div>
+            <span class="section-kicker">توريدات تجارية مباشرة من أسوان</span>
+            <h2 class="section-title">طلبات الجملة للمطاعم والكافيهات والمحلات</h2>
+            <p class="section-desc">نوفر لك جميع أنواع البهارات، الكركديه الأسواني، الأعشاب الطبيعية، العسل الخام، والخلطات الخاصة بأوزان كبيرة وأسعار جملة تنافسية مع شحن لكل محافظات مصر.</p>
+            <ul class="wholesale-perks">
+              <li class="wholesale-perk">
+                <strong>أسعار جملة مباشرة</strong>
+                <span>خصومات خاصة للكميات والتوريد الشهري المنتظم</span>
+              </li>
+              <li class="wholesale-perk">
+                <strong>طحن وتعبئة حسب الطلب</strong>
+                <span>تجهيز طازج بأوزان 1 كجم و 5 كجم وشكاير</span>
+              </li>
+              <li class="wholesale-perk">
+                <strong>توليفات خاصة بالمطاعم</strong>
+                <span>تركيب خلطات بهارات حصرية لهوية مطبخك</span>
+              </li>
+              <li class="wholesale-perk">
+                <strong>شحن سريع لكل المحافظات</strong>
+                <span>متابعة مباشرة عبر واتساب من التجهيز للتسليم</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="wholesale-form-box">
+            <h3>اطلب عرض سعر جملة عبر واتساب</h3>
+            <p class="wf-sub">املأ البيانات وسنحوّلك مباشرة لمحادثة واتساب مع فريق المبيعات.</p>
+            <form id="wholesaleForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="wsName">الاسم *</label>
+                  <input id="wsName" required placeholder="مثال: أحمد سالم" />
+                </div>
+                <div class="form-group">
+                  <label for="wsBusiness">اسم المطعم / المحل *</label>
+                  <input id="wsBusiness" required placeholder="مثال: مطعم الأصالة" />
+                </div>
+                <div class="form-group">
+                  <label for="wsGov">المحافظة *</label>
+                  <input id="wsGov" required placeholder="مثال: القاهرة / أسوان" />
+                </div>
+                <div class="form-group">
+                  <label for="wsPhone">رقم الهاتف / واتساب *</label>
+                  <input id="wsPhone" required type="tel" placeholder="01XXXXXXXXX" />
+                </div>
+                <div class="form-group full">
+                  <label for="wsItems">الأصناف والكميات المطلوبة *</label>
+                  <textarea id="wsItems" rows="3" required placeholder="مثال: 10 كجم كركديه أسواني، 5 كجم كمون، 5 كجم بهارات مشاوي..."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" style="margin-top:0.9rem;">إرسال طلب الجملة عبر واتساب</button>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -405,21 +468,22 @@
       <div class="footer-col">
         <h4>روابط سريعة</h4>
         <ul class="footer-links">
+          <li><a href="about.html">من نحن</a></li>
           <li><a href="#categories">الأقسام</a></li>
           <li><a href="#shop">المتجر</a></li>
-          <li><a href="#recipes">دليل الأعشاب والوصفات</a></li>
-          <li><a href="#mobile-app">تطبيق الهاتف</a></li>
+          <li><a href="#wholesale">طلبات الجملة</a></li>
+          <li><a href="articles/index.html">دليل الأعشاب والمقالات</a></li>
           <li><a href="#track">تتبع طلبك</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>خدمة العملاء</h4>
+        <h4>خدمة العملاء والسياسات</h4>
         <ul class="footer-links">
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+          <li><a href="terms.html">الشروط والأحكام</a></li>
           <li><span>الشحن لجميع محافظات مصر</span></li>
-          <li><span>الدفع عند الاستلام / فودافون كاش</span></li>
-          <li><span>إنستاباي / بطاقة بنكية</span></li>
-          <li><span>استبدال وضمان نقاء كامل</span></li>
+          <li><span>الدفع عند الاستلام / فودافون كاش / إنستاباي</span></li>
         </ul>
       </div>
 
@@ -437,7 +501,12 @@
 
     <div class="container footer-bottom">
       <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
-      <span>موقع وتطبيق متجر إلكتروني متكامل (PWA)</span>
+      <div class="legal-footer-links">
+        <a href="about.html">من نحن</a>
+        <a href="privacy.html">سياسة الخصوصية</a>
+        <a href="terms.html">الشروط والأحكام</a>
+        <a href="sitemap.xml">خريطة الموقع</a>
+      </div>
     </div>
   </footer>
 
@@ -537,6 +606,12 @@
       <button type="button" class="btn btn-primary btn-block" data-close>حسناً، فهمت</button>
     </div>
   </div>
+
+  <!-- زر واتساب العائم للمحادثة الفورية والطلبات السريعة -->
+  <a class="wa-float" href="https://wa.me/201115988939?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D8%B7%D8%A7%D8%B1%D8%A9%20%D9%83%D9%86%D9%88%D8%B2%20%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A3%D9%88%20%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B7%D9%84%D8%A8%20%D8%B3%D8%B1%D9%8A%D8%B9" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" id="waFloatBtn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Zm5.8 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+    <span class="wa-label">واتساب سريع</span>
+  </a>
 
   <!-- الإشعارات -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>

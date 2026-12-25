@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://king7mada86.github.io/konooz-el-ard/sitemap.xml
