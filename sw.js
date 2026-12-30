@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kunuz-al-ard-v10';
+const CACHE_NAME = 'kunuz-al-ard-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -30,6 +30,8 @@ const CORE_ASSETS = [
   './assets/images/tea-coffee.jpg',
   './assets/images/juices.jpg',
   './assets/images/chocolates.jpg',
+  './assets/images/nutella.jpg',
+  './assets/images/baking-cake.jpg',
   './assets/images/snacks.jpg',
   './assets/images/soap-care.jpg',
   './assets/images/detergents.jpg',
