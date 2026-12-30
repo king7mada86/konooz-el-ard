@@ -236,6 +236,10 @@
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
               </svg>
             </button>
+            <button type="button" class="share-toggle" data-share-product="${p.id}"
+              aria-label="مشاركة المنتج" title="مشاركة المنتج" id="share-btn-${p.id}">
+              ${SHARE_ICONS.share}
+            </button>
           </div>
           <div class="product-body">
             <div class="product-origin-row">
@@ -305,6 +309,13 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         toggleWishlist(btn.getAttribute('data-wish'));
+      });
+    });
+
+    grid.querySelectorAll('[data-share-product]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        shareProductById(btn.getAttribute('data-share-product'));
       });
     });
 
@@ -563,6 +574,143 @@
     openBackdrop();
   }
 
+
+  // =========================================================================
+  // المشاركة على تطبيقات التواصل الاجتماعي والروابط المباشرة
+  // =========================================================================
+  const SHARE_ICONS = {
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51 15.42 17.49M15.41 6.51 8.59 10.49"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Zm5.8 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46H16.7V4.95c-.3-.04-1.32-.13-2.5-.13-2.47 0-4.17 1.51-4.17 4.28V11H7.2v3h2.83v8h3.47Z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 18.7 19.7c-.24 1.07-.88 1.33-1.78.83l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.98.48l.35-5 9.1-8.22c.4-.35-.09-.55-.62-.2L6.23 13.3 1.38 11.78c-1.05-.33-1.07-1.05.22-1.56l18.96-7.3c.88-.32 1.65.2 1.34 1.68Z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.11 8.126L22.75 22h-6.54l-5.12-6.695L5.23 22H1.97l7.6-8.69L1.5 2h6.7l4.63 6.118L18.244 2Zm-1.14 18h1.8L7.22 3.9H5.29L17.104 20Z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  };
+
+  function getBaseShareUrl() {
+    return `${window.location.origin}${window.location.pathname}`;
+  }
+
+  function buildSocialUrls(url, title, text) {
+    const msg = `${title}${text ? '\n' + text : ''}`;
+    return {
+      whatsapp: `https://wa.me/?text=${encodeURIComponent(msg + '\n' + url)}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(msg)}`,
+      telegram: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}`,
+      x: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
+    };
+  }
+
+  function copyShareLink(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url)
+        .then(() => showToast('تم نسخ الرابط! شاركه الآن مع أصدقائك'))
+        .catch(() => fallbackCopyUrl(url));
+    } else {
+      fallbackCopyUrl(url);
+    }
+  }
+
+  function fallbackCopyUrl(url) {
+    const inp = document.createElement('input');
+    inp.value = url;
+    document.body.appendChild(inp);
+    inp.select();
+    try {
+      document.execCommand('copy');
+      showToast('تم نسخ الرابط! شاركه الآن مع أصدقائك');
+    } catch (_) {
+      showToast('انسخ الرابط يدوياً من مربع المشاركة');
+    }
+    document.body.removeChild(inp);
+  }
+
+  function buildInlineShareMarkup(url, title, text, label = 'شارك:') {
+    const links = buildSocialUrls(url, title, text);
+    return `
+      <div class="share-inline-row" data-inline-share>
+        <span class="share-inline-label">${escapeHtml(label)}</span>
+        ${typeof navigator.share === 'function' ? `<button type="button" class="share-chip native" data-inline-native>${SHARE_ICONS.share}<span>مشاركة</span></button>` : ''}
+        <a class="share-chip whatsapp" href="${links.whatsapp}" target="_blank" rel="noopener">${SHARE_ICONS.whatsapp}<span>واتساب</span></a>
+        <a class="share-chip facebook" href="${links.facebook}" target="_blank" rel="noopener">${SHARE_ICONS.facebook}<span>فيسبوك</span></a>
+        <a class="share-chip telegram" href="${links.telegram}" target="_blank" rel="noopener">${SHARE_ICONS.telegram}<span>تليجرام</span></a>
+        <a class="share-chip x-net" href="${links.x}" target="_blank" rel="noopener">${SHARE_ICONS.x}<span>إكس</span></a>
+        <button type="button" class="share-chip copy" data-inline-copy>${SHARE_ICONS.copy}<span>نسخ الرابط</span></button>
+      </div>`;
+  }
+
+  function bindInlineShare(container, url, title, text) {
+    container.querySelector('[data-inline-native]')?.addEventListener('click', () => {
+      navigator.share({ title, text, url }).catch(() => {});
+    });
+    container.querySelector('[data-inline-copy]')?.addEventListener('click', () => {
+      copyShareLink(url);
+    });
+  }
+
+  function openShareModal({ title, text, url, image, subtext }) {
+    const body = document.getElementById('shareModalBody');
+    if (!body) return;
+    const links = buildSocialUrls(url, title, text);
+    const hasNative = typeof navigator.share === 'function';
+    body.innerHTML = `
+      <div class="share-modal-preview">
+        <img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" />
+        <div>
+          <h4>${escapeHtml(title)}</h4>
+          <p>${escapeHtml(subtext || text)}</p>
+        </div>
+      </div>
+      ${hasNative ? `<button type="button" class="btn btn-primary btn-block" id="nativeShareAction" style="margin-bottom:0.85rem; display:inline-flex; align-items:center; justify-content:center; gap:0.45rem;">${SHARE_ICONS.share}<span>مشاركة عبر تطبيقات الهاتف</span></button>` : ''}
+      <div class="share-net-grid">
+        <a class="share-chip whatsapp" href="${links.whatsapp}" target="_blank" rel="noopener">${SHARE_ICONS.whatsapp}<span>واتساب</span></a>
+        <a class="share-chip facebook" href="${links.facebook}" target="_blank" rel="noopener">${SHARE_ICONS.facebook}<span>فيسبوك</span></a>
+        <a class="share-chip telegram" href="${links.telegram}" target="_blank" rel="noopener">${SHARE_ICONS.telegram}<span>تليجرام</span></a>
+        <a class="share-chip x-net" href="${links.x}" target="_blank" rel="noopener">${SHARE_ICONS.x}<span>إكس (تويتر)</span></a>
+      </div>
+      <div class="share-copy-bar">
+        <input type="text" readonly value="${escapeHtml(url)}" id="shareLinkInput" aria-label="رابط المشاركة" />
+        <button type="button" class="share-chip copy" id="copyShareBtn">${SHARE_ICONS.copy}<span>نسخ</span></button>
+      </div>`;
+
+    document.getElementById('nativeShareAction')?.addEventListener('click', () => {
+      navigator.share({ title, text, url }).catch(() => {});
+    });
+    document.getElementById('copyShareBtn')?.addEventListener('click', () => {
+      copyShareLink(url);
+    });
+    document.getElementById('shareLinkInput')?.addEventListener('click', (e) => e.target.select());
+    openModal('shareModal');
+  }
+
+  function shareProductById(pid) {
+    const p = PRODUCTS.find((x) => x.id === pid);
+    if (!p) return;
+    const vIdx = state.selectedVariants[p.id] ?? 0;
+    const v = p.variants[vIdx] || p.variants[0];
+    const url = `${getBaseShareUrl()}?product=${encodeURIComponent(p.id)}`;
+    openShareModal({
+      title: `${p.name} — ${STORE_CONFIG.brandName}`,
+      text: `${p.shortDesc} (${v.label}: ${fmtPrice(v.price)})`,
+      subtext: `${v.label} — ${fmtPrice(v.price)} • ${p.origin}`,
+      url,
+      image: p.image,
+    });
+  }
+
+  function shareRecipeById(rid) {
+    const r = RECIPES.find((x) => x.id === rid);
+    if (!r) return;
+    const url = `${getBaseShareUrl()}?recipe=${encodeURIComponent(r.id)}`;
+    openShareModal({
+      title: `${r.title} — ${STORE_CONFIG.brandName}`,
+      text: r.summary,
+      subtext: `${r.tag} • ⏱ ${r.time}`,
+      url,
+      image: r.image,
+    });
+  }
+
   function openModal(id) {
     closeAllOverlays();
     document.getElementById(id)?.classList.add('open');
@@ -606,6 +754,7 @@
             </ul>
             <div class="qv-usage"><strong>طريقة الاستخدام:</strong> ${escapeHtml(p.usage)}</div>
             <button type="button" class="btn btn-primary btn-block" id="qvAddBtn">إضافة للسلة — ${fmtPrice(v.price)}</button>
+            ${buildInlineShareMarkup(`${getBaseShareUrl()}?product=${encodeURIComponent(p.id)}`, `${p.name} — ${STORE_CONFIG.brandName}`, `${p.shortDesc} (${v.label}: ${fmtPrice(v.price)})`, 'شارك المنتج:')}
           </div>
         </div>`;
 
@@ -622,6 +771,13 @@
         addToCart({ id: p.id, name: p.name, image: p.image, variant: v.label, price: v.price });
         closeAllOverlays();
       });
+
+      bindInlineShare(
+        modalBody,
+        `${getBaseShareUrl()}?product=${encodeURIComponent(p.id)}`,
+        `${p.name} — ${STORE_CONFIG.brandName}`,
+        `${p.shortDesc} (${v.label}: ${fmtPrice(v.price)})`
+      );
     }
 
     draw();
@@ -642,13 +798,22 @@
           </div>
           <h3>${escapeHtml(r.title)}</h3>
           <p>${escapeHtml(r.summary)}</p>
-          <button type="button" class="recipe-link" data-recipe="${r.id}">اقرأ الوصفة وتسوق مكوناتها ←</button>
+          <div class="article-card-footer">
+            <button type="button" class="recipe-link" data-recipe="${r.id}">اقرأ الوصفة وتسوق مكوناتها ←</button>
+            <button type="button" class="share-card-btn" data-share-recipe="${r.id}" aria-label="مشاركة الوصفة">${SHARE_ICONS.share}<span>مشاركة</span></button>
+          </div>
         </div>
       </article>`
     ).join('');
 
     grid.querySelectorAll('[data-recipe]').forEach((btn) => {
       btn.addEventListener('click', () => openRecipeModal(btn.getAttribute('data-recipe')));
+    });
+    grid.querySelectorAll('[data-share-recipe]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        shareRecipeById(btn.getAttribute('data-share-recipe'));
+      });
     });
   }
 
@@ -690,6 +855,21 @@
           .join('')}
       </div>`;
 
+    body.insertAdjacentHTML(
+      'beforeend',
+      buildInlineShareMarkup(
+        `${getBaseShareUrl()}?recipe=${encodeURIComponent(r.id)}`,
+        `${r.title} — ${STORE_CONFIG.brandName}`,
+        r.summary,
+        'شارك الوصفة:'
+      )
+    );
+    bindInlineShare(
+      body,
+      `${getBaseShareUrl()}?recipe=${encodeURIComponent(r.id)}`,
+      `${r.title} — ${STORE_CONFIG.brandName}`,
+      r.summary
+    );
     body.querySelectorAll('[data-recipe-add]').forEach((b) => {
       b.addEventListener('click', () => {
         const p = PRODUCTS.find((x) => x.id === b.getAttribute('data-recipe-add'));
@@ -1027,7 +1207,7 @@
         window.location.reload();
       });
       navigator.serviceWorker
-        .register('./sw.js?v=16', { updateViaCache: 'none' })
+        .register('./sw.js?v=17', { updateViaCache: 'none' })
         .then((reg) => {
           reg.update().catch(() => {});
         })
@@ -1073,6 +1253,16 @@
     renderPhonePreview();
     updateBadges();
     initPWA();
+
+    // فتح المنتج أو الوصفة مباشرة عند الدخول عبر رابط مُشارك
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedProdId = urlParams.get('product');
+    const sharedRecipeId = urlParams.get('recipe');
+    if (sharedProdId && PRODUCTS.some((x) => x.id === sharedProdId)) {
+      setTimeout(() => openQuickView(sharedProdId), 180);
+    } else if (sharedRecipeId && RECIPES.some((x) => x.id === sharedRecipeId)) {
+      setTimeout(() => openRecipeModal(sharedRecipeId), 180);
+    }
 
     // تفاعل الهيدر عند التمرير
     const header = document.getElementById('siteHeader');
