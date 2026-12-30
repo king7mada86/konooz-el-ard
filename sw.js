@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kunuz-al-ard-v11';
+const CACHE_NAME = 'kunuz-al-ard-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,62 +7,32 @@ const CORE_ASSETS = [
   './privacy.html',
   './terms.html',
   './articles/index.html',
-  './css/styles.css',
-  './js/data.js',
-  './js/app.js',
+  './css/styles.css?v=12',
+  './js/data.js?v=12',
+  './js/app.js?v=12',
   './manifest.webmanifest',
   './assets/icons/favicon-64.png',
   './assets/icons/logo.jpg',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
-  './assets/images/hero-apothecary.jpg',
-  './assets/images/spices.jpg',
-  './assets/images/wells-spices.jpg',
-  './assets/images/herbs.jpg',
-  './assets/images/oils.jpg',
-  './assets/images/honey.jpg',
-  './assets/images/nuts.jpg',
-  './assets/images/blends.jpg',
-  './assets/images/grains.jpg',
-  './assets/images/cooking-oils.jpg',
-  './assets/images/sugar-grocery.jpg',
-  './assets/images/tea-coffee.jpg',
-  './assets/images/juices.jpg',
-  './assets/images/chocolates.jpg',
-  './assets/images/nutella.jpg',
-  './assets/images/baking-cake.jpg',
-  './assets/images/snacks.jpg',
-  './assets/images/soap-care.jpg',
-  './assets/images/detergents.jpg',
-  './assets/images/farm-grains.jpg',
-  './assets/images/feeds.jpg',
-  './assets/images/saffron.jpg',
-  './assets/images/cardamom.jpg',
-  './assets/images/sumac.jpg',
-  './assets/images/cinnamon.jpg',
-  './assets/images/hibiscus.jpg',
-  './assets/images/chamomile.jpg',
-  './assets/images/mint.jpg',
-  './assets/images/blackseed-oil.jpg',
-  './assets/images/rosemary-oil.jpg',
-  './assets/images/honeycomb.jpg',
-  './assets/images/pistachio.jpg',
-  './assets/images/dates.jpg',
-  './assets/images/turmeric.jpg'
+  './assets/icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) =>
+        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      )
+      .then(() => self.clients.claim())
   );
 });
 
@@ -71,10 +41,18 @@ self.addEventListener('fetch', (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== location.origin) return;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
+  const isCodeOrPage =
+    event.request.mode === 'navigate' ||
+    reqUrl.pathname.endsWith('/') ||
+    reqUrl.pathname.endsWith('.html') ||
+    reqUrl.pathname.endsWith('.js') ||
+    reqUrl.pathname.endsWith('.css') ||
+    reqUrl.pathname.endsWith('.webmanifest');
+
+  if (isCodeOrPage) {
+    // Network-First: دائماً يجلب أحدث نسخة من الكتالوج والأسعار، ويعود للكاش عند انقطاع الإنترنت فقط
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' })
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
@@ -82,7 +60,24 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // الصور والأيقونات: سريع من الكاش مع تحديث تلقائي في الخلفية
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      const networkFetch = fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
     })
   );
 });
