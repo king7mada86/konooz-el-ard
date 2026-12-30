@@ -2676,6 +2676,53 @@ a {
   color: var(--gold-bright);
 }
 
+/* أزرار التبديل بين العطارة والسوبر ماركت */
+.dept-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.dept-tab {
+  padding: 0.52rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.dept-tab:hover {
+  color: var(--emerald);
+  background: var(--emerald-tint);
+}
+
+.dept-tab.active {
+  background: var(--emerald);
+  color: #FBF7F0;
+}
+
+.catalog-controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.catalog-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
 @media (max-width: 900px) {
   .wholesale-card {
     grid-template-columns: 1fr;

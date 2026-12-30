@@ -14,6 +14,7 @@
 
   // الحالة العامة للمتجر
   const state = {
+    department: 'all',
     category: 'all',
     search: '',
     sort: 'featured',
@@ -72,12 +73,35 @@
   }
 
   // =========================================================================
-  // عرض الأقسام وفلاتر المتجر
+  // عرض القطاعات والأقسام وفلاتر المتجر
   // =========================================================================
+  function renderDepartments() {
+    const wrap = document.getElementById('deptTabs');
+    if (!wrap || typeof DEPARTMENTS === 'undefined') return;
+    wrap.innerHTML = DEPARTMENTS.map(
+      (d) => `<button type="button" class="dept-tab ${state.department === d.id ? 'active' : ''}" data-dept="${d.id}">${escapeHtml(d.name)}</button>`
+    ).join('');
+    wrap.querySelectorAll('[data-dept]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.department = btn.getAttribute('data-dept');
+        state.category = 'all';
+        renderDepartments();
+        renderCategories();
+        renderProducts();
+      });
+    });
+  }
+
   function renderCategories() {
     const grid = document.getElementById('categoriesGrid');
     const pills = document.getElementById('categoryPills');
-    const showcaseCats = CATEGORIES.filter((c) => c.id !== 'all');
+    const showcaseCats = CATEGORIES.filter(
+      (c) => c.id !== 'all' && (state.department === 'all' || c.department === state.department)
+    );
+    const pillCats = [
+      CATEGORIES[0],
+      ...showcaseCats,
+    ];
 
     if (grid) {
       grid.innerHTML = showcaseCats
@@ -98,7 +122,7 @@
     }
 
     if (pills) {
-      pills.innerHTML = CATEGORIES.map(
+      pills.innerHTML = pillCats.map(
         (cat) => `
         <button type="button" class="filter-pill ${state.category === cat.id ? 'active' : ''}"
           data-cat="${cat.id}" id="filter-pill-${cat.id}">
@@ -121,17 +145,24 @@
 
   function getFilteredProducts() {
     let list = [...PRODUCTS];
+    if (state.department !== 'all') {
+      const deptCatIds = new Set(CATEGORIES.filter((c) => c.department === state.department).map((c) => c.id));
+      list = list.filter((p) => deptCatIds.has(p.category));
+    }
     if (state.category !== 'all') {
       list = list.filter((p) => p.category === state.category);
     }
     const q = state.search.trim().toLowerCase();
     if (q) {
-      list = list.filter(
-        (p) =>
+      list = list.filter((p) => {
+        const catObj = CATEGORIES.find((c) => c.id === p.category);
+        return (
           p.name.toLowerCase().includes(q) ||
           p.shortDesc.toLowerCase().includes(q) ||
-          p.origin.toLowerCase().includes(q)
-      );
+          p.origin.toLowerCase().includes(q) ||
+          (catObj && catObj.name.toLowerCase().includes(q))
+        );
+      });
     }
 
     if (state.sort === 'price-asc') {
@@ -173,10 +204,12 @@
           <button type="button" class="btn btn-primary btn-sm" id="resetFiltersBtn">عرض كل المنتجات</button>
         </div>`;
       document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
+        state.department = 'all';
         state.category = 'all';
         state.search = '';
         const si = document.getElementById('searchInput');
         if (si) si.value = '';
+        renderDepartments();
         renderCategories();
         renderProducts();
       });
@@ -1013,6 +1046,7 @@
   // تهيئة الصفحة والأحداث
   // =========================================================================
   function init() {
+    renderDepartments();
     renderCategories();
     renderProducts();
     renderRecipes();
