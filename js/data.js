@@ -3138,7 +3138,7 @@ const PRODUCTS = [
     reviews: 78,
     isFeatured: false,
     variants: [
-      { label: 'علبة 48 قطعة', price: 13 },
+      { label: 'علبة 48 قطعة', price: 130 },
     ],
     benefits: [
       'تشكيلة شيكولاتة أنيقة للتقديم في المناسبات والأفراح والزيارات',
