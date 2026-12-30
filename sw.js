@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kunuz-al-ard-v12';
+const CACHE_NAME = 'kunuz-al-ard-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,9 +7,9 @@ const CORE_ASSETS = [
   './privacy.html',
   './terms.html',
   './articles/index.html',
-  './css/styles.css?v=12',
-  './js/data.js?v=12',
-  './js/app.js?v=12',
+  './css/styles.css?v=13',
+  './js/data.js?v=13',
+  './js/app.js?v=13',
   './manifest.webmanifest',
   './assets/icons/favicon-64.png',
   './assets/icons/logo.jpg',

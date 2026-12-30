@@ -1023,7 +1023,7 @@
         window.location.reload();
       });
       navigator.serviceWorker
-        .register('./sw.js?v=12', { updateViaCache: 'none' })
+        .register('./sw.js?v=13', { updateViaCache: 'none' })
         .then((reg) => {
           reg.update().catch(() => {});
         })

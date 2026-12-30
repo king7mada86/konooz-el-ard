@@ -35,7 +35,7 @@ const CATEGORIES = [
     shortName: 'الكل',
     subtitle: 'جميع الأصناف',
     image: 'assets/images/hero-apothecary.jpg',
-    count: 136,
+    count: 138,
   },
   /* --- العطارة والتوابل والأعشاب والزيوت الطبيعية (7 أقسام) --- */
   {
@@ -143,7 +143,7 @@ const CATEGORIES = [
     department: 'supermarket',
     name: 'عصائر نكتار ومشروبات',
     shortName: 'عصائر نكتار',
-    subtitle: 'تمر هندي، سوبيا، فراولة، برتقال',
+    subtitle: 'تمر هندي، سوبيا، فراولة، برتقال (120 ج.م/كجم)',
     image: 'assets/images/juices.jpg',
     count: 4,
   },
@@ -207,9 +207,9 @@ const CATEGORIES = [
     department: 'farm',
     name: 'الغلال والحبوب والبذور',
     shortName: 'غلال وبذور',
-    subtitle: 'ذرة، شامي، قمح، شعير، بذور',
+    subtitle: 'ذرة، شامي، قمح، شعير، ردة خشنة وناعمة',
     image: 'assets/images/farm-grains.jpg',
-    count: 11,
+    count: 13,
   },
   {
     id: 'feeds',
@@ -1055,9 +1055,9 @@ const PRODUCTS = [
     reviews: 245,
     isFeatured: true,
     variants: [
-      { label: '500 جم', price: 34 },
-      { label: '1 كجم', price: 66 },
-      { label: '2 كجم', price: 128 },
+      { label: '500 جم', price: 30 },
+      { label: '1 كجم', price: 60 },
+      { label: '2 كجم', price: 120 },
     ],
     benefits: [
       'قشرة رقيقة وحبة كريمية القوام عند التدميس',
@@ -1079,9 +1079,9 @@ const PRODUCTS = [
     reviews: 178,
     isFeatured: false,
     variants: [
-      { label: '500 جم', price: 36 },
-      { label: '1 كجم', price: 70 },
-      { label: '2 كجم', price: 136 },
+      { label: '500 جم', price: 28 },
+      { label: '1 كجم', price: 55 },
+      { label: '2 كجم', price: 110 },
     ],
     benefits: [
       'مقشور ومفروز بدون كسر ناعم أو شوائب',
@@ -1103,9 +1103,9 @@ const PRODUCTS = [
     reviews: 264,
     isFeatured: true,
     variants: [
-      { label: '1 كجم', price: 42 },
-      { label: '2 كجم', price: 82 },
-      { label: '5 كجم', price: 198 },
+      { label: '1 كجم', price: 35 },
+      { label: '2 كجم', price: 70 },
+      { label: '5 كجم', price: 175 },
     ],
     benefits: [
       'حبة كاملة نظيفة منتقاة إلكترونياً بدون كسر',
@@ -1127,8 +1127,8 @@ const PRODUCTS = [
     reviews: 104,
     isFeatured: false,
     variants: [
-      { label: '500 جم', price: 46 },
-      { label: '1 كجم', price: 90 },
+      { label: '500 جم', price: 35 },
+      { label: '1 كجم', price: 70 },
     ],
     benefits: [
       'غنية بالألياف والبروتين النباتي وتُشبع لفترة طويلة',
@@ -1150,8 +1150,8 @@ const PRODUCTS = [
     reviews: 96,
     isFeatured: false,
     variants: [
-      { label: '500 جم', price: 48 },
-      { label: '1 كجم', price: 94 },
+      { label: '500 جم', price: 28 },
+      { label: '1 كجم', price: 55 },
     ],
     benefits: [
       'حبوب متماسكة نضرة سريعة السواء بعد النقع',
@@ -1173,8 +1173,8 @@ const PRODUCTS = [
     reviews: 72,
     isFeatured: false,
     variants: [
-      { label: '500 جم', price: 32 },
-      { label: '1 كجم', price: 62 },
+      { label: '500 جم', price: 28 },
+      { label: '1 كجم', price: 55 },
     ],
     benefits: [
       'سهلة التخزين لفترات طويلة بدون تجميد أو ثلاجة',
@@ -1196,8 +1196,8 @@ const PRODUCTS = [
     reviews: 88,
     isFeatured: false,
     variants: [
-      { label: '500 جم', price: 45 },
-      { label: '1 كجم', price: 88 },
+      { label: '500 جم', price: 30 },
+      { label: '1 كجم', price: 60 },
     ],
     benefits: [
       'حبة ممتلئة ذات قوام زبدي بعد السلق',
@@ -2244,7 +2244,7 @@ const PRODUCTS = [
     id: 'juice-tamarind',
     category: 'juices',
     name: 'عصير نكتار تمر هندي',
-    shortDesc: 'طعم شرقي أصيل منعش جاهز للتقديم بارداً',
+    shortDesc: 'نكتار تمر هندي شرقي أصيل — سعر موحد 120 ج.م للكيلو',
     origin: 'تعبئة فاخرة',
     image: 'assets/images/juices.jpg',
     badge: 'منعش',
@@ -2253,9 +2253,9 @@ const PRODUCTS = [
     reviews: 124,
     isFeatured: true,
     variants: [
-      { label: 'عبوة 250 مل', price: 12 },
-      { label: 'عبوة 1 لتر', price: 32 },
-      { label: 'كرتونة 6 × 1 لتر', price: 185 },
+      { label: '250 جم', price: 30 },
+      { label: '500 جم', price: 60 },
+      { label: '1 كجم', price: 120 },
     ],
     benefits: [
       'مذاق التمر الهندي المصري الأصيل بدون مجهود نقع وتصفية',
@@ -2268,7 +2268,7 @@ const PRODUCTS = [
     id: 'juice-sobia',
     category: 'juices',
     name: 'عصير نكتار سوبيا فاخر',
-    shortDesc: 'نكهة جوز الهند الكريمية المنعشة جاهز للشرب',
+    shortDesc: 'نكتار سوبيا كريمي بنكهة جوز الهند — سعر موحد 120 ج.م للكيلو',
     origin: 'تعبئة فاخرة',
     image: 'assets/images/prod-sobia-juice.jpg',
     badge: 'الأكثر طلباً',
@@ -2277,9 +2277,9 @@ const PRODUCTS = [
     reviews: 146,
     isFeatured: false,
     variants: [
-      { label: 'عبوة 250 مل', price: 12 },
-      { label: 'عبوة 1 لتر', price: 34 },
-      { label: 'كرتونة 6 × 1 لتر', price: 196 },
+      { label: '250 جم', price: 30 },
+      { label: '500 جم', price: 60 },
+      { label: '1 كجم', price: 120 },
     ],
     benefits: [
       'قوام ناعم غني بطعم السوبيا المصرية التقليدية',
@@ -2292,7 +2292,7 @@ const PRODUCTS = [
     id: 'juice-strawberry',
     category: 'juices',
     name: 'عصير نكتار فراولة طبيعي',
-    shortDesc: 'طعم الفراولة الغني المحبب للأطفال والكبار',
+    shortDesc: 'نكتار فراولة غني محبب للأطفال والكبار — سعر موحد 120 ج.م للكيلو',
     origin: 'إنتاج مصري ممتاز',
     image: 'assets/images/prod-strawberry-juice.jpg',
     badge: null,
@@ -2301,9 +2301,9 @@ const PRODUCTS = [
     reviews: 112,
     isFeatured: false,
     variants: [
-      { label: 'عبوة 250 مل', price: 11 },
-      { label: 'عبوة 1 لتر', price: 30 },
-      { label: 'كرتونة 6 × 1 لتر', price: 174 },
+      { label: '250 جم', price: 30 },
+      { label: '500 جم', price: 60 },
+      { label: '1 كجم', price: 120 },
     ],
     benefits: [
       'نكهة فراولة لذيذة وقوام متوازن',
@@ -2316,7 +2316,7 @@ const PRODUCTS = [
     id: 'juice-orange',
     category: 'juices',
     name: 'عصير نكتار برتقال منعش',
-    shortDesc: 'نكهة البرتقال الحمضي المنعش للصباح والضيافة',
+    shortDesc: 'نكتار برتقال منعش للصباح والضيافة — سعر موحد 120 ج.م للكيلو',
     origin: 'إنتاج مصري ممتاز',
     image: 'assets/images/prod-orange-juice.jpg',
     badge: null,
@@ -2325,9 +2325,9 @@ const PRODUCTS = [
     reviews: 138,
     isFeatured: false,
     variants: [
-      { label: 'عبوة 250 مل', price: 11 },
-      { label: 'عبوة 1 لتر', price: 30 },
-      { label: 'كرتونة 6 × 1 لتر', price: 174 },
+      { label: '250 جم', price: 30 },
+      { label: '500 جم', price: 60 },
+      { label: '1 كجم', price: 120 },
     ],
     benefits: [
       'طعم برتقال منعش مثالي مع وجبة الفطار',
@@ -2351,8 +2351,8 @@ const PRODUCTS = [
     reviews: 184,
     isFeatured: true,
     variants: [
-      { label: '1 كجم', price: 24 },
-      { label: '10 كجم (شيكارة)', price: 230 },
+      { label: '1 كجم', price: 30 },
+      { label: '10 كجم (شيكارة)', price: 270 },
     ],
     benefits: [
       'متوازن البروتين والطاقة والفيتامينات لتغذية مثالية',
@@ -2374,8 +2374,8 @@ const PRODUCTS = [
     reviews: 210,
     isFeatured: true,
     variants: [
-      { label: '1 كجم', price: 28 },
-      { label: '10 كجم (شيكارة)', price: 265 },
+      { label: '1 كجم', price: 30 },
+      { label: '10 كجم (شيكارة)', price: 270 },
     ],
     benefits: [
       'مكوّنة من حبوب منتقاة خالية من الأتربة والسوس',
@@ -2399,9 +2399,9 @@ const PRODUCTS = [
     reviews: 152,
     isFeatured: false,
     variants: [
-      { label: '1 كجم', price: 20 },
-      { label: '5 كجم', price: 96 },
-      { label: '10 كجم', price: 185 },
+      { label: '1 كجم', price: 25 },
+      { label: '5 كجم', price: 125 },
+      { label: '10 كجم', price: 250 },
     ],
     benefits: [
       'غنية بالطاقة والكاروتين الطبيعي للطيور والدواجن',
@@ -2423,9 +2423,9 @@ const PRODUCTS = [
     reviews: 118,
     isFeatured: false,
     variants: [
-      { label: '1 كجم', price: 21 },
-      { label: '5 كجم', price: 100 },
-      { label: '10 كجم', price: 192 },
+      { label: '1 كجم', price: 25 },
+      { label: '5 كجم', price: 125 },
+      { label: '10 كجم', price: 250 },
     ],
     benefits: [
       'مثالية للطحن وإعداد الخبز الصعيدي التقليدي والفايش',
@@ -2447,9 +2447,9 @@ const PRODUCTS = [
     reviews: 94,
     isFeatured: false,
     variants: [
-      { label: '1 كجم', price: 22 },
-      { label: '5 كجم', price: 105 },
-      { label: '10 كجم', price: 205 },
+      { label: '1 كجم', price: 25 },
+      { label: '5 كجم', price: 125 },
+      { label: '10 كجم', price: 250 },
     ],
     benefits: [
       'حبوب كاملة نظيفة مثالية لتغذية الحمام والطيور الكبيرة',
@@ -2471,9 +2471,9 @@ const PRODUCTS = [
     reviews: 126,
     isFeatured: false,
     variants: [
-      { label: '1 كجم', price: 21 },
-      { label: '5 كجم', price: 100 },
-      { label: '10 كجم', price: 195 },
+      { label: '1 كجم', price: 25 },
+      { label: '5 كجم', price: 125 },
+      { label: '10 كجم', price: 250 },
     ],
     benefits: [
       'سهلة الالتقاط والهضم للكتاكيت والبط الصغير والحمام',
@@ -2495,9 +2495,9 @@ const PRODUCTS = [
     reviews: 162,
     isFeatured: true,
     variants: [
-      { label: '1 كجم', price: 26 },
-      { label: '5 كجم', price: 124 },
-      { label: '10 كجم', price: 240 },
+      { label: '1 كجم', price: 25 },
+      { label: '5 كجم', price: 125 },
+      { label: '10 كجم', price: 250 },
     ],
     benefits: [
       'ممتاز للبليلة المصرية الساخنة وعاشوراء والطحن المنزلي',
@@ -2519,9 +2519,9 @@ const PRODUCTS = [
     reviews: 118,
     isFeatured: false,
     variants: [
-      { label: '500 جم', price: 18 },
-      { label: '1 كجم', price: 32 },
-      { label: '5 كجم', price: 150 },
+      { label: '500 جم', price: 13 },
+      { label: '1 كجم', price: 25 },
+      { label: '5 كجم', price: 125 },
     ],
     benefits: [
       'مشهور تقليدياً لمشروب الشعير المنعش وتحضير التلبينة',
@@ -2529,6 +2529,54 @@ const PRODUCTS = [
       'حبوب جافة نظيفة سهلة التخزين',
     ],
     usage: 'يُغسل جيداً ويُغلى في الماء لمدة 20 دقيقة لمشروب الشعير، أو يُطحن للتلبينة.',
+  },
+  {
+    id: 'coarse-bran',
+    category: 'farm-grains',
+    name: 'ردة خشنة بلدي (نخالة قمح)',
+    shortDesc: 'ردة قمح خشنة نظيفة للخبز البلدي والمواشي والطيور',
+    origin: 'مصر — طحن بلدي طازج',
+    image: 'assets/images/prod-coarse-bran.jpg',
+    badge: 'جديد',
+    badgeType: 'emerald',
+    rating: 4.9,
+    reviews: 64,
+    isFeatured: false,
+    variants: [
+      { label: '1 كجم', price: 20 },
+      { label: '5 كجم', price: 100 },
+      { label: '10 كجم', price: 200 },
+    ],
+    benefits: [
+      'غنية بالألياف الطبيعية ومفيدة لتقريص العيش البلدي',
+      'ممتازة أيضاً كعلف مكمل للطيور والمواشي',
+      'نظيفة وخالية من الشوائب والرطوبة',
+    ],
+    usage: 'تُستخدم لرش صواني العيش البلدي أو تخلط بنسبة مناسبة في العلائق والخبز الأسمر.',
+  },
+  {
+    id: 'fine-bran',
+    category: 'farm-grains',
+    name: 'ردة ناعمة بلدي (نخالة قمح ناعمة)',
+    shortDesc: 'ردة قمح ناعمة صافية للخبز الأسمر والدايت والسمك المشوي',
+    origin: 'مصر — طحن بلدي طازج',
+    image: 'assets/images/prod-fine-bran.jpg',
+    badge: 'جديد',
+    badgeType: 'emerald',
+    rating: 4.9,
+    reviews: 78,
+    isFeatured: false,
+    variants: [
+      { label: '1 كجم', price: 20 },
+      { label: '5 كجم', price: 100 },
+      { label: '10 كجم', price: 200 },
+    ],
+    benefits: [
+      'مثالية لشوي السمك البلطي والبوري في الفرن أو على الصاج',
+      'رائعة لمخبوزات الدايت والعيش الأسمر الغني بالألياف',
+      'ناعمة ومفروزة بدرجة نقاء ممتازة',
+    ],
+    usage: 'يُغلف بها السمك قبل الشوي، أو تُضاف لدقيق القمح الكامل للخبز الصحي.',
   },
   {
     id: 'arugula-seeds',
