@@ -48,7 +48,11 @@
   }
 
   function fmtPrice(num) {
-    return `${Math.round(num).toLocaleString('en-US')} ${STORE_CONFIG.currency}`;
+    const val = Number(num);
+    const formatted = Number.isInteger(val)
+      ? val.toLocaleString('en-US')
+      : val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    return `${formatted} ${STORE_CONFIG.currency}`;
   }
 
   function escapeHtml(str) {
@@ -1023,7 +1027,7 @@
         window.location.reload();
       });
       navigator.serviceWorker
-        .register('./sw.js?v=14', { updateViaCache: 'none' })
+        .register('./sw.js?v=15', { updateViaCache: 'none' })
         .then((reg) => {
           reg.update().catch(() => {});
         })
