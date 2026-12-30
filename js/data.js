@@ -16,6 +16,7 @@ const STORE_CONFIG = {
   displayWhatsapp: '01115988939',
   displayPhone: '01009552444',
   email: 'hamadan457@gmail.com',
+  facebookUrl: 'https://www.facebook.com/share/1EJD18QJiK/',
   address: 'أسوان مركز ادفو الكلح شرق نجع الشهيد صلاح نصر',
 };
 

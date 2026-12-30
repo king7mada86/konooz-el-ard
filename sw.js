@@ -1,7 +1,8 @@
-const CACHE_NAME = 'kunuz-al-ard-v6';
+const CACHE_NAME = 'kunuz-al-ard-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './rates.html',
   './about.html',
   './privacy.html',
   './terms.html',
