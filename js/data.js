@@ -35,7 +35,7 @@ const CATEGORIES = [
     shortName: 'الكل',
     subtitle: 'جميع الأصناف',
     image: 'assets/images/hero-apothecary.jpg',
-    count: 138,
+    count: 140,
   },
   /* --- العطارة والتوابل والأعشاب والزيوت الطبيعية (7 أقسام) --- */
   {
@@ -52,9 +52,9 @@ const CATEGORIES = [
     department: 'apothecary',
     name: 'توابل شركة ويلز (Wells)',
     shortName: 'توابل ويلز',
-    subtitle: 'لحمة، فراخ، مشويات، بطاطس، بانيه',
+    subtitle: 'لحمة، فراخ، مشويات، ثوم وبصل بودر (300 ج.م/كجم)',
     image: 'assets/images/wells-spices.jpg',
-    count: 12,
+    count: 14,
   },
   {
     id: 'herbs',
@@ -959,9 +959,9 @@ const PRODUCTS = [
     reviews: 328,
     isFeatured: true,
     variants: [
-      { label: '1 كجم', price: 36 },
+      { label: '1 كجم', price: 35 },
       { label: '2 كجم', price: 70 },
-      { label: '5 كجم', price: 170 },
+      { label: '5 كجم', price: 175 },
     ],
     benefits: [
       'حبة مصرية عريضة متجانسة لا تعجّن عند الطهي',
@@ -983,10 +983,10 @@ const PRODUCTS = [
     reviews: 164,
     isFeatured: true,
     variants: [
-      { label: '500 جم', price: 48 },
-      { label: '1 كجم', price: 92 },
-      { label: '2 كجم', price: 178 },
-      { label: '5 كجم', price: 430 },
+      { label: '500 جم', price: 40 },
+      { label: '1 كجم', price: 80 },
+      { label: '2 كجم', price: 160 },
+      { label: '5 كجم', price: 400 },
     ],
     benefits: [
       'حبة طويلة تتضاعف أثناء الطهي وتبقى مفلفلة ومتفرقة',
@@ -1243,9 +1243,9 @@ const PRODUCTS = [
     reviews: 112,
     isFeatured: false,
     variants: [
-      { label: '400 جم', price: 18 },
-      { label: '1 كجم', price: 42 },
-      { label: '5 أكياس × 400 جم', price: 85 },
+      { label: '400 جم', price: 14 },
+      { label: '1 كجم', price: 35 },
+      { label: '5 أكياس × 400 جم (2 كجم)', price: 70 },
     ],
     benefits: [
       'لا تتعجن وتحافظ على شكلها المميز بعد السلق',
@@ -1267,9 +1267,9 @@ const PRODUCTS = [
     reviews: 148,
     isFeatured: false,
     variants: [
-      { label: '400 جم', price: 18 },
-      { label: '1 كجم', price: 42 },
-      { label: '5 أكياس × 400 جم', price: 85 },
+      { label: '400 جم', price: 14 },
+      { label: '1 كجم', price: 35 },
+      { label: '5 أكياس × 400 جم (2 كجم)', price: 70 },
     ],
     benefits: [
       'سمك مثالي يتحمل الخَبز في الفرن دون أن ينهرس',
@@ -1291,9 +1291,9 @@ const PRODUCTS = [
     reviews: 135,
     isFeatured: false,
     variants: [
-      { label: '400 جم', price: 18 },
-      { label: '1 كجم', price: 42 },
-      { label: '5 أكياس × 400 جم', price: 85 },
+      { label: '400 جم', price: 14 },
+      { label: '1 كجم', price: 35 },
+      { label: '5 أكياس × 400 جم (2 كجم)', price: 70 },
     ],
     benefits: [
       'تتحمر بسرعة وتأخذ لوناً ذهبياً شهياً متجانساً',
@@ -1315,9 +1315,9 @@ const PRODUCTS = [
     reviews: 171,
     isFeatured: false,
     variants: [
-      { label: '400 جم', price: 18 },
-      { label: '1 كجم', price: 42 },
-      { label: '5 أكياس × 400 جم', price: 85 },
+      { label: '400 جم', price: 14 },
+      { label: '1 كجم', price: 35 },
+      { label: '5 أكياس × 400 جم (2 كجم)', price: 70 },
     ],
     benefits: [
       'ضرورية للأرز المصري بالشعرية المفلفل كل يوم',
@@ -2859,9 +2859,9 @@ const PRODUCTS = [
     reviews: 193,
     isFeatured: true,
     variants: [
-      { label: '250 جم', price: 32 },
-      { label: '500 جم', price: 60 },
-      { label: '1 كجم', price: 115 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'محمص طازج يومياً بمقرمشة مثالية وطعم غني',
@@ -2884,8 +2884,8 @@ const PRODUCTS = [
     isFeatured: false,
     variants: [
       { label: '250 جم', price: 38 },
-      { label: '500 جم', price: 72 },
-      { label: '1 كجم', price: 140 },
+      { label: '500 جم', price: 75 },
+      { label: '1 كجم', price: 150 },
     ],
     benefits: [
       'لب أسود سوري أصلي حبة كبيرة سهلة الفتح وممتلئة',
@@ -2907,9 +2907,9 @@ const PRODUCTS = [
     reviews: 162,
     isFeatured: false,
     variants: [
-      { label: '250 جم', price: 65 },
-      { label: '500 جم', price: 125 },
-      { label: '1 كجم', price: 240 },
+      { label: '250 جم', price: 80 },
+      { label: '500 جم', price: 160 },
+      { label: '1 كجم', price: 320 },
     ],
     benefits: [
       'غني بالزنك والمغنيسيوم وفوائده معروفة لصحة الجسم',
@@ -2931,9 +2931,9 @@ const PRODUCTS = [
     reviews: 73,
     isFeatured: false,
     variants: [
-      { label: '100 جم', price: 15 },
-      { label: '250 جم', price: 32 },
-      { label: '500 جم', price: 60 },
+      { label: '250 جم', price: 15 },
+      { label: '500 جم', price: 30 },
+      { label: '1 كجم', price: 60 },
     ],
     benefits: [
       'خفيف ومقرمش بنكهة شهية ومناسبة لكل الأعمار',
@@ -2955,9 +2955,9 @@ const PRODUCTS = [
     reviews: 154,
     isFeatured: false,
     variants: [
-      { label: '250 جم', price: 20 },
-      { label: '500 جم', price: 38 },
-      { label: '1 كجم', price: 72 },
+      { label: '250 جم', price: 15 },
+      { label: '500 جم', price: 30 },
+      { label: '1 كجم', price: 60 },
     ],
     benefits: [
       'تفتح بالكامل لحبات فشار كبيرة وبيضاء وهشة',
@@ -2981,9 +2981,11 @@ const PRODUCTS = [
     reviews: 146,
     isFeatured: true,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 22 },
-      { label: 'عبوة وسط (100 جم)', price: 40 },
-      { label: 'عبوة توفير (250 جم)', price: 92 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'تمنح اللحمة والطواجن طعماً غنياً ورائحة مطاعم مميزة',
@@ -3005,9 +3007,11 @@ const PRODUCTS = [
     reviews: 162,
     isFeatured: true,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 22 },
-      { label: 'عبوة وسط (100 جم)', price: 40 },
-      { label: 'عبوة توفير (250 جم)', price: 92 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'تمنح الفراخ لوناً ذهبياً ورائحة شهية لا تقاوم',
@@ -3029,9 +3033,11 @@ const PRODUCTS = [
     reviews: 131,
     isFeatured: false,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 24 },
-      { label: 'عبوة وسط (100 جم)', price: 44 },
-      { label: 'عبوة توفير (250 جم)', price: 98 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'مثالية للريش والكباب والشيش طاووق والفراخ على الفحم',
@@ -3053,9 +3059,11 @@ const PRODUCTS = [
     reviews: 184,
     isFeatured: false,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 20 },
-      { label: 'عبوة وسط (100 جم)', price: 38 },
-      { label: 'عبوة توفير (250 جم)', price: 88 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'نفس طعم بطاطس المطاعم المحبب للأطفال والكبار',
@@ -3077,9 +3085,11 @@ const PRODUCTS = [
     reviews: 118,
     isFeatured: false,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 22 },
-      { label: 'عبوة وسط (100 جم)', price: 40 },
-      { label: 'عبوة توفير (250 جم)', price: 92 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'تقضي على زفارة الدجاج وتمنح البانيه طعماً متبلاً من الداخل',
@@ -3101,9 +3111,11 @@ const PRODUCTS = [
     reviews: 97,
     isFeatured: false,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 22 },
-      { label: 'عبوة وسط (100 جم)', price: 40 },
-      { label: 'عبوة توفير (250 جم)', price: 92 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'تضبط نكهة الكفتة المشوية بدون الحاجة لإضافة عشر بهارات منفصلة',
@@ -3125,9 +3137,11 @@ const PRODUCTS = [
     reviews: 104,
     isFeatured: false,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 24 },
-      { label: 'عبوة وسط (100 جم)', price: 44 },
-      { label: 'عبوة توفير (250 جم)', price: 98 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'تحضّر شاورما المطاعم الأصلية بسهولة في الطاسة أو الفرن',
@@ -3149,9 +3163,11 @@ const PRODUCTS = [
     reviews: 82,
     isFeatured: false,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 22 },
-      { label: 'عبوة وسط (100 جم)', price: 40 },
-      { label: 'عبوة توفير (250 جم)', price: 92 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'مثالية للسمك المقلي والمشوي والصواني والجمبري والكاليماري',
@@ -3173,9 +3189,11 @@ const PRODUCTS = [
     reviews: 121,
     isFeatured: false,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 22 },
-      { label: 'عبوة وسط (100 جم)', price: 40 },
-      { label: 'عبوة توفير (250 جم)', price: 92 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'تجمع البهارات السبع والفلفل والكبيبة الصيني بمقدار مضبوط',
@@ -3197,9 +3215,11 @@ const PRODUCTS = [
     reviews: 88,
     isFeatured: false,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 24 },
-      { label: 'عبوة وسط (100 جم)', price: 44 },
-      { label: 'عبوة توفير (250 جم)', price: 98 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'رفيقة مثالية لأرز كنوز الأرض البسمتي طويل الحبة',
@@ -3221,9 +3241,11 @@ const PRODUCTS = [
     reviews: 79,
     isFeatured: false,
     variants: [
-      { label: 'كيس / برطمان صغير (50 جم)', price: 24 },
-      { label: 'عبوة وسط (100 جم)', price: 44 },
-      { label: 'عبوة توفير (250 جم)', price: 98 },
+      { label: '50 جم', price: 15 },
+      { label: '100 جم', price: 30 },
+      { label: '250 جم', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'تصنع برجر بيتي نظيف ولذيذ أفضل من الجاهز',
@@ -3245,9 +3267,11 @@ const PRODUCTS = [
     reviews: 91,
     isFeatured: false,
     variants: [
-      { label: 'توابل بيتزا ومكرونة (50 جم)', price: 22 },
-      { label: 'توابل شطة وليمون (50 جم)', price: 20 },
-      { label: 'عبوة 100 جم (النوع المفضل)', price: 38 },
+      { label: '50 جم (بيتزا / شطة وليمون)', price: 15 },
+      { label: '100 جم (النوع المفضل)', price: 30 },
+      { label: '250 جم (النوع المفضل)', price: 75 },
+      { label: '500 جم', price: 150 },
+      { label: '1 كجم', price: 300 },
     ],
     benefits: [
       'متوفر لدينا بقية أصناف شركة ويلز بالمحل (بيتزا، شطة وليمون، كباب، ستربس)',
@@ -3255,6 +3279,58 @@ const PRODUCTS = [
       'يمكن طلب أي نوع إضافي من ويلز عبر واتساب المحل مباشرة',
     ],
     usage: 'تُرش على صلصة البيتزا أو المكرونة أو البطاطس الساخنة حسب النكهة المختارة.',
+  },
+  {
+    id: 'wells-garlic-powder',
+    category: 'wells-spices',
+    name: 'ثوم بودر (توم بودر)',
+    shortDesc: 'ثوم بودر مجفف نقي برائحة قوية للتتبيلات والمشاوي والبطاطس — 250 ج.م للكيلو',
+    origin: 'توابل ويلز / عطارة كنوز الأرض',
+    image: 'assets/images/prod-garlic-powder.jpg',
+    badge: 'جديد',
+    badgeType: 'gold',
+    rating: 4.9,
+    reviews: 112,
+    isFeatured: false,
+    variants: [
+      { label: '50 جم', price: 13 },
+      { label: '100 جم', price: 25 },
+      { label: '250 جم', price: 63 },
+      { label: '500 جم', price: 125 },
+      { label: '1 كجم', price: 250 },
+    ],
+    benefits: [
+      'بديل سريع وعملي للثوم الطازج في تتبيلات البانيه والمشاوي',
+      'نقي 100% خالٍ من النشا المضاف أو التكتل',
+      'سعر موحد ممتاز 250 ج.م للكيلو',
+    ],
+    usage: 'يُضاف للتتبيلات والصلصات والبطاطس المقلية والفشار، ويُحفظ محكماً بعيداً عن الرطوبة.',
+  },
+  {
+    id: 'wells-onion-powder',
+    category: 'wells-spices',
+    name: 'بصل بودر نقي',
+    shortDesc: 'بصل مجفف مطحون ناعم لتتبيلات الفراخ واللحمة والبرجر — 250 ج.م للكيلو',
+    origin: 'توابل ويلز / عطارة كنوز الأرض',
+    image: 'assets/images/prod-onion-powder.jpg',
+    badge: 'جديد',
+    badgeType: 'gold',
+    rating: 4.9,
+    reviews: 108,
+    isFeatured: false,
+    variants: [
+      { label: '50 جم', price: 13 },
+      { label: '100 جم', price: 25 },
+      { label: '250 جم', price: 63 },
+      { label: '500 جم', price: 125 },
+      { label: '1 كجم', price: 250 },
+    ],
+    benefits: [
+      'يعطي عمقاً ونكهة بصل غنية بدون ماء زائد في الكفتة والبرجر',
+      'مثالي لتتبيلة البانيه والاستربس والبطاطس والصوصات',
+      'سعر موحد ممتاز 250 ج.م للكيلو',
+    ],
+    usage: 'يُخلط مع البهارات أو التتبيلات الجافة، ويُحفظ في برطمان محكم الغلق.',
   },
 
   /* ===================== شيكولاتة نوتيلا Nutella (4 منتجات) ===================== */
