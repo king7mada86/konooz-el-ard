@@ -1207,7 +1207,7 @@
         window.location.reload();
       });
       navigator.serviceWorker
-        .register('./sw.js?v=20', { updateViaCache: 'none' })
+        .register('./sw.js?v=21', { updateViaCache: 'none' })
         .then((reg) => {
           reg.update().catch(() => {});
         })
