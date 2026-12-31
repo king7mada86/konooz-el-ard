@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kunuz-al-ard-v28';
+const CACHE_NAME = 'kunuz-al-ard-v29';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,11 +9,11 @@ const CORE_ASSETS = [
   './articles/index.html',
   './stories/index.html',
   './stories/seven-well-ch1.html',
-  './css/styles.css?v=28',
-  './js/data.js?v=28',
-  './js/app.js?v=28',
-  './js/share.js?v=28',
-  './js/protect.js?v=28',
+  './css/styles.css?v=29',
+  './js/data.js?v=29',
+  './js/app.js?v=29',
+  './js/share.js?v=29',
+  './js/protect.js?v=29',
   './manifest.webmanifest',
   './assets/icons/favicon-64.png',
   './assets/icons/logo.jpg',
