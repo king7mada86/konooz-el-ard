@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حالة الطقس اليوم وتوقعات الأسبوع في مصر | عطارة كنوز الأرض</title>
+  <meta name="description" content="تابع درجات الحرارة اليوم، الرطوبة، سرعة الرياح، وتوقعات الطقس للأيام القادمة في إدفو وأسوان والأقصر والقاهرة والإسكندرية وجميع محافظات مصر." />
+  <meta name="theme-color" content="#103344" />
+  <meta property="og:title" content="حالة الطقس اليوم وتوقعات الأسبوع في مصر | عطارة كنوز الأرض" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/store/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=32" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="prayer.html" class="prayer-nav-btn">الصلاة</a>
+        <a href="weather.html" class="prayer-nav-btn active">الطقس</a>
+        <a href="adhkar.html" class="nav-link">الأذكار</a>
+        <a href="ramadan-box.html" class="nav-link">كرتونة رمضان</a>
+        <a href="rates.html" class="rates-nav-btn">الذهب والعملات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero weather-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <span>حالة الطقس اليوم</span>
+        </nav>
+        <h1>☀️ حالة الطقس اليوم في مصر</h1>
+        <p>تابع درجة الحرارة الآن، الإحساس الفعلي، الرطوبة، وسرعة الرياح في إدفو وأسوان وكل محافظات مصر مع توقعات الأيام القادمة.</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <div class="prayer-controls-card">
+          <div class="prayer-loc-info">
+            <strong id="weatherCityLabel">📍 إدفو — أسوان</strong>
+            <span id="weatherStatusText">جارٍ جلب حالة الطقس اللحظية...</span>
+          </div>
+          <div class="prayer-control-actions">
+            <select id="weatherCitySelect" class="prayer-select" aria-label="اختر المدينة">
+              <option value="24.9791,32.8758,Edfu,إدفو — أسوان">إدفو — أسوان</option>
+              <option value="24.0889,32.8998,Aswan,أسوان">أسوان</option>
+              <option value="25.6872,32.6396,Luxor,الأقصر">الأقصر</option>
+              <option value="26.1551,32.7160,Qena,قنا">قنا</option>
+              <option value="26.5569,31.6948,Sohag,سوهاج">سوهاج</option>
+              <option value="27.1809,31.1837,Asyut,أسيوط">أسيوط</option>
+              <option value="28.1099,30.7503,Minya,المنيا">المنيا</option>
+              <option value="30.0444,31.2357,Cairo,القاهرة">القاهرة</option>
+              <option value="30.0131,31.2089,Giza,الجيزة">الجيزة</option>
+              <option value="31.2001,29.9187,Alexandria,الإسكندرية">الإسكندرية</option>
+              <option value="31.0409,31.3785,Mansoura,المنصورة">المنصورة</option>
+              <option value="30.7865,31.0004,Tanta,طنطا">طنطا</option>
+              <option value="31.2653,32.3019,Port Said,بورسعيد">بورسعيد</option>
+              <option value="29.9668,32.5498,Suez,السويس">السويس</option>
+              <option value="27.2579,33.8116,Hurghada,الغردقة">الغردقة</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="weatherGpsBtn">📍 موقعي الآن</button>
+          </div>
+        </div>
+
+        <div class="weather-current-card" id="weatherCurrentCard">
+          <div class="wc-main">
+            <div class="wc-icon" id="wcIcon">☀️</div>
+            <div>
+              <div class="wc-temp" id="wcTemp">--°C</div>
+              <div class="wc-desc" id="wcDesc">جارٍ التحميل...</div>
+            </div>
+          </div>
+          <div class="wc-stats">
+            <div><span>الإحساس</span><strong id="wcFeels">--°</strong></div>
+            <div><span>الرطوبة</span><strong id="wcHumidity">--%</strong></div>
+            <div><span>الرياح</span><strong id="wcWind">-- كم/س</strong></div>
+          </div>
+        </div>
+
+        <div class="story-moral-box" id="weatherAdviceBox" style="margin-top:1.1rem;">
+          <strong>💡 نصيحة اليوم:</strong> جارٍ تجهيز النصيحة المناسبة لحالة الجو...
+        </div>
+
+        <h2 class="section-title" style="font-size:1.6rem; margin:1.6rem 0 0.9rem; color:#12291E;">توقعات الطقس للأيام القادمة</h2>
+        <div class="weather-forecast-grid" id="weatherForecastGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="prayer.html">الصلاة ورمضان</a>
+        <a href="adhkar.html">السبحة والأذكار</a>
+        <a href="ramadan-box.html">كرتونة رمضان</a>
+        <a href="recipes-picker.html">هتطبخ إيه؟</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/weather.js?v=32"></script>
+  <script src="js/dhikr.js?v=32"></script>
+  <script src="js/radio.js?v=32"></script>
+</body>
+</html>

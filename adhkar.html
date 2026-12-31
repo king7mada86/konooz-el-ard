@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السبحة الإلكترونية وأذكار الصباح والمساء | عطارة كنوز الأرض</title>
+  <meta name="description" content="سبحة إلكترونية باللمس تحفظ عدد تسبيحاتك تلقائياً، مع أذكار الصباح والمساء والنوم وأدعية شهر رمضان المبارك بخط كبير وواضح ومريح للعين." />
+  <meta name="theme-color" content="#123024" />
+  <meta property="og:title" content="السبحة الإلكترونية وأذكار الصباح والمساء | عطارة كنوز الأرض" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/store/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=32" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="prayer.html" class="prayer-nav-btn">الصلاة</a>
+        <a href="adhkar.html" class="prayer-nav-btn active">السبحة والأذكار</a>
+        <a href="ramadan-box.html" class="nav-link">كرتونة رمضان</a>
+        <a href="stories/index.html" class="stories-nav-btn">قصص وحكايات</a>
+        <a href="rates.html" class="rates-nav-btn">الذهب والعملات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero prayer-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <span>السبحة الإلكترونية والأذكار</span>
+        </nav>
+        <h1>📿 السبحة الإلكترونية وأذكار المسلم</h1>
+        <p>سبحة ذكية تحفظ عدد تسبيحاتك تلقائياً على جهازك مع اهتزاز خفيف عند كل تسبيحة، وأذكار الصباح والمساء والنوم وأدعية رمضان بخط كبير ومريح للعين.</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <!-- السبحة الإلكترونية -->
+        <div class="tasbeeh-card">
+          <div class="tasbeeh-presets" id="tasbeehPresets"></div>
+          <div class="tasbeeh-active-text" id="tasbeehPhrase">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+          <button type="button" class="tasbeeh-circle" id="tasbeehTapBtn" aria-label="اضغط للتسبيح">
+            <span class="tasbeeh-count" id="tasbeehCount">0</span>
+            <span class="tasbeeh-hint">اضغط للتسبيح</span>
+          </button>
+          <div class="tasbeeh-meta-row">
+            <span>الهدف الحالي:
+              <select id="tasbeehTarget" class="prayer-select" style="padding:0.28rem 0.6rem;">
+                <option value="33">33 مرة</option>
+                <option value="100">100 مرة</option>
+                <option value="0">مفتوح</option>
+              </select>
+            </span>
+            <span>الإجمالي المحفوظ اليوم: <strong id="tasbeehTotal">0</strong></span>
+            <button type="button" class="btn btn-outline btn-sm" id="tasbeehResetBtn">↺ تصفير العداد</button>
+            <button type="button" class="btn btn-outline btn-sm" id="tasbeehVibeBtn">📳 الاهتزاز: مفعّل</button>
+          </div>
+          <div class="chapter-progress-bar" style="max-width:420px;margin:0.9rem auto 0;"><div class="chapter-progress-fill" id="tasbeehProgress" style="width:0%;"></div></div>
+        </div>
+
+        <!-- إعلان مباشر هادئ أعلى الأذكار -->
+        <aside class="sponsor-slot compact" data-ad-slot="adhkar-mid" aria-label="مساحة إعلانية">
+          <div class="sponsor-content">
+            <span class="sponsor-badge">📢 مساحة إعلانية • صفحة السبحة والأذكار</span>
+            <h3>أعلن أمام زوار الصفحة اليومية كل صباح ومساء</h3>
+            <p>صفحة الأذكار والسبحة من أكثر الصفحات زيارة يومياً — مساحة مناسبة لكل نشاط محلي في إدفو وأسوان.</p>
+            <span class="sponsor-meta">إعلان مباشر • واتساب: 01115988939</span>
+          </div>
+          <a class="sponsor-cta" href="https://wa.me/201115988939?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D8%B7%D8%A7%D8%B1%D8%A9%20%D9%83%D9%86%D9%88%D8%B2%20%D8%A7%D9%84%D8%A3%D8%B1%D8%B6%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B3%D8%A8%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%A3%D8%B0%D9%83%D8%A7%D8%B1." target="_blank" rel="noopener"><span>احجز الآن</span></a>
+        </aside>
+
+        <!-- تبويبات الأذكار -->
+        <div class="stories-filter-bar" id="adhkarTabs" role="tablist" style="margin-top:1.5rem;">
+          <button type="button" class="story-filter-chip active" data-tab="morning">🌅 أذكار الصباح</button>
+          <button type="button" class="story-filter-chip" data-tab="evening">🌇 أذكار المساء</button>
+          <button type="button" class="story-filter-chip" data-tab="sleep">🌙 أذكار النوم</button>
+          <button type="button" class="story-filter-chip" data-tab="ramadan">✨ أدعية رمضان</button>
+        </div>
+        <div class="adhkar-list" id="adhkarList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="prayer.html">الصلاة ورمضان</a>
+        <a href="ramadan-box.html">كرتونة رمضان</a>
+        <a href="recipes-picker.html">هتطبخ إيه؟</a>
+        <a href="weather.html">الطقس</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/adhkar.js?v=32"></script>
+  <script src="js/radio.js?v=32"></script>
+</body>
+</html>

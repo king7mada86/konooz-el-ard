@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هتطبخ إيه النهارده؟ | اقتراحات أكلات مصرية وفطار وسحور رمضان</title>
+  <meta name="description" content="وداعاً لحيرة كل يوم! أداة تفاعلية تقترح عليك وجبة غداء أو فطار وسحور رمضان مع المكونات والبهارات المطلوبة وزر طلبها عبر واتساب من عطارة كنوز الأرض." />
+  <meta name="theme-color" content="#1B3B2B" />
+  <meta property="og:title" content="هتطبخ إيه النهارده؟ | اقتراحات أكلات مصرية ورمضانية" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/images/spices.jpg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=32" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="prayer.html" class="prayer-nav-btn">الصلاة</a>
+        <a href="ramadan-box.html" class="nav-link">كرتونة رمضان</a>
+        <a href="recipes-picker.html" class="stories-nav-btn active">هتطبخ إيه؟</a>
+        <a href="adhkar.html" class="nav-link">الأذكار</a>
+        <a href="rates.html" class="rates-nav-btn">الذهب والعملات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <span>هتطبخ إيه النهارده؟</span>
+        </nav>
+        <h1>🍲 هتطبخ إيه النهارده؟</h1>
+        <p>وداعاً لحيرة كل يوم! اضغط الزر وهنقترحلك أكلة مصرية أصيلة أو فطار وسحور رمضان مع المكونات والبهارات المطلوبة من عطارة كنوز الأرض.</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <div class="stories-filter-bar" id="mealFilters">
+          <button type="button" class="story-filter-chip active" data-meal-cat="all">الكل</button>
+          <button type="button" class="story-filter-chip" data-meal-cat="lunch">غداء مصري</button>
+          <button type="button" class="story-filter-chip" data-meal-cat="iftar">فطار رمضان</button>
+          <button type="button" class="story-filter-chip" data-meal-cat="suhoor">سحور رمضان</button>
+          <button type="button" class="story-filter-chip" data-meal-cat="budget">أكلات اقتصادية</button>
+        </div>
+
+        <div class="meal-picker-card" id="mealPickerCard">
+          <span class="story-cat-pill" id="mealCatPill">غداء مصري</span>
+          <h2 id="mealTitle">...</h2>
+          <p class="meal-desc" id="mealDesc"></p>
+          <div class="meal-meta-row">
+            <span id="mealTime"></span>
+            <span id="mealSpice"></span>
+          </div>
+          <h3 style="margin-top:1.1rem;color:#12291E;">🛒 المكونات والبهارات المطلوبة:</h3>
+          <ul class="meal-ing-list" id="mealIngredients"></ul>
+          <div class="meal-tip-box" id="mealTip"></div>
+          <div class="meal-actions">
+            <button type="button" class="btn btn-primary" id="pickAnotherMealBtn">🎲 اقترح أكلة تانية</button>
+            <a class="btn btn-outline" id="orderMealWaBtn" href="#" target="_blank" rel="noopener">💬 اطلب المكونات واتساب</a>
+            <button type="button" class="btn btn-outline" id="shareMealBtn">📤 شارك الفكرة</button>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="font-size:1.55rem; margin:2rem 0 0.9rem; color:#12291E;">كل الأفكار المقترحة</h2>
+        <div class="meals-mini-grid" id="mealsMiniGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="prayer.html">الصلاة ورمضان</a>
+        <a href="adhkar.html">السبحة والأذكار</a>
+        <a href="ramadan-box.html">كرتونة رمضان</a>
+        <a href="weather.html">الطقس</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/recipes-picker.js?v=32"></script>
+  <script src="js/dhikr.js?v=32"></script>
+  <script src="js/radio.js?v=32"></script>
+</body>
+</html>

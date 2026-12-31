@@ -4918,3 +4918,405 @@ a {
   .imsakiyah-table-wrap { overflow: visible; box-shadow: none; }
   .imsakiyah-table { min-width: 0; font-size: 0.78rem; }
 }
+
+/* ==========================================================================
+   السبحة والأذكار + كرتونة رمضان + هتطبخ إيه + الطقس + الزكاة + إذاعة القرآن
+   ========================================================================== */
+.tasbeeh-card {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(20, 83, 56, 0.22);
+  border-radius: 22px;
+  padding: 1.65rem 1.2rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.4rem;
+}
+
+.tasbeeh-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.tasbeeh-active-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.3rem + 0.8vw, 2.15rem);
+  color: #0E3D28;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.tasbeeh-circle {
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  border: 6px solid #D8AD5C;
+  background: radial-gradient(circle at 35% 30%, #246646 0%, #0E3524 100%);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 32px rgba(14, 53, 36, 0.28);
+  transition: transform 0.1s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tasbeeh-circle:active,
+.tasbeeh-circle.pulse-tap {
+  transform: scale(0.95);
+}
+
+.tasbeeh-count {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #FFE49E;
+}
+
+.tasbeeh-hint {
+  font-size: 0.9rem;
+  font-weight: 700;
+  opacity: 0.92;
+  margin-top: 0.2rem;
+}
+
+.tasbeeh-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  font-size: 0.92rem;
+  color: #1F1B17;
+  font-weight: 600;
+}
+
+.adhkar-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.dhikr-item-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(20, 83, 56, 0.18);
+  border-right: 4px solid #145338;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  transition: opacity 0.25s ease, background 0.25s ease;
+}
+
+.dhikr-item-card.is-done {
+  background: #EEF7F1;
+  opacity: 0.78;
+}
+
+.dhikr-item-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.26rem, 1.15rem + 0.35vw, 1.48rem);
+  color: #111111;
+  line-height: 1.95;
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+}
+
+.dhikr-item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.dhikr-item-virtue {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #3E362E;
+}
+
+.dhikr-count-btn {
+  padding: 0.44rem 1.05rem;
+  border-radius: 999px;
+  border: none;
+  background: #145338;
+  color: #FFF6DD;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dhikr-item-card.is-done .dhikr-count-btn {
+  background: #2E7D32;
+}
+
+/* Ramadan Box Calculator */
+.box-config-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(138, 30, 63, 0.2);
+  border-radius: 18px;
+  padding: 1.35rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.box-config-group label {
+  display: block;
+  font-weight: 800;
+  color: #2B0A16;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
+.box-slider {
+  width: 100%;
+  accent-color: #8A1E3F;
+  margin-bottom: 0.65rem;
+}
+
+.box-tier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.box-qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid rgba(27, 59, 43, 0.28);
+  border-radius: 9px;
+  padding: 0.16rem 0.32rem;
+  background: #FFFDF9;
+}
+
+.box-qty-ctrl button {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: #145338;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.box-qty-ctrl span {
+  min-width: 20px;
+  font-weight: 800;
+}
+
+.box-row-off {
+  opacity: 0.5;
+}
+
+.box-summary-card {
+  margin-top: 1.15rem;
+  background: linear-gradient(135deg, #FFF7EE 0%, #EFF8F3 100%);
+  border: 1.5px solid rgba(20, 83, 56, 0.26);
+  border-radius: 18px;
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.box-sum-label { font-size: 0.92rem; font-weight: 700; color: #302A24; }
+.box-sum-total { font-size: 2.15rem; font-weight: 800; color: #0E3D28; line-height: 1.2; }
+.box-ship-hint { font-size: 0.88rem; font-weight: 800; }
+
+/* Meal Picker */
+.meal-picker-card {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(27, 59, 43, 0.18);
+  border-radius: 20px;
+  padding: 1.65rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.meal-picker-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.35rem + 0.5vw, 2rem);
+  color: #12291E;
+  margin: 0.65rem 0 0.45rem;
+}
+
+.meal-desc { font-size: 1.06rem; color: #1E1B18; margin: 0 0 0.75rem; line-height: 1.75; }
+.meal-meta-row { display: flex; gap: 1rem; flex-wrap: wrap; font-weight: 800; font-size: 0.9rem; color: #6D1D36; }
+.meal-ing-list { padding-right: 1.35rem; margin: 0.6rem 0 1rem; font-size: 1.05rem; color: #111; line-height: 1.9; font-weight: 600; }
+.meal-tip-box { background: #FFF8EC; border-right: 4px solid #C2913B; border-radius: 10px; padding: 0.85rem 1rem; color: #1A1714; font-size: 0.96rem; margin-bottom: 1.2rem; }
+.meal-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+.meals-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.meal-mini-card {
+  text-align: right;
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 59, 43, 0.18);
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.meal-mini-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.meal-mini-card strong { font-size: 1rem; color: #12291E; line-height: 1.45; }
+.meal-mini-card small { font-size: 0.8rem; color: #4A4239; font-weight: 700; }
+
+/* Weather */
+.weather-hero {
+  background: linear-gradient(135deg, #0D2D3E 0%, #15516E 55%, #1B3B2B 100%);
+}
+
+.weather-current-card {
+  background: linear-gradient(135deg, #103A50 0%, #1A5C78 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.wc-main { display: flex; align-items: center; gap: 1rem; }
+.wc-icon { font-size: 3.6rem; line-height: 1; }
+.wc-temp { font-size: 2.9rem; font-weight: 800; line-height: 1.05; }
+.wc-desc { font-size: 1.08rem; font-weight: 700; color: #E2F4FF; }
+.wc-stats { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.wc-stats div { display: flex; flex-direction: column; text-align: center; }
+.wc-stats span { font-size: 0.8rem; opacity: 0.85; }
+.wc-stats strong { font-size: 1.18rem; color: #FFE39E; }
+
+.weather-forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.75rem;
+}
+
+.wf-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 58, 80, 0.2);
+  border-radius: 14px;
+  padding: 0.95rem 0.6rem;
+  text-align: center;
+}
+
+.wf-day { font-weight: 800; color: #103A50; font-size: 0.92rem; }
+.wf-icon { font-size: 2rem; margin: 0.35rem 0; }
+.wf-temps { font-size: 1.05rem; color: #12291E; }
+.wf-temps span { color: #64748B; font-size: 0.9rem; margin-right: 0.3rem; }
+.wf-desc { font-size: 0.78rem; color: #3E3A36; font-weight: 600; margin-top: 0.2rem; }
+
+/* Zakat Calculator on rates.html */
+.zakat-calc-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.1rem;
+}
+
+.zakat-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.zakat-note { font-size: 0.9rem; font-weight: 700; color: #0E3D28; margin: 0.25rem 0 0; }
+.zakat-result {
+  margin-top: 1rem;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  background: #EFF8F3;
+  border: 1px solid rgba(20, 83, 56, 0.25);
+  color: #12291E;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+/* Home 6-tool grid */
+.utilities-home-grid.six-tools {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Quran Radio Mini Player */
+.quran-radio-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 88;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.62rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 220, 165, 0.55);
+  background: linear-gradient(135deg, #103324 0%, #1F573C 100%);
+  color: #FFF4D6;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(10, 35, 22, 0.28);
+}
+
+.quran-radio-fab.is-playing {
+  background: linear-gradient(135deg, #8A1E3F 0%, #145338 100%);
+}
+
+.quran-radio-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 72px;
+  width: min(310px, calc(100vw - 32px));
+  background: #102D20;
+  color: #FFF6E0;
+  border: 1px solid rgba(244, 220, 165, 0.45);
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36);
+  z-index: 95;
+  display: none;
+}
+
+.quran-radio-panel.open { display: block; }
+.qr-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.65rem; font-size: 0.86rem; color: #FFE082; }
+.qr-close { background: none; border: none; color: #fff; font-size: 1.25rem; cursor: pointer; }
+.qr-select { width: 100%; padding: 0.48rem 0.6rem; border-radius: 9px; border: 1px solid rgba(244,220,165,0.35); background: #1A402E; color: #fff; font-family: inherit; font-size: 0.86rem; margin-bottom: 0.7rem; }
+.qr-controls { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.qr-play-btn { padding: 0.48rem 0.95rem; border-radius: 10px; border: none; background: #D8AD5C; color: #102D20; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+.qr-play-btn.is-playing { background: #E11D48; color: #fff; }
+.qr-status { font-size: 0.76rem; color: #E2F4EA; }
+
+@media (max-width: 960px) {
+  .utilities-home-grid.six-tools { grid-template-columns: repeat(2, 1fr); }
+  .box-config-card, .zakat-calc-grid { grid-template-columns: 1fr; }
+  .meals-mini-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 680px) {
+  .utilities-home-grid.six-tools, .meals-mini-grid, .zakat-fields { grid-template-columns: 1fr; }
+  .quran-radio-fab { bottom: 82px; right: 12px; padding: 0.56rem 0.75rem; }
+  .qr-fab-text { display: none; }
+  .quran-radio-panel { bottom: 132px; right: 12px; left: 12px; width: auto; }
+  .dhikr-toast { bottom: 136px; }
+}

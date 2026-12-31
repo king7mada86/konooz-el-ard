@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة كرتونة وشنطة رمضان الذكية | عطارة كنوز الأرض</title>
+  <meta name="description" content="احسب كميات وسعر كرتونة ومستلزمات شهر رمضان حسب عدد أفراد أسرتك بالأسعار الحقيقية من متجر عطارة كنوز الأرض، واطلبها كاملة عبر واتساب بضغطة واحدة." />
+  <meta name="theme-color" content="#6D1D36" />
+  <meta property="og:title" content="حاسبة كرتونة وشنطة رمضان الذكية | عطارة كنوز الأرض" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/store/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=32" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="prayer.html" class="prayer-nav-btn">الصلاة</a>
+        <a href="ramadan-box.html" class="stories-nav-btn active">كرتونة رمضان</a>
+        <a href="recipes-picker.html" class="nav-link">هتطبخ إيه؟</a>
+        <a href="adhkar.html" class="nav-link">الأذكار</a>
+        <a href="rates.html" class="rates-nav-btn">الذهب والعملات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero stories-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <span>حاسبة كرتونة رمضان</span>
+        </nav>
+        <h1>🌙 حاسبة «كرتونة وشنطة رمضان» الذكية</h1>
+        <p>اختار عدد أفراد أسرتك ونوع الباقة، وهيحسبلك الموقع فوراً الكميات المناسبة لرمضان بالسعر الحقيقي من عطارة كنوز الأرض — مع إمكانية تعديل أي صنف والطلب مباشرة عبر واتساب!</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <div class="box-config-card">
+          <div class="box-config-group">
+            <label for="familySizeRange">عدد أفراد الأسرة: <strong id="familySizeVal">4 أفراد</strong></label>
+            <input type="range" id="familySizeRange" min="1" max="10" value="4" class="box-slider" />
+            <div class="box-tier-chips" id="quickFamilyBtns">
+              <button type="button" class="story-filter-chip" data-fam="2">فردين</button>
+              <button type="button" class="story-filter-chip active" data-fam="4">4 أفراد</button>
+              <button type="button" class="story-filter-chip" data-fam="6">6 أفراد</button>
+              <button type="button" class="story-filter-chip" data-fam="8">8 أفراد</button>
+            </div>
+          </div>
+          <div class="box-config-group">
+            <label>اختار مستوى الكرتونة:</label>
+            <div class="box-tier-chips" id="tierBtns">
+              <button type="button" class="story-filter-chip" data-tier="economy">اقتصادية (الأساسيات)</button>
+              <button type="button" class="story-filter-chip active" data-tier="balanced">متوسطة (العائلة)</button>
+              <button type="button" class="story-filter-chip" data-tier="baraka">البركة الشاملة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="imsakiyah-table-wrap">
+          <table class="imsakiyah-table" id="ramadanBoxTable">
+            <thead>
+              <tr>
+                <th>الصنف</th>
+                <th>الوحدة</th>
+                <th>سعر الوحدة</th>
+                <th>الكمية (عدّل براحتك)</th>
+                <th>الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody id="ramadanBoxBody"></tbody>
+          </table>
+        </div>
+
+        <div class="box-summary-card">
+          <div>
+            <span class="box-sum-label">إجمالي كرتونة رمضان التقديري (<span id="sumItemsCount">0</span> صنف)</span>
+            <div class="box-sum-total" id="boxGrandTotal">0 ج.م</div>
+            <span id="boxShippingHint" class="box-ship-hint"></span>
+          </div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <a id="orderBoxWaBtn" class="btn btn-primary" style="background:#25D366;border-color:#25D366;color:#fff;" href="#" target="_blank" rel="noopener">💬 اطلب الكرتونة كاملة عبر واتساب</a>
+            <button type="button" class="btn btn-outline" id="copyBoxListBtn">📋 نسخ القائمة</button>
+          </div>
+        </div>
+
+        <p class="imsakiyah-note">💡 <strong>ملاحظة:</strong> جميع الأسعار مأخوذة مباشرة من أسعار متجر عطارة كنوز الأرض الحالية، وتُطبّق ميزة الشحن المجاني عند الطلب فوق <strong>500 ج.م</strong> أو خصم <strong>10%</strong> بكود <code>KUNUZ10</code>. للكميات الخيرية وتوزيع شنط رمضان بالجملة تواصل معنا عبر واتساب <code>01115988939</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="prayer.html">الصلاة ورمضان</a>
+        <a href="adhkar.html">السبحة والأذكار</a>
+        <a href="recipes-picker.html">هتطبخ إيه؟</a>
+        <a href="weather.html">الطقس</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/ramadan-box.js?v=32"></script>
+  <script src="js/dhikr.js?v=32"></script>
+  <script src="js/radio.js?v=32"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=31" />
+  <link rel="stylesheet" href="css/styles.css?v=32" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -161,6 +161,38 @@
           </article>
         </div>
 
+
+        <!-- حاسبة زكاة المال والذهب + حاسبة المصنعية (مربوطة بسعر الذهب اللحظي) -->
+        <section id="zakatCalcSection" class="zakat-section">
+          <h2 class="section-title" style="font-size:1.7rem; margin:2rem 0 0.9rem; color:#12291E;">🧮 حاسبة زكاة المال والذهب + حاسبة المصنعية</h2>
+          <div class="zakat-calc-grid">
+            <div class="converter-box" style="margin:0;">
+              <h2>حاسبة زكاة المال (2.5%)</h2>
+              <p class="zakat-note" id="nisabLiveText">نصاب الزكاة (85 جرام ذهب عيار 21): جارٍ الحساب...</p>
+              <div class="zakat-fields">
+                <div class="form-group"><label for="zkCash">النقدية + الحسابات البنكية (ج.م)</label><input type="number" id="zkCash" min="0" value="0" /></div>
+                <div class="form-group"><label for="zkGoldGrams">وزن الذهب المدّخر (جرام عيار 21)</label><input type="number" id="zkGoldGrams" min="0" step="0.1" value="0" /></div>
+                <div class="form-group"><label for="zkTrade">بضاعة أو استثمارات (ج.م)</label><input type="number" id="zkTrade" min="0" value="0" /></div>
+                <div class="form-group"><label for="zkDebts">الديون المستحقة عليك (تُخصم)</label><input type="number" id="zkDebts" min="0" value="0" /></div>
+              </div>
+              <div class="zakat-result" id="zkResult">أدخل القيم لحساب الزكاة تلقائياً</div>
+              <small style="display:block;margin-top:0.5rem;color:#3B352F;">* الحساب استرشادي بشرط مرور عام هجري كامل (حول) على بلوغ النصاب — يُراجع مع أهل العلم للحالات الخاصة.</small>
+            </div>
+            <div class="converter-box" style="margin:0;">
+              <h2>حاسبة سعر الذهب بالمصنعية</h2>
+              <div class="zakat-fields">
+                <div class="form-group">
+                  <label for="gmKarat">العيار</label>
+                  <select id="gmKarat"><option value="21">عيار 21</option><option value="24">عيار 24</option><option value="18">عيار 18</option></select>
+                </div>
+                <div class="form-group"><label for="gmWeight">الوزن بالجرام</label><input type="number" id="gmWeight" min="0" step="0.1" value="10" /></div>
+                <div class="form-group"><label for="gmFee">المصنعية والدمغة / جرام (ج.م)</label><input type="number" id="gmFee" min="0" value="120" /></div>
+              </div>
+              <div class="zakat-result" id="gmResult">جارٍ حساب السعر اللحظي...</div>
+            </div>
+          </div>
+        </section>
+
         <div class="prose-callout" style="margin-top:1.75rem;">
           <strong>إخلاء مسؤولية:</strong> أسعار الذهب والعملات المعروضة هنا <strong>استرشادية</strong> مُستمدة من بيانات السوق العالمي الفورية لأغراض المتابعة العامة فقط، وقد تختلف قليلاً عن أسعار الشراء/البيع الفعلية في البنوك أو محلات الصاغة.
         </div>
@@ -205,6 +237,7 @@
       ];
 
       let ratesToEgp = {};
+      let liveGold = { 24: 0, 21: 0, 18: 0 };
       function fmt(n, d = 2) {
         return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
       }
@@ -236,6 +269,8 @@
           const g21 = g24 * (21 / 24);
           const g18 = g24 * (18 / 24);
           const pound = g21 * 8;
+          liveGold = { 24: g24, 21: g21, 18: g18 };
+          updateZakatAndGold();
 
           document.getElementById('spotGoldBadge').textContent = `الأوقية عالمياً: $${fmt(xauUsd)}`;
           document.getElementById('goldGrid').innerHTML = `
@@ -273,12 +308,48 @@
 
       document.getElementById('convAmount').addEventListener('input', renderConverter);
       document.getElementById('convCurrency').addEventListener('change', renderConverter);
+      
+      function updateZakatAndGold() {
+        const g21 = liveGold[21] || 0;
+        const nisab = g21 * 85;
+        const nisabEl = document.getElementById('nisabLiveText');
+        if (nisabEl) nisabEl.textContent = g21 ? `نصاب الزكاة (85 جم عيار 21): ${fmt(nisab, 0)} ج.م` : 'نصاب الزكاة: جارٍ تحميل سعر الذهب...';
+        const cash = parseFloat(document.getElementById('zkCash').value) || 0;
+        const gGrams = parseFloat(document.getElementById('zkGoldGrams').value) || 0;
+        const trade = parseFloat(document.getElementById('zkTrade').value) || 0;
+        const debts = parseFloat(document.getElementById('zkDebts').value) || 0;
+        const net = Math.max(0, cash + (gGrams * g21) + trade - debts);
+        const zkOut = document.getElementById('zkResult');
+        if (!g21) {
+          zkOut.textContent = 'جارٍ تحميل سعر الذهب...';
+        } else if (net >= nisab) {
+          zkOut.innerHTML = `✅ وجبت الزكاة • صافي المال: <strong>${fmt(net, 0)} ج.م</strong><br>مقدار الزكاة (2.5%): <strong style="color:#0E3D28;font-size:1.35rem;">${fmt(net * 0.025, 0)} ج.م</strong>`;
+        } else {
+          zkOut.innerHTML = `صافي المال: <strong>${fmt(net, 0)} ج.م</strong> — لم يبلغ النصاب (${fmt(nisab, 0)} ج.م) بعد.`;
+        }
+        const karat = document.getElementById('gmKarat').value;
+        const weight = parseFloat(document.getElementById('gmWeight').value) || 0;
+        const fee = parseFloat(document.getElementById('gmFee').value) || 0;
+        const unit = liveGold[karat] || 0;
+        const gmOut = document.getElementById('gmResult');
+        if (unit) {
+          const total = weight * (unit + fee);
+          gmOut.innerHTML = `سعر الجرام بدون مصنعية: ${fmt(unit, 0)} ج.م<br>الإجمالي التقديري: <strong style="color:#0E3D28;font-size:1.35rem;">${fmt(total, 0)} ج.م</strong>`;
+        }
+      }
+      ['zkCash','zkGoldGrams','zkTrade','zkDebts','gmKarat','gmWeight','gmFee'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateZakatAndGold);
+        if (el) el.addEventListener('change', updateZakatAndGold);
+      });
+
       document.getElementById('refreshRatesBtn').addEventListener('click', loadRates);
       loadRates();
       setInterval(loadRates, 180000); // تحديث تلقائي كل 3 دقائق
     })();
   </script>
-  <script src="js/news-ticker.js?v=31"></script>
-  <script src="js/dhikr.js?v=31"></script>
+  <script src="js/news-ticker.js?v=32"></script>
+  <script src="js/dhikr.js?v=32"></script>
+  <script src="js/radio.js?v=32"></script>
 </body>
 </html>
