@@ -6068,3 +6068,176 @@ a {
   .hijri-today-banner,
   .wheel-studio { grid-template-columns: 1fr; }
 }
+
+/* ==================== v35: Invoice Maker, Kids Ramadan & 30-Day Social Plan ==================== */
+
+/* 1. Invoice & Quote Generator */
+.invoice-builder-grid { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.4rem; }
+.inv-picker-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr auto;
+  gap: 0.65rem;
+  margin-bottom: 0.7rem;
+}
+.inv-manual-row {
+  display: grid;
+  grid-template-columns: 2fr 0.7fr 0.8fr auto;
+  gap: 0.65rem;
+}
+.inv-picker-row input, .inv-picker-row select, .inv-manual-row input {
+  padding: 0.62rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  background: #fff;
+}
+.invoice-sheet {
+  background: #FFFFFF;
+  border: 2px solid #0E3D28;
+  border-radius: 16px;
+  padding: 1.6rem;
+  box-shadow: 0 12px 30px rgba(14, 61, 40, 0.1);
+}
+.inv-sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #C9962E;
+}
+.inv-brand { display: flex; align-items: center; gap: 0.85rem; }
+.inv-brand img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; border: 2px solid #C9962E; }
+.inv-brand h2 { margin: 0; color: #0E3D28; font-size: 1.45rem; }
+.inv-brand p { margin: 0.15rem 0; color: #444; font-size: 0.9rem; font-weight: 600; }
+.inv-brand small { color: #666; font-size: 0.8rem; }
+.inv-meta-box {
+  background: #F4F9F6;
+  border: 1px solid #B5D9C5;
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  min-width: 210px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.inv-meta-box strong { display: block; font-size: 1.15rem; color: #0E3D28; margin-bottom: 0.15rem; }
+.inv-cust-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  background: #FAF8F2;
+  border: 1px solid #E5DFC8;
+  border-radius: 10px;
+  padding: 0.7rem 0.95rem;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+}
+.inv-table { width: 100%; border-collapse: collapse; min-width: 580px; }
+.inv-table th { background: #0E3D28; color: #fff; padding: 0.65rem 0.6rem; font-size: 0.9rem; text-align: right; }
+.inv-table td { border-bottom: 1px solid #E2E6E2; padding: 0.5rem 0.45rem; font-size: 0.92rem; }
+.inv-cell-input {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 0.25rem 0.3rem;
+  border-radius: 6px;
+}
+.inv-cell-input:hover, .inv-cell-input:focus { border-color: #B7D4C5; background: #F7FBF9; outline: none; }
+.inv-cell-num { max-width: 85px; }
+.inv-totals-wrap {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+  align-items: start;
+}
+.inv-notes-box { background: #FAF8F2; border-radius: 10px; padding: 0.8rem 1rem; font-size: 0.88rem; color: #444; }
+.inv-notes-box p { margin: 0.25rem 0 0; }
+.inv-totals-box { background: #F4F9F6; border: 1px solid #B5D9C5; border-radius: 12px; padding: 0.85rem 1rem; }
+.inv-totals-box > div { display: flex; justify-content: space-between; padding: 0.28rem 0; font-size: 0.94rem; }
+.inv-grand-total { border-top: 2px solid #0E3D28; margin-top: 0.35rem; padding-top: 0.5rem !important; font-size: 1.18rem !important; color: #0E3D28; }
+.inv-sheet-foot { margin-top: 1.1rem; padding-top: 0.65rem; border-top: 1px dashed #CBD4CE; text-align: center; font-size: 0.8rem; color: #666; }
+.inv-drafts-list { display: flex; flex-direction: column; gap: 0.55rem; }
+.inv-draft-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-ivory); font-size: 0.9rem; }
+.inv-draft-total { color: var(--emerald); font-weight: 800; margin-right: 0.6rem; }
+
+/* 2. Kids Ramadan Star Tracker */
+.kid-badges-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+.kid-badge { padding: 0.3rem 0.72rem; border-radius: 999px; background: #EFEFEF; color: #777; font-size: 0.82rem; font-weight: 700; }
+.kid-badge.unlocked { background: #FEF3D2; color: #7B4E05; border: 1px solid #E0B243; }
+.kid-tasks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+.kid-task-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-ivory);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: right;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+.kid-task-card:hover { transform: translateY(-1px); border-color: var(--emerald); }
+.kid-task-card.done { background: #E9F7EF; border-color: #1A7A4C; }
+.kid-task-icon { font-size: 1.7rem; }
+.kid-task-label { flex: 1; font-weight: 700; font-size: 0.96rem; color: #111; }
+.kid-task-star { font-weight: 800; color: #B8801C; font-size: 0.95rem; white-space: nowrap; }
+.kid-days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 0.5rem; }
+.kid-day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.58rem 0.4rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.kid-day-cell.part { background: #FEF8E8; border-color: #E3BF63; }
+.kid-day-cell.full { background: #E4F6EC; border-color: #1A7A4C; }
+.kid-day-cell.active { outline: 3px solid rgba(14, 61, 40, 0.35); border-color: #0E3D28; }
+
+/* 3. 30-Day Social Plan */
+.social-plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 0.95rem; margin-top: 1rem; }
+.sp-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.sp-card.is-done { background: #F0FAF4; border-color: #1A7A4C; }
+.sp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-size: 0.82rem; }
+.sp-day { background: #0E3D28; color: #fff; padding: 0.18rem 0.6rem; border-radius: 999px; font-weight: 800; }
+.sp-cat { color: #9A6F18; font-weight: 700; }
+.sp-done-toggle { margin-right: auto; display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; font-weight: 700; color: var(--emerald); }
+.sp-done-toggle input { accent-color: var(--emerald); width: 1rem; height: 1rem; }
+.sp-card h3 { margin: 0; font-size: 1.05rem; color: var(--emerald); }
+.sp-text { margin: 0; font-size: 0.93rem; line-height: 1.68; color: #222; }
+.sp-link-box { background: #F5F6F5; border-radius: 8px; padding: 0.38rem 0.6rem; font-size: 0.78rem; color: #444; word-break: break-all; text-align: left; }
+.sp-actions { margin-top: auto; display: flex; gap: 0.5rem; padding-top: 0.35rem; }
+
+@media (max-width: 900px) {
+  .inv-picker-row, .inv-manual-row, .inv-cust-bar, .inv-totals-wrap { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .no-print, .news-ticker-bar, .konooz-radio-fab, .konooz-radio-panel, .dhikr-toast, .wa-float, .fb-float {
+    display: none !important;
+  }
+  body { background: #fff !important; }
+  .prose-section { padding: 0 !important; }
+  .invoice-sheet { border: 1.5px solid #0E3D28; box-shadow: none !important; border-radius: 0 !important; }
+  .inv-cell-input { border: none !important; padding: 0 !important; }
+}

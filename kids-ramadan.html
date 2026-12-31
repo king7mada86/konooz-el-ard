@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جدول رمضان للأطفال والأسرة (شجرة النجوم) | عطارة كنوز الأرض</title>
+  <meta name="description" content="شجّع أطفالك في رمضان مع جدول المهام والنجوم اليومي (صلاة، صيام، أذكار، قرآن، بر الوالدين) وشهادة تقدير جاهزة للتحميل باسم الطفل." />
+  <meta name="theme-color" content="#123024" />
+  <meta property="og:title" content="جدول رمضان للأطفال والأسرة وشجرة النجوم | عطارة كنوز الأرض" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/store/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=35" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="kids-ramadan.html" class="prayer-nav-btn active">رمضان للأطفال</a>
+        <a href="prayer.html#imsakiyah" class="nav-link">إمساكية رمضان</a>
+        <a href="quran.html" class="nav-link">المصحف</a>
+        <a href="tools.html" class="nav-tools-pill">🧭 كل الأدوات</a>
+        <a href="stories/index.html" class="stories-nav-btn">قصص وحكايات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero prayer-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <a href="tools.html">كل الأدوات</a><span>/</span>
+          <span>جدول رمضان للأطفال</span>
+        </nav>
+        <h1>🌟 جدول رمضان للأطفال والأسرة (شجرة النجوم)</h1>
+        <p>شجّع طفلك يومياً بجمع النجوم عند إنجاز الصلوات والصيام والأذكار وقراءة القرآن ومساعدة الأسرة — مع شهادة تقدير جميلة باسمه!</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <!-- إعداد اسم الطفل وملخص النجوم -->
+        <div class="calc-card">
+          <div class="calc-grid-4" style="grid-template-columns:1.4fr 1fr 1fr auto;">
+            <div class="form-group">
+              <label for="kidNameInput">اسم البطل / البطلة</label>
+              <input type="text" id="kidNameInput" placeholder="مثال: يوسف / مريم" maxlength="32" />
+            </div>
+            <div class="form-group">
+              <label for="kidDaySelect">اختر اليوم الرمضاني</label>
+              <select id="kidDaySelect"></select>
+            </div>
+            <div class="calc-output-box">
+              <strong id="kidTotalStars">0 ⭐</strong>
+              <span>إجمالي النجوم (من 180)</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="kidResetBtn">↺ بدء جديد</button>
+          </div>
+          <div class="chapter-progress-bar" style="margin-top:0.9rem;height:12px;">
+            <div class="chapter-progress-fill" id="kidProgressFill" style="width:0%;"></div>
+          </div>
+          <div class="kid-badges-row" id="kidBadgesRow"></div>
+        </div>
+
+        <!-- مهام اليوم المختار -->
+        <div class="calc-card" style="margin-top:1.1rem;">
+          <h2 id="kidDayHeading">✨ مهام اليوم 1 من رمضان</h2>
+          <p class="calc-sub">اضغط على كل مهمة ينجزها طفلك اليوم ليحصل على نجمة جديدة ⭐ (تُحفظ تلقائياً على الجهاز).</p>
+          <div class="kid-tasks-grid" id="kidTasksGrid"></div>
+        </div>
+
+        <!-- شبكة الـ 30 يوماً -->
+        <div class="calc-card" style="margin-top:1.1rem;">
+          <h2>🌳 شجرة نجوم رمضان (30 يوماً)</h2>
+          <div class="kid-days-grid" id="kidDaysGrid"></div>
+        </div>
+
+        <!-- شهادة التقدير التشجيعية -->
+        <div class="calc-card" style="margin-top:1.1rem;text-align:center;">
+          <h2>🏅 شهادة تقدير وتشجيع باسم طفلك</h2>
+          <p class="calc-sub">تتحدّث الشهادة تلقائياً باسم طفلك وعدد نجومه — حمّلها صورة أو شاركها مع العائلة!</p>
+          <canvas id="kidCertCanvas" width="1200" height="800" style="width:100%;max-width:720px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,0.14);"></canvas>
+          <div class="cards-action-row" style="justify-content:center;margin-top:1rem;">
+            <button type="button" class="btn btn-primary" id="kidDownloadCertBtn">⬇️ تحميل شهادة التقدير (صورة)</button>
+            <button type="button" class="btn btn-outline" id="kidShareBtn">📤 مشاركة إنجاز طفلك واتساب</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="tools.html">كل الأدوات</a>
+        <a href="invoice.html">الفواتير وعروض الأسعار</a>
+        <a href="social-plan.html">بنك المنشورات</a>
+        <a href="cards.html">بطاقات التهنئة</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/kids-ramadan.js?v=35"></script>
+  <script src="js/radio.js?v=35"></script>
+</body>
+</html>

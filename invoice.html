@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صانع الفواتير وعروض الأسعار | عطارة كنوز الأرض</title>
+  <meta name="description" content="أنشئ فاتورة بيع أو عرض سعر رسمي باسم عطارة كنوز الأرض من أصناف المتجر الفعلية أو أي صنف يدوي، مع طباعة/حفظ PDF وإرسال فوري عبر واتساب." />
+  <meta name="theme-color" content="#123024" />
+  <meta property="og:title" content="صانع الفواتير وعروض الأسعار | عطارة كنوز الأرض" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/store/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=35" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled no-print">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="invoice.html" class="prayer-nav-btn active">الفواتير وعروض الأسعار</a>
+        <a href="shopping-list.html" class="nav-link">نواقص البيت</a>
+        <a href="ramadan-box.html" class="nav-link">كرتونة رمضان</a>
+        <a href="tools.html" class="nav-tools-pill">🧭 كل الأدوات</a>
+        <a href="rates.html" class="rates-nav-btn">الذهب والعملات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero prayer-hero no-print">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <a href="tools.html">كل الأدوات</a><span>/</span>
+          <span>صانع الفواتير وعروض الأسعار</span>
+        </nav>
+        <h1>🧾 صانع الفواتير وعروض الأسعار الرسمية</h1>
+        <p>أداة عملية للمحل وطلبات الجملة: اختر من أصناف المتجر الفعلية أو أضف أي صنف يدوي، واطبع فاتورة أنيقة أو احفظها PDF وأرسلها فوراً عبر واتساب.</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <div class="invoice-builder-grid no-print">
+          <!-- بيانات المستند -->
+          <div class="calc-card">
+            <h2>1️⃣ بيانات المستند والعميل</h2>
+            <div class="calc-grid-4">
+              <div class="form-group">
+                <label for="invType">نوع المستند</label>
+                <select id="invType">
+                  <option value="فاتورة بيع">فاتورة بيع</option>
+                  <option value="عرض سعر">عرض سعر (جملة / قطاعي)</option>
+                  <option value="إيصال استلام">إيصال استلام طلب</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="invNumber">رقم المستند</label>
+                <input type="text" id="invNumber" value="" />
+              </div>
+              <div class="form-group">
+                <label for="invDate">التاريخ</label>
+                <input type="date" id="invDate" />
+              </div>
+              <div class="form-group">
+                <label for="invPayment">طريقة الدفع</label>
+                <select id="invPayment">
+                  <option value="نقداً / عند الاستلام">نقداً / عند الاستلام</option>
+                  <option value="فودافون كاش">فودافون كاش</option>
+                  <option value="إنستاباي">إنستاباي</option>
+                  <option value="آجل / حساب عميل">آجل / حساب عميل</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-grid-4" style="grid-template-columns:1.2fr 1fr 1.8fr;margin-top:0.8rem;">
+              <div class="form-group">
+                <label for="invCustName">اسم العميل / المحل</label>
+                <input type="text" id="invCustName" placeholder="مثال: مطعم البركة / أ. أحمد" />
+              </div>
+              <div class="form-group">
+                <label for="invCustPhone">رقم الهاتف</label>
+                <input type="text" id="invCustPhone" placeholder="01xxxxxxxxx" />
+              </div>
+              <div class="form-group">
+                <label for="invCustAddr">العنوان</label>
+                <input type="text" id="invCustAddr" placeholder="إدفو / أسوان / المحافظة..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- إضافة الأصناف -->
+          <div class="calc-card">
+            <h2>2️⃣ إضافة الأصناف للفاتورة</h2>
+            <div class="inv-picker-row">
+              <input type="search" id="invProdSearch" placeholder="ابحث في أصناف المتجر الـ 164 (مثال: كمون، فلفل، أرز، زيت...)" />
+              <select id="invProdSelect"></select>
+              <button type="button" class="btn btn-primary btn-sm" id="invAddCatalogBtn">+ إضافة من المتجر</button>
+            </div>
+            <div class="inv-manual-row">
+              <input type="text" id="invManualName" placeholder="أو اكتب صنفاً يدوياً (مثال: شيكارة كمون 25 كجم)" />
+              <input type="number" id="invManualQty" value="1" min="0.1" step="0.25" placeholder="الكمية" />
+              <input type="number" id="invManualPrice" value="" min="0" step="0.5" placeholder="سعر الوحدة" />
+              <button type="button" class="btn btn-outline btn-sm" id="invAddManualBtn">+ إضافة يدوية</button>
+            </div>
+
+            <div class="calc-grid-4" style="grid-template-columns:1fr 1fr 2fr;margin-top:0.9rem;">
+              <div class="form-group">
+                <label for="invDiscount">خصم (ج.م)</label>
+                <input type="number" id="invDiscount" value="0" min="0" step="1" />
+              </div>
+              <div class="form-group">
+                <label for="invShipping">مصاريف التوصيل (ج.م)</label>
+                <input type="number" id="invShipping" value="0" min="0" step="5" />
+              </div>
+              <div class="form-group">
+                <label for="invNotes">ملاحظات أسفل الفاتورة</label>
+                <input type="text" id="invNotes" value="شكراً لثقتكم في عطارة كنوز الأرض — البضاعة المباعة تُستبدل خلال 3 أيام بحالتها." />
+              </div>
+            </div>
+
+            <div class="cards-action-row" style="margin-top:1rem;">
+              <button type="button" class="btn btn-primary" id="invPrintBtn">🖨️ طباعة / حفظ PDF</button>
+              <button type="button" class="btn btn-outline" id="invWaBtn">💬 إرسال ملخص واتساب</button>
+              <button type="button" class="btn btn-outline btn-sm" id="invSaveBtn">💾 حفظ مسودة</button>
+              <button type="button" class="btn btn-outline btn-sm" id="invClearBtn">🗑️ فاتورة جديدة</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- معاينة الفاتورة الرسمية (قابلة للطباعة PDF) -->
+        <article class="invoice-sheet" id="invoiceSheet">
+          <div class="inv-sheet-head">
+            <div class="inv-brand">
+              <img src="assets/icons/logo.jpg" alt="عطارة كنوز الأرض" />
+              <div>
+                <h2>عطارة كنوز الأرض</h2>
+                <p>من أرضنا .. لطبقك — عطارة وبقالة وسوبر ماركت وغلال</p>
+                <small>📍 أسوان، مركز إدفو، الكلح شرق نجع الشهيد صلاح نصر | 📞 01009552444 | 💬 01115988939</small>
+              </div>
+            </div>
+            <div class="inv-meta-box">
+              <strong id="pvType">فاتورة بيع</strong>
+              <div>رقم: <span id="pvNumber">—</span></div>
+              <div>التاريخ: <span id="pvDate">—</span></div>
+              <div>الدفع: <span id="pvPayment">—</span></div>
+            </div>
+          </div>
+
+          <div class="inv-cust-bar">
+            <div><strong>العميل:</strong> <span id="pvCustName">—</span></div>
+            <div><strong>الهاتف:</strong> <span id="pvCustPhone">—</span></div>
+            <div><strong>العنوان:</strong> <span id="pvCustAddr">—</span></div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="inv-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الصنف / البيان</th>
+                  <th>الكمية</th>
+                  <th>سعر الوحدة</th>
+                  <th>الإجمالي</th>
+                  <th class="no-print">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="invTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="inv-totals-wrap">
+            <div class="inv-notes-box">
+              <strong>ملاحظات:</strong>
+              <p id="pvNotes">—</p>
+            </div>
+            <div class="inv-totals-box">
+              <div><span>المجموع الفرعي:</span><strong id="pvSubtotal">0 ج.م</strong></div>
+              <div id="pvDiscountRow" hidden><span>الخصم:</span><strong id="pvDiscount">0 ج.م</strong></div>
+              <div id="pvShippingRow" hidden><span>التوصيل:</span><strong id="pvShipping">0 ج.م</strong></div>
+              <div class="inv-grand-total"><span>الإجمالي النهائي:</span><strong id="pvTotal">0 ج.م</strong></div>
+            </div>
+          </div>
+          <div class="inv-sheet-foot">تم إنشاء هذا المستند عبر موقع عطارة كنوز الأرض • king7mada86.github.io • البريد: hamadan457@gmail.com</div>
+        </article>
+
+        <!-- سجل المسودات المحفوظة -->
+        <div class="calc-card no-print" id="invDraftsCard" style="margin-top:1.2rem;" hidden>
+          <h2>📂 فواتير ومسودات محفوظة على جهازك</h2>
+          <div id="invDraftsList" class="inv-drafts-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="tools.html">كل الأدوات</a>
+        <a href="kids-ramadan.html">رمضان للأطفال</a>
+        <a href="social-plan.html">بنك المنشورات</a>
+        <a href="shopping-list.html">نواقص البيت</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/data.js?v=35"></script>
+  <script src="js/invoice.js?v=35"></script>
+  <script src="js/radio.js?v=35"></script>
+</body>
+</html>
