@@ -5841,3 +5841,230 @@ a {
 }
 
 [hidden] { display: none !important; }
+
+/* ==================== v34: Blends, Ruqyah, Hijri, Daily Quote & Spin Wheel ==================== */
+
+/* 1. Blends Encyclopedia */
+.blends-search-bar { margin-bottom: 0.9rem; }
+.blends-search-bar input {
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  font-family: inherit;
+  font-size: 1rem;
+  background: #fff;
+}
+.blends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.blend-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  box-shadow: 0 6px 18px rgba(14, 61, 40, 0.05);
+}
+.blend-head { display: flex; align-items: flex-start; gap: 0.7rem; }
+.blend-icon { font-size: 2rem; line-height: 1; }
+.blend-cat { font-size: 0.78rem; color: #9A6F18; font-weight: 700; display: block; }
+.blend-head h3 { margin: 0.15rem 0 0; font-size: 1.08rem; color: var(--emerald); }
+.blend-block strong { font-size: 0.9rem; color: #111; }
+.blend-block ul { margin: 0.35rem 0 0; padding-right: 1.2rem; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.6; }
+.blend-block p { margin: 0.3rem 0 0; font-size: 0.92rem; color: var(--ink-secondary); line-height: 1.65; }
+.blend-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.4rem; }
+
+/* 2. Ruqyah & Duas */
+.ruqyah-list { display: flex; flex-direction: column; gap: 0.95rem; margin-top: 1rem; }
+.ruqyah-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ruqyah-card:hover { border-color: var(--emerald); }
+.ruqyah-card.is-done { background: #EBF7F0; border-color: #1A7A4C; opacity: 0.86; }
+.ruqyah-head { display: flex; justify-content: space-between; align-items: center; gap: 0.7rem; margin-bottom: 0.75rem; }
+.ruqyah-head h3 { margin: 0; font-size: 1.06rem; color: var(--emerald); }
+.ruqyah-count-btn {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #FEF3D6;
+  color: #7D5408;
+  font-weight: 800;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+.ruqyah-card.is-done .ruqyah-count-btn { background: #D7F0E2; color: #0B4A2B; }
+.ruqyah-text {
+  font-family: 'Amiri', 'Tajawal', serif;
+  font-size: 1.48rem;
+  line-height: 2.05;
+  color: #111111;
+  margin: 0 0 0.6rem;
+}
+.ruqyah-note { margin: 0; font-size: 0.88rem; color: var(--ink-muted); }
+
+/* 3. Hijri Calendar & Events */
+.hijri-today-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  background: linear-gradient(135deg, #0E3D28 0%, #1C5A3E 100%);
+  color: #fff;
+  padding: 1.35rem;
+  border-radius: 18px;
+  margin-bottom: 1.4rem;
+  border: 1px solid rgba(226, 180, 79, 0.4);
+  text-align: center;
+}
+.hijri-today-lbl { display: block; font-size: 0.86rem; color: #F7DFA0; margin-bottom: 0.25rem; font-weight: 700; }
+.hijri-today-banner strong { font-size: 1.35rem; }
+.hijri-sec-title { font-size: 1.25rem; color: var(--emerald); margin: 0 0 0.85rem; }
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.85rem;
+}
+.event-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.05rem;
+  box-shadow: 0 5px 15px rgba(14, 61, 40, 0.05);
+}
+.event-card.is-featured { background: #FEF8E8; border-color: #E0BC60; }
+.event-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; }
+.event-icon { font-size: 1.7rem; }
+.event-days-pill {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: #E9F6EF;
+  color: var(--emerald);
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+.event-card h3 { margin: 0 0 0.2rem; font-size: 1rem; color: #111; }
+.event-sub { margin: 0; font-size: 0.86rem; color: #9A6F18; font-weight: 700; }
+.event-greg { margin: 0.2rem 0 0; font-size: 0.84rem; color: var(--ink-muted); }
+
+/* 4. Daily Quote & Proverbs */
+.quote-hero-card {
+  background: linear-gradient(135deg, #103224 0%, #1F533B 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 1.8rem 1.4rem;
+  text-align: center;
+  margin-bottom: 1.3rem;
+  border: 1px solid rgba(226, 180, 79, 0.45);
+}
+.quote-hero-card blockquote {
+  margin: 0.5rem auto 0.6rem;
+  max-width: 760px;
+  font-family: 'Amiri', 'Tajawal', serif;
+  font-size: 1.75rem;
+  line-height: 1.8;
+  color: #FFFFFF;
+}
+.quote-sub { margin: 0 0 1.1rem; color: #F9E3A6; font-size: 0.96rem; font-weight: 700; }
+.quote-hero-card .btn-outline { color: #fff; border-color: rgba(255,255,255,0.45); }
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.quote-mini-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.qm-text { font-family: 'Amiri', 'Tajawal', serif; font-size: 1.32rem; line-height: 1.7; color: #111; margin: 0; }
+.qm-sub { font-size: 0.88rem; color: var(--ink-muted); margin: 0; }
+.qm-actions { margin-top: auto; display: flex; gap: 0.5rem; padding-top: 0.4rem; }
+
+/* 5. Spin Wheel */
+.wheel-studio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+.wheel-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.wheel-pointer {
+  font-size: 2.3rem;
+  color: #C0392B;
+  line-height: 0.8;
+  margin-bottom: -14px;
+  z-index: 2;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+}
+#spinCanvas {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  filter: drop-shadow(0 12px 26px rgba(14, 61, 40, 0.22));
+}
+.wheel-spin-btn {
+  padding: 0.85rem 2.2rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #D9A438 0%, #B8801C 100%);
+  color: #16241B;
+  font-family: inherit;
+  font-size: 1.12rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(184, 128, 28, 0.35);
+}
+.wheel-spin-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+.wheel-info-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: 0 8px 24px rgba(14, 61, 40, 0.06);
+}
+.wheel-info-card h2 { margin: 0 0 0.85rem; color: var(--emerald); }
+.wheel-result-box {
+  background: var(--bg-ivory);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.1rem;
+}
+.wheel-prize-title { font-size: 1.28rem; font-weight: 800; color: var(--emerald); margin: 0.5rem 0 0.35rem; }
+.wheel-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 10px;
+  background: #E9F6EF;
+  border: 1.5px dashed #1A7A4C;
+  margin-top: 0.5rem;
+}
+.wheel-code-box strong { color: #0B4A2B; letter-spacing: 0.5px; font-size: 1.05rem; }
+.wheel-rules { list-style: none; margin: 1rem 0 0; padding: 0; font-size: 0.92rem; color: var(--ink-secondary); line-height: 1.9; }
+
+@media (max-width: 900px) {
+  .hijri-today-banner,
+  .wheel-studio { grid-template-columns: 1fr; }
+}

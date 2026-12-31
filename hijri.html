@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محوّل التاريخ الهجري والميلادي وعدّاد المناسبات | عطارة كنوز الأرض</title>
+  <meta name="description" content="اعرف تاريخ اليوم الهجري والميلادي، وحوّل أي تاريخ بين الهجري والميلادي فوراً، مع عدّاد تنازلي لرمضان وليلة القدر وعيد الفطر وعرفة وعيد الأضحى." />
+  <meta name="theme-color" content="#123024" />
+  <meta property="og:title" content="محوّل التاريخ الهجري والميلادي وعدّاد المناسبات | عطارة كنوز الأرض" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/store/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=34" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="hijri.html" class="prayer-nav-btn active">التقويم الهجري</a>
+        <a href="prayer.html" class="nav-link">الصلاة ورمضان</a>
+        <a href="quran.html" class="nav-link">المصحف</a>
+        <a href="tools.html" class="nav-tools-pill">🧭 كل الأدوات</a>
+        <a href="rates.html" class="rates-nav-btn">الذهب والعملات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero prayer-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <a href="tools.html">كل الأدوات</a><span>/</span>
+          <span>التقويم الهجري وعدّاد المناسبات</span>
+        </nav>
+        <h1>📅 محوّل التاريخ الهجري والميلادي وعدّاد المناسبات</h1>
+        <p>تاريخ اليوم بالتقويمين الهجري والميلادي، تحويل فوري لأي تاريخ، وعدّاد تنازلي دقيق لأهم المناسبات الإسلامية القادمة.</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <!-- تاريخ اليوم -->
+        <div class="hijri-today-banner">
+          <div>
+            <span class="hijri-today-lbl">تاريخ اليوم الميلادي</span>
+            <strong id="todayGregText">—</strong>
+          </div>
+          <div>
+            <span class="hijri-today-lbl">تاريخ اليوم الهجري (أم القرى)</span>
+            <strong id="todayHijriText">—</strong>
+          </div>
+        </div>
+
+        <!-- عدّاد المناسبات القادمة -->
+        <h2 class="hijri-sec-title">⏳ العدّاد التنازلي للمناسبات الإسلامية القادمة</h2>
+        <div class="events-grid" id="eventsGrid"></div>
+
+        <!-- المحوّل الثنائي -->
+        <div class="calc-stack" style="margin-top:1.5rem;">
+          <div class="calc-card">
+            <h2>🔄 تحويل من ميلادي إلى هجري</h2>
+            <div class="calc-grid-4" style="grid-template-columns:1.2fr 1.8fr;">
+              <div class="form-group">
+                <label for="gToHInput">اختر التاريخ الميلادي</label>
+                <input type="date" id="gToHInput" />
+              </div>
+              <div class="calc-output-box" id="gToHResult">—</div>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <h2>🔁 تحويل من هجري إلى ميلادي</h2>
+            <div class="calc-grid-4">
+              <div class="form-group">
+                <label for="hDay">اليوم الهجري</label>
+                <input type="number" id="hDay" min="1" max="30" value="1" />
+              </div>
+              <div class="form-group">
+                <label for="hMonth">الشهر الهجري</label>
+                <select id="hMonth"></select>
+              </div>
+              <div class="form-group">
+                <label for="hYear">السنة الهجرية</label>
+                <input type="number" id="hYear" min="1350" max="1500" value="1448" />
+              </div>
+              <div class="calc-output-box" id="hToGResult">—</div>
+            </div>
+          </div>
+        </div>
+        <p class="calc-disclaimer" style="text-align:center;margin-top:1rem;">* التواريخ الهجرية تعتمد على حساب تقويم أم القرى الفلكي، وقد يختلف بدء الشهر الهجري يوماً واحداً حسب الرؤية الشرعية للهلال في مصر.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="tools.html">كل الأدوات</a>
+        <a href="prayer.html">مواقيت الصلاة</a>
+        <a href="ramadan-box.html">كرتونة رمضان</a>
+        <a href="blends.html">خلطات العطارة</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/hijri.js?v=34"></script>
+  <script src="js/radio.js?v=34"></script>
+</body>
+</html>
