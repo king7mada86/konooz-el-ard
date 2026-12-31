@@ -4264,3 +4264,73 @@ a {
   color: #1F0A12;
   border: 1.5px solid rgba(138, 30, 63, 0.4);
 }
+
+/* ==========================================================================
+   حقوق الملكية الفكرية ومنع النسخ السهل على نص القصص والروايات فقط
+   ========================================================================== */
+.story-protected p,
+.story-protected .story-teaser-lead,
+.story-protected .story-moral-box,
+.story-protected .chapter-cliffhanger,
+.story-protected img.prose-cover {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.story-protected a,
+.story-protected button,
+.story-protected .article-share-box,
+.story-protected .story-pagination,
+.story-protected .sponsor-slot {
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+.story-copyright-notice {
+  margin: 1.35rem 0 1.25rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: 12px;
+  background: #F4F6F5;
+  border: 1px solid rgba(27, 59, 43, 0.22);
+  border-right: 4px solid #1B3B2B;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #1F2923;
+}
+
+.story-copyright-notice strong {
+  color: #12291E;
+  font-size: 0.98rem;
+}
+
+.copy-protect-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #1B3B2B;
+  color: #FFF6E0;
+  border: 1px solid rgba(244, 220, 165, 0.45);
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  text-align: center;
+  max-width: calc(100vw - 32px);
+}
+
+.copy-protect-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
