@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبات المطبخ والصحة وميزانية البيت | عطارة كنوز الأرض</title>
+  <meta name="description" content="محوّل مقادير المطبخ (كوب ↔ جرام ↔ ملعقة)، حاسبة الوزن المثالي والسعرات اليومية (BMI) مع نصائح الأعشاب الطبيعية، وحاسبة ميزانية البيت الشهرية." />
+  <meta name="theme-color" content="#123024" />
+  <meta property="og:title" content="حاسبات المطبخ والصحة وميزانية البيت | عطارة كنوز الأرض" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/store/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=33" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="calculators.html" class="prayer-nav-btn active">حاسبات المطبخ والصحة</a>
+        <a href="shopping-list.html" class="nav-link">نواقص البيت</a>
+        <a href="recipes-picker.html" class="nav-link">هتطبخ إيه؟</a>
+        <a href="tools.html" class="nav-link">كل الأدوات</a>
+        <a href="rates.html" class="rates-nav-btn">الذهب والعملات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero prayer-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <a href="tools.html">كل الأدوات</a><span>/</span>
+          <span>حاسبات المطبخ والصحة وميزانية البيت</span>
+        </nav>
+        <h1>⚖️ حاسبات المطبخ والصحة وميزانية البيت</h1>
+        <p>ثلاث أدوات عملية في صفحة واحدة: حوّل مقادير الطبخ والحلويات بدقة، احسب وزنك المثالي وسعراتك اليومية، ورتّب ميزانية بيتك الشهرية بذكاء.</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <div class="calc-stack">
+          <!-- 1. محوّل مقادير المطبخ -->
+          <div class="calc-card" id="kitchenConverter">
+            <h2>🥄 محوّل مقادير المطبخ والحلويات</h2>
+            <p class="calc-sub">اختر المكوّن والكمية لتحصل فوراً على المكافئ بالجرام والكوب والملعقة.</p>
+            <div class="calc-grid-4">
+              <div class="form-group">
+                <label for="kcItem">المكوّن</label>
+                <select id="kcItem"></select>
+              </div>
+              <div class="form-group">
+                <label for="kcAmount">الكمية</label>
+                <input type="number" id="kcAmount" value="1" min="0" step="0.25" />
+              </div>
+              <div class="form-group">
+                <label for="kcUnit">الوحدة</label>
+                <select id="kcUnit">
+                  <option value="cup">كوب معياري (240 مل)</option>
+                  <option value="tbsp">ملعقة كبيرة</option>
+                  <option value="tsp">ملعقة صغيرة</option>
+                  <option value="gram">جرام</option>
+                  <option value="kg">كيلو جرام</option>
+                </select>
+              </div>
+              <div class="calc-output-box" id="kcResult">—</div>
+            </div>
+            <div class="kc-mini-grid" id="kcBreakdown"></div>
+          </div>
+
+          <!-- 2. حاسبة الوزن المثالي والسعرات (BMI) -->
+          <div class="calc-card" id="bmiCalc">
+            <h2>💪 حاسبة الوزن المثالي والسعرات اليومية (BMI)</h2>
+            <p class="calc-sub">حساب تقريبي إرشادي مع اقتراح أعشاب ومشروبات طبيعية مناسبة لنمط حياتك.</p>
+            <div class="calc-grid-4">
+              <div class="form-group">
+                <label for="bmiGender">النوع</label>
+                <select id="bmiGender"><option value="m">ذكر</option><option value="f">أنثى</option></select>
+              </div>
+              <div class="form-group">
+                <label for="bmiAge">العمر (سنة)</label>
+                <input type="number" id="bmiAge" value="30" min="12" max="100" />
+              </div>
+              <div class="form-group">
+                <label for="bmiHeight">الطول (سم)</label>
+                <input type="number" id="bmiHeight" value="170" min="100" max="230" />
+              </div>
+              <div class="form-group">
+                <label for="bmiWeight">الوزن (كجم)</label>
+                <input type="number" id="bmiWeight" value="72" min="25" max="250" step="0.5" />
+              </div>
+            </div>
+            <div class="form-group" style="max-width:340px;margin-top:0.75rem;">
+              <label for="bmiActivity">مستوى النشاط اليومي</label>
+              <select id="bmiActivity">
+                <option value="1.2">قليل الحركة / مكتبي</option>
+                <option value="1.375" selected>خفيف (مشي 1–3 أيام/أسبوع)</option>
+                <option value="1.55">متوسط (رياضة 3–5 أيام/أسبوع)</option>
+                <option value="1.725">عالي (نشاط بدني يومي)</option>
+              </select>
+            </div>
+            <div class="bmi-result-panel" id="bmiResult"></div>
+            <p class="calc-disclaimer">* هذه الحاسبة لأغراض التثقيف العام وليست بديلاً عن استشارة الطبيب أو أخصائي التغذية.</p>
+          </div>
+
+          <!-- 3. حاسبة ميزانية البيت الشهرية -->
+          <div class="calc-card" id="budgetCalc">
+            <h2>💰 حاسبة ميزانية البيت الشهرية الذكية</h2>
+            <p class="calc-sub">أدخل دخلك الشهري ونسبة التوزيع لتنظيم مصاريف التموين والبقالة والفواتير والادخار بسهولة.</p>
+            <div class="calc-grid-4">
+              <div class="form-group">
+                <label for="bgIncome">إجمالي الدخل الشهري (ج.م)</label>
+                <input type="number" id="bgIncome" value="10000" min="0" step="100" />
+              </div>
+              <div class="form-group">
+                <label for="bgFamily">عدد أفراد الأسرة</label>
+                <input type="number" id="bgFamily" value="4" min="1" max="15" />
+              </div>
+              <div class="form-group">
+                <label for="bgMode">خطة التوزيع</label>
+                <select id="bgMode">
+                  <option value="balanced">متوازنة (40% بيت وبقالة / 25% فواتير / 20% ادخار / 15% شخصي)</option>
+                  <option value="saving">توفير أعلى (35% بيت وبقالة / 25% فواتير / 30% ادخار / 10% شخصي)</option>
+                  <option value="family">أسرة كبيرة (50% بيت وبقالة / 25% فواتير / 15% ادخار / 10% شخصي)</option>
+                </select>
+              </div>
+              <div class="calc-output-box" id="bgPerPerson">—</div>
+            </div>
+            <div class="budget-bars" id="budgetBars"></div>
+            <div class="cards-action-row" style="margin-top:1rem;">
+              <a href="ramadan-box.html" class="btn btn-primary btn-sm">🧺 احسب كرتونة تموينك الآن</a>
+              <a href="shopping-list.html" class="btn btn-outline btn-sm">📋 افتح مفكرة نواقص البيت</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="tools.html">كل الأدوات</a>
+        <a href="shopping-list.html">نواقص البيت</a>
+        <a href="rates.html">الذهب والزكاة</a>
+        <a href="recipes-picker.html">هتطبخ إيه؟</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/calculators.js?v=33"></script>
+  <script src="js/radio.js?v=33"></script>
+</body>
+</html>

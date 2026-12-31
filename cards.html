@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صانع بطاقات التهنئة (رمضان / جمعة مباركة / صباح الخير) | عطارة كنوز الأرض</title>
+  <meta name="description" content="اصنع بطاقة تهنئة فخمة باسمك واسم عائلتك لرمضان والجمعة المباركة وصباح الخير وعيد الفطر، وحمّلها بجودة عالية وشاركها مباشرة على واتساب وفيسبوك." />
+  <meta name="theme-color" content="#123024" />
+  <meta property="og:title" content="صانع بطاقات التهنئة باسمك | عطارة كنوز الأرض" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/store/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=33" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="cards.html" class="prayer-nav-btn active">بطاقات التهنئة</a>
+        <a href="quran.html" class="prayer-nav-btn">المصحف</a>
+        <a href="prayer.html" class="nav-link">الصلاة</a>
+        <a href="tools.html" class="nav-link">كل الأدوات</a>
+        <a href="stories/index.html" class="stories-nav-btn">قصص وحكايات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero prayer-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <a href="tools.html">كل الأدوات</a><span>/</span>
+          <span>صانع بطاقات التهنئة</span>
+        </nav>
+        <h1>🎨 صانع بطاقات التهنئة باسمك</h1>
+        <p>اكتب اسمك أو اسم عائلتك واختر المناسبة والتصميم، ثم حمّل بطاقة بجودة عالية جاهزة للنشر الفوري على واتساب وفيسبوك وحالات الموبايل.</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <div class="cards-studio-grid">
+          <div class="cards-controls-box">
+            <h2>1️⃣ اختر المناسبة والتصميم</h2>
+            <div class="cards-theme-grid" id="cardThemesGrid"></div>
+
+            <div class="form-group" style="margin-top:1.1rem;">
+              <label for="cardSenderName">2️⃣ اكتب اسمك أو اسم عائلتك</label>
+              <input type="text" id="cardSenderName" maxlength="40" placeholder="مثال: الحاج محمد وأسرته" value="" />
+            </div>
+
+            <div class="form-group">
+              <label for="cardRecipient">موجهة إلى (اختياري)</label>
+              <input type="text" id="cardRecipient" maxlength="40" placeholder="مثال: أغلى الأهل والأصدقاء" value="" />
+            </div>
+
+            <div class="form-group">
+              <label for="cardMessagePreset">3️⃣ اختر عبارة التهنئة</label>
+              <select id="cardMessagePreset"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="cardCustomMsg">أو عدّل النص كما تحب</label>
+              <textarea id="cardCustomMsg" rows="3" maxlength="160"></textarea>
+            </div>
+
+            <div class="cards-action-row">
+              <button type="button" class="btn btn-primary" id="downloadCardBtn">⬇️ تحميل البطاقة (صورة عالية الجودة)</button>
+              <button type="button" class="btn btn-outline" id="shareCardBtn">📤 مشاركة البطاقة</button>
+            </div>
+            <p class="cards-tip">💡 تُحفظ البطاقة بدقة <strong>1080×1080</strong> مثالية لحالة واتساب ومنشورات فيسبوك.</p>
+          </div>
+
+          <div class="cards-preview-box">
+            <div class="cards-preview-head">معاينة البطاقة مباشرة</div>
+            <canvas id="greetingCanvas" width="1080" height="1080" aria-label="معاينة بطاقة التهنئة"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="tools.html">كل الأدوات</a>
+        <a href="quran.html">المصحف الشريف</a>
+        <a href="quiz.html">فوازير وألغاز</a>
+        <a href="adhkar.html">الأذكار</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/cards.js?v=33"></script>
+  <script src="js/radio.js?v=33"></script>
+</body>
+</html>

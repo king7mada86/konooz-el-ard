@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فوازير وألغاز يومية ومسابقات دينية وثقافية | عطارة كنوز الأرض</title>
+  <meta name="description" content="اختبر معلوماتك مع فزورة اليوم و40+ سؤالاً شيقاً في فوازير رمضان، المعلومات الدينية، تاريخ مصر والثقافة العامة، وأسرار التوابل والمطبخ المصري." />
+  <meta name="theme-color" content="#123024" />
+  <meta property="og:title" content="فوازير وألغاز يومية ومسابقات | عطارة كنوز الأرض" />
+  <meta property="og:image" content="https://king7mada86.github.io/konooz-el-ard/assets/store/feature-graphic-1024x500.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=33" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">من أرضنا .. لطبقك</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="quiz.html" class="prayer-nav-btn active">فوازير وألغاز</a>
+        <a href="quran.html" class="nav-link">المصحف</a>
+        <a href="cards.html" class="nav-link">بطاقات التهنئة</a>
+        <a href="tools.html" class="nav-link">كل الأدوات</a>
+        <a href="stories/index.html" class="stories-nav-btn">قصص وحكايات</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html#shop" class="btn btn-primary btn-sm">المتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero prayer-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a><span>/</span>
+          <a href="tools.html">كل الأدوات</a><span>/</span>
+          <span>فوازير وألغاز يومية</span>
+        </nav>
+        <h1>🧠 فوازير وألغاز يومية ومسابقات ممتعة</h1>
+        <p>تحدَّ نفسك وعائلتك مع فزورة اليوم و40 سؤالاً متجدداً في فوازير رمضان، المعلومات الدينية، تاريخ مصر، وأسرار التوابل والمطبخ.</p>
+      </div>
+    </section>
+
+    <section class="prose-section">
+      <div class="container">
+        <!-- فزورة اليوم -->
+        <div class="daily-riddle-card">
+          <div class="daily-riddle-badge">⭐ فزورة اليوم</div>
+          <h2 id="dailyRiddleQ">جارٍ التحميل...</h2>
+          <p id="dailyRiddleAnswer" class="daily-riddle-answer" hidden></p>
+          <div class="daily-riddle-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="revealRiddleBtn">💡 اعرف الإجابة</button>
+            <button type="button" class="btn btn-outline btn-sm" id="shareRiddleBtn">📤 تحدَّ أصدقاءك واتساب</button>
+          </div>
+        </div>
+
+        <!-- شريط الإحصائيات -->
+        <div class="quiz-stats-bar">
+          <div><span>النقاط الحالية</span><strong id="quizScore">0</strong></div>
+          <div><span>سلسلة الصح 🔥</span><strong id="quizStreak">0</strong></div>
+          <div><span>أعلى نتيجة 🏆</span><strong id="quizBest">0</strong></div>
+          <div><span>تم الإجابة</span><strong id="quizProgressText">0 / 10</strong></div>
+        </div>
+
+        <!-- تصنيفات المسابقة -->
+        <div class="stories-filter-bar" id="quizCategoryBar">
+          <button type="button" class="story-filter-chip active" data-cat="all">🎯 منوّعة (الكل)</button>
+          <button type="button" class="story-filter-chip" data-cat="ramadan">🌙 فوازير رمضان</button>
+          <button type="button" class="story-filter-chip" data-cat="islamic">🕌 معلومات دينية</button>
+          <button type="button" class="story-filter-chip" data-cat="egypt">🇪🇬 مصر وثقافة عامة</button>
+          <button type="button" class="story-filter-chip" data-cat="spices">🌿 توابل ومطبخ</button>
+        </div>
+
+        <!-- بطاقة السؤال -->
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-q-meta">
+            <span id="quizCatLabel" class="quiz-cat-pill">فوازير رمضان</span>
+            <span id="quizStepLabel">سؤال 1 من 10</span>
+          </div>
+          <h2 class="quiz-question" id="quizQuestion">—</h2>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback" hidden></div>
+          <div class="quiz-nav-row">
+            <button type="button" class="btn btn-primary" id="quizNextBtn" hidden>السؤال التالي ←</button>
+            <button type="button" class="btn btn-outline btn-sm" id="quizRestartBtn">🔄 جولة جديدة</button>
+          </div>
+        </div>
+
+        <!-- نتيجة الجولة -->
+        <div class="quiz-result-card" id="quizResultCard" hidden>
+          <div class="quiz-trophy" id="quizTrophy">🏆</div>
+          <h2 id="quizResultTitle">نتيجتك الرائعة!</h2>
+          <p id="quizResultSummary"></p>
+          <div class="cards-action-row" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" id="quizPlayAgainBtn">🔄 العب جولة جديدة</button>
+            <button type="button" class="btn btn-outline" id="quizShareScoreBtn">📤 شارك نتيجتك وتحدَّ أصدقاءك</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="tools.html">كل الأدوات</a>
+        <a href="quran.html">المصحف الشريف</a>
+        <a href="cards.html">بطاقات التهنئة</a>
+        <a href="stories/index.html">قصص وحكايات</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/quiz.js?v=33"></script>
+  <script src="js/radio.js?v=33"></script>
+</body>
+</html>
