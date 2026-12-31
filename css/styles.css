@@ -3605,3 +3605,314 @@ a {
     font-size: 0.74rem;
   }
 }
+
+/* ==========================================================================
+   قسم قصص وحكايات كنوز الأرض + زر التنقل المميز + أداة بوست فيسبوك
+   ========================================================================== */
+.stories-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #FDF2F4 0%, #FCE8EC 100%);
+  color: #8A1E3F;
+  border: 1px solid rgba(138, 30, 63, 0.34);
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.stories-nav-btn:hover,
+.stories-nav-btn.active {
+  background: linear-gradient(135deg, #8A1E3F 0%, #B42C56 100%);
+  color: #fff;
+  border-color: transparent;
+}
+
+.stories-nav-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1360px) {
+  .main-nav {
+    gap: 0.88rem;
+  }
+  .nav-link {
+    font-size: 0.88rem;
+  }
+  .rates-nav-btn,
+  .stories-nav-btn {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.62rem;
+  }
+}
+
+.mobile-bottom-nav {
+  grid-template-columns: repeat(6, 1fr);
+  padding-inline: 0.25rem;
+}
+
+.mobile-nav-item {
+  font-size: 0.64rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-nav-item svg {
+  width: 19px;
+  height: 19px;
+}
+
+.mobile-nav-badge {
+  left: 14%;
+}
+
+.mobile-nav-item.story-accent {
+  color: #8A1E3F;
+  font-weight: 700;
+}
+
+.stories-hero {
+  background: linear-gradient(135deg, #3D1221 0%, #6D1D36 48%, #1B3B2B 100%);
+}
+
+.stories-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.story-filter-chip {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.story-filter-chip:hover {
+  border-color: #8A1E3F;
+  color: #8A1E3F;
+}
+
+.story-filter-chip.active {
+  background: #8A1E3F;
+  color: #fff;
+  border-color: #8A1E3F;
+}
+
+.story-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: #FCE8EC;
+  color: #8A1E3F;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.story-teaser-lead {
+  font-size: 1.12rem;
+  line-height: 1.95;
+  color: #2B241E;
+  font-weight: 500;
+  background: #FDF8F2;
+  border-right: 4px solid #8A1E3F;
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.4rem;
+}
+
+.story-part-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.75rem 0 1.25rem;
+  color: #8A1E3F;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.story-part-divider::before,
+.story-part-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(138, 30, 63, 0.35), transparent);
+}
+
+.story-moral-box {
+  background: linear-gradient(135deg, #F3F8F4 0%, #FDF8EE 100%);
+  border: 1px solid rgba(27, 59, 43, 0.16);
+  border-right: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 1.05rem 1.25rem;
+  margin: 1.5rem 0;
+  color: var(--ink);
+  line-height: 1.85;
+}
+
+.story-moral-box strong {
+  color: var(--emerald-deep);
+}
+
+.fb-post-helper {
+  margin-top: 1.4rem;
+  background: #F4F7FC;
+  border: 1px solid rgba(24, 119, 242, 0.28);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.fb-post-helper summary {
+  padding: 0.9rem 1.15rem;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #1356B5;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.fb-post-helper summary::-webkit-details-marker {
+  display: none;
+}
+
+.fb-post-helper summary::after {
+  content: '▼';
+  font-size: 0.72rem;
+  transition: transform 0.2s ease;
+}
+
+.fb-post-helper[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.fb-helper-body {
+  padding: 0 1.15rem 1.15rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.fb-copy-block label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1E3A5F;
+  margin-bottom: 0.35rem;
+}
+
+.fb-copy-block textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(24, 119, 242, 0.25);
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #202124;
+  resize: vertical;
+}
+
+.fb-copy-block textarea.comment-box {
+  min-height: 58px;
+}
+
+.fb-copy-btn {
+  margin-top: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.46rem 0.95rem;
+  border-radius: 9px;
+  border: none;
+  background: #1877F2;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.fb-copy-btn:hover {
+  background: #135EC4;
+}
+
+.story-home-strip {
+  background: linear-gradient(135deg, #FFF7F8 0%, #FDF8EE 100%);
+  border: 1px solid rgba(138, 30, 63, 0.2);
+  border-radius: 18px;
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.story-home-strip h3 {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  color: #6D1D36;
+  margin-bottom: 0.28rem;
+}
+
+.story-home-strip p {
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  max-width: 620px;
+}
+
+.story-home-strip .btn-story {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, #8A1E3F 0%, #B42C56 100%);
+  color: #fff;
+  padding: 0.68rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(138, 30, 63, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.story-home-strip .btn-story:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(138, 30, 63, 0.3);
+}
+
+@media (max-width: 680px) {
+  .story-home-strip {
+    padding: 1.1rem 1rem;
+  }
+  .story-home-strip h3 {
+    font-size: 1.2rem;
+  }
+  .story-home-strip .btn-story {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
