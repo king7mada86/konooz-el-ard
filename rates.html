@@ -13,10 +13,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=30" />
+  <link rel="stylesheet" href="css/styles.css?v=31" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
 </head>
 <body>
+  <!-- شريط الأخبار اللحظي (عناوين فقط مع رابط المصدر الأصلي) -->
+  <div class="news-ticker-bar" id="newsTickerBar" data-base="" aria-label="آخر الأخبار">
+    <span class="news-badge">📰 آخر الأخبار</span>
+    <div class="news-viewport"><div class="news-track" id="newsTickerTrack"><span class="news-loading">جارٍ تحميل أحدث العناوين...</span></div></div>
+    <span class="news-time" id="newsTickerTime"></span>
+    <button type="button" class="news-close" id="newsTickerClose" aria-label="إخفاء شريط الأخبار">×</button>
+  </div>
+
   <header class="site-header scrolled">
     <div class="container header-inner">
       <a href="index.html" class="brand-link">
@@ -30,6 +38,7 @@
         <a href="index.html" class="nav-link">الرئيسية</a>
         <a href="index.html#shop" class="nav-link">المتجر</a>
         <a href="rates.html" class="nav-link active">الذهب والعملات</a>
+        <a href="prayer.html" class="prayer-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> الصلاة</a>
         <a href="stories/index.html" class="stories-nav-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> قصص وحكايات</a>
         <a href="articles/index.html" class="nav-link">دليل الأعشاب</a>
         <a href="about.html" class="nav-link">من نحن</a>
@@ -165,6 +174,7 @@
       <div class="legal-footer-links">
         <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
         <a href="index.html">الرئيسية</a>
+        <a href="prayer.html">الصلاة ورمضان</a>
         <a href="stories/index.html">قصص وحكايات</a>
         <a href="about.html">من نحن</a>
         <a href="privacy.html">سياسة الخصوصية</a>
@@ -268,5 +278,7 @@
       setInterval(loadRates, 180000); // تحديث تلقائي كل 3 دقائق
     })();
   </script>
+  <script src="js/news-ticker.js?v=31"></script>
+  <script src="js/dhikr.js?v=31"></script>
 </body>
 </html>

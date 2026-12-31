@@ -4369,3 +4369,552 @@ a {
   align-self: flex-start;
   margin-top: 0.35rem;
 }
+
+/* ==========================================================================
+   شريط الأخبار اللحظي + مواقيت الصلاة وإمساكية رمضان + تذكيرات بذكر الله
+   ========================================================================== */
+.news-ticker-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: #0E2319;
+  color: #FFF8E6;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.84rem;
+  border-bottom: 1px solid rgba(212, 165, 72, 0.35);
+  position: relative;
+  z-index: 70;
+  overflow: hidden;
+}
+
+.news-badge {
+  background: #B81D3A;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.74rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.news-viewport {
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+
+.news-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  white-space: nowrap;
+  animation: newsMarquee 58s linear infinite;
+}
+
+.news-ticker-bar:hover .news-track {
+  animation-play-state: paused;
+}
+
+@keyframes newsMarquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+.news-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #FFF9EC;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.news-item:hover .news-ttl {
+  color: #FFD97D;
+  text-decoration: underline;
+}
+
+.news-src {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #0E2319;
+  background: #F4DCA5;
+  padding: 0.08rem 0.46rem;
+  border-radius: 6px;
+}
+
+.news-sep {
+  color: rgba(244, 220, 165, 0.65);
+}
+
+.news-time {
+  font-size: 0.72rem;
+  color: #F4DCA5;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.news-close {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 680px) {
+  .news-time { display: none; }
+  .news-ticker-bar { padding: 0.38rem 0.55rem; gap: 0.45rem; }
+  .news-badge { font-size: 0.68rem; padding: 0.16rem 0.5rem; }
+}
+
+.prayer-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.32rem 0.66rem;
+  border-radius: var(--radius-pill);
+  background: #E8F5EE;
+  color: #0E3D28;
+  border: 1px solid rgba(14, 61, 40, 0.34);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.prayer-nav-btn:hover,
+.prayer-nav-btn.active {
+  background: #145338;
+  color: #fff;
+  border-color: #145338;
+}
+
+.prayer-nav-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Keep desktop header strictly single-line with all 3 feature pills */
+@media (min-width: 980px) {
+  .main-nav {
+    gap: 0.62rem;
+  }
+  .nav-link {
+    font-size: 0.84rem;
+  }
+  .rates-nav-btn,
+  .stories-nav-btn,
+  .prayer-nav-btn {
+    font-size: 0.75rem;
+    padding: 0.28rem 0.56rem;
+    gap: 0.28rem;
+  }
+}
+
+.prayer-hero {
+  background: linear-gradient(135deg, #0D2E21 0%, #1B4F37 52%, #2B3B1E 100%);
+}
+
+.prayer-controls-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 59, 43, 0.18);
+  border-radius: 16px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 1.35rem;
+}
+
+.prayer-loc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.prayer-loc-info strong {
+  font-size: 1.15rem;
+  color: #12291E;
+}
+
+.prayer-loc-info span {
+  font-size: 0.92rem;
+  color: #3B352F;
+  font-weight: 600;
+}
+
+.prayer-control-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.prayer-select {
+  padding: 0.52rem 0.85rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(27, 59, 43, 0.3);
+  background: #FFFDF9;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #12291E;
+}
+
+.prayer-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.prayer-highlight-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 59, 43, 0.16);
+  border-radius: 18px;
+  padding: 1.25rem 1.15rem;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.prayer-highlight-card.next-prayer {
+  background: linear-gradient(135deg, #103324 0%, #1F573C 100%);
+  color: #FFFFFF;
+  border: none;
+}
+
+.prayer-highlight-card.ramadan-card {
+  background: linear-gradient(135deg, #3D1221 0%, #6D1D36 100%);
+  color: #FFFFFF;
+  border: none;
+}
+
+.ph-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.prayer-highlight-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  margin: 0.1rem 0;
+  color: inherit;
+}
+
+.prayer-highlight-card.qibla-card h2 {
+  color: #12291E;
+}
+
+.ph-countdown {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #FFE082;
+  letter-spacing: 1px;
+}
+
+.ph-sub {
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.prayer-times-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.prayer-tile {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(27, 59, 43, 0.18);
+  border-radius: 14px;
+  padding: 1rem 0.6rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.prayer-tile span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #3B352F;
+}
+
+.prayer-tile strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #12291E;
+}
+
+.prayer-tile.is-next {
+  background: #E8F5EE;
+  border-color: #145338;
+  box-shadow: 0 6px 18px rgba(20, 83, 56, 0.16);
+}
+
+.prayer-tile.is-next strong {
+  color: #0E3D28;
+}
+
+.dhikr-bar-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #F4FBF6;
+  border: 1px solid rgba(20, 83, 56, 0.22);
+  border-right: 4px solid #145338;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.dhikr-bar-card strong { color: #0E3D28; font-size: 1rem; }
+.dhikr-bar-card p { color: #26221E; font-size: 0.92rem; margin: 0.2rem 0 0; }
+
+.imsakiyah-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1.8rem 0 0.85rem;
+}
+
+.imsakiyah-sub {
+  color: #3B352F;
+  font-size: 0.92rem;
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+}
+
+.imsakiyah-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(27, 59, 43, 0.2);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-xs);
+}
+
+.imsakiyah-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.imsakiyah-table thead {
+  background: #12291E;
+  color: #FFF4D6;
+}
+
+.imsakiyah-table th,
+.imsakiyah-table td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid rgba(27, 59, 43, 0.1);
+}
+
+.imsakiyah-table tbody tr:nth-child(even) {
+  background: #FAF7F1;
+}
+
+.imsakiyah-table tbody tr.is-today {
+  background: #FFF0C4 !important;
+  font-weight: 800;
+}
+
+.imsakiyah-table td.iftar-cell {
+  background: rgba(138, 30, 63, 0.08);
+  color: #6D1D36;
+}
+
+.imsakiyah-note {
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+  color: #2B2520;
+  line-height: 1.7;
+}
+
+.dhikr-toast {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  width: min(330px, calc(100vw - 32px));
+  background: linear-gradient(135deg, #102D20 0%, #1A4431 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(244, 220, 165, 0.5);
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 16px 36px rgba(10, 28, 20, 0.34);
+  z-index: 90;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.dhikr-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dhikr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.dhikr-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #FFE082;
+}
+
+.dhikr-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dhikr-mute {
+  background: rgba(255,255,255,0.14);
+  color: #FFF4D6;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 999px;
+  padding: 0.14rem 0.52rem;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dhikr-close {
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+
+.dhikr-text {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.55;
+  margin: 0 0 0.2rem;
+}
+
+.dhikr-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255, 244, 214, 0.88);
+}
+
+.utilities-home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.utility-home-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.3rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #EFF8F3 0%, #FFFBF0 100%);
+  border: 1px solid rgba(20, 83, 56, 0.22);
+  text-decoration: none;
+  color: #12291E;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.utility-home-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.utility-home-card.ramadan-tint {
+  background: linear-gradient(135deg, #FFF5F6 0%, #FFF8EA 100%);
+  border-color: rgba(138, 30, 63, 0.22);
+}
+
+.utility-home-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  margin: 0 0 0.18rem;
+  color: #12291E;
+}
+
+.utility-home-card p {
+  font-size: 0.88rem;
+  color: #312B25;
+  margin: 0;
+}
+
+.utility-arrow {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #145338;
+  white-space: nowrap;
+}
+
+.dhikr-footer-btn {
+  background: transparent;
+  border: 1px solid rgba(244, 220, 165, 0.35);
+  color: #F4DCA5;
+  border-radius: 999px;
+  padding: 0.2rem 0.68rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .prayer-highlights-grid { grid-template-columns: 1fr; }
+  .prayer-times-grid { grid-template-columns: repeat(3, 1fr); }
+  .utilities-home-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .prayer-times-grid { grid-template-columns: repeat(2, 1fr); }
+  .dhikr-toast { bottom: 84px; right: 12px; left: 12px; width: auto; }
+}
+
+@media print {
+  .news-ticker-bar, .site-header, .site-footer, .wa-float, .dhikr-toast,
+  .prayer-controls-card, .prayer-highlights-grid, .sponsor-slot, .dhikr-bar-card,
+  .prose-product-cta, #printImsakiyahBtn {
+    display: none !important;
+  }
+  .imsakiyah-table-wrap { overflow: visible; box-shadow: none; }
+  .imsakiyah-table { min-width: 0; font-size: 0.78rem; }
+}
