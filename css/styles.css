@@ -3770,94 +3770,6 @@ a {
   color: var(--emerald-deep);
 }
 
-.fb-post-helper {
-  margin-top: 1.4rem;
-  background: #F4F7FC;
-  border: 1px solid rgba(24, 119, 242, 0.28);
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.fb-post-helper summary {
-  padding: 0.9rem 1.15rem;
-  cursor: pointer;
-  font-weight: 800;
-  font-size: 0.92rem;
-  color: #1356B5;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-
-.fb-post-helper summary::-webkit-details-marker {
-  display: none;
-}
-
-.fb-post-helper summary::after {
-  content: '▼';
-  font-size: 0.72rem;
-  transition: transform 0.2s ease;
-}
-
-.fb-post-helper[open] summary::after {
-  transform: rotate(180deg);
-}
-
-.fb-helper-body {
-  padding: 0 1.15rem 1.15rem;
-  display: grid;
-  gap: 0.9rem;
-}
-
-.fb-copy-block label {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #1E3A5F;
-  margin-bottom: 0.35rem;
-}
-
-.fb-copy-block textarea {
-  width: 100%;
-  min-height: 92px;
-  padding: 0.7rem 0.85rem;
-  border-radius: 10px;
-  border: 1px solid rgba(24, 119, 242, 0.25);
-  background: #fff;
-  font-family: inherit;
-  font-size: 0.86rem;
-  line-height: 1.65;
-  color: #202124;
-  resize: vertical;
-}
-
-.fb-copy-block textarea.comment-box {
-  min-height: 58px;
-}
-
-.fb-copy-btn {
-  margin-top: 0.45rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.46rem 0.95rem;
-  border-radius: 9px;
-  border: none;
-  background: #1877F2;
-  color: #fff;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.fb-copy-btn:hover {
-  background: #135EC4;
-}
-
 .story-home-strip {
   background: linear-gradient(135deg, #FFF7F8 0%, #FDF8EE 100%);
   border: 1px solid rgba(138, 30, 63, 0.2);
@@ -4203,4 +4115,152 @@ a {
   }
 }
 
+/* ==========================================================================
+   تحسين وضوح وتباين وحجم الخط في جميع القصص والروايات والمقالات لراحة العين
+   ========================================================================== */
+.page-hero p,
+.stories-hero p {
+  font-size: clamp(1.08rem, 1rem + 0.3vw, 1.2rem);
+  color: #FFFFFF;
+  font-weight: 500;
+  line-height: 1.85;
+}
 
+.page-hero .breadcrumb,
+.page-hero .breadcrumb a,
+.page-hero .breadcrumb span {
+  color: #FFF3D6;
+  font-weight: 700;
+}
+
+.article-meta-bar {
+  font-size: 0.96rem;
+  color: #FFE39E;
+  font-weight: 700;
+}
+
+.prose-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(25, 22, 18, 0.16);
+  box-shadow: 0 8px 26px rgba(20, 18, 15, 0.07);
+}
+
+.prose-card p {
+  color: #111111;
+  font-size: clamp(1.16rem, 1.08rem + 0.32vw, 1.28rem);
+  font-weight: 500;
+  line-height: 2.02;
+  margin-bottom: 1.2rem;
+}
+
+.prose-card ul,
+.prose-card ol {
+  color: #111111;
+  font-size: clamp(1.12rem, 1.04rem + 0.25vw, 1.22rem);
+  font-weight: 500;
+  line-height: 1.95;
+}
+
+.prose-card h2 {
+  font-size: clamp(1.65rem, 1.45rem + 0.5vw, 1.95rem);
+  color: #12291E;
+}
+
+.prose-card h3 {
+  font-size: 1.26rem;
+  color: #12291E;
+}
+
+.story-teaser-lead {
+  color: #0D0D0D;
+  background: #FFFBF4;
+  border: 1px solid rgba(138, 30, 63, 0.18);
+  border-right: 5px solid #8A1E3F;
+  font-size: clamp(1.2rem, 1.12rem + 0.3vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.98;
+  padding: 1.25rem 1.35rem;
+}
+
+.story-moral-box {
+  color: #111111;
+  background: #F4F9F5;
+  border: 1px solid rgba(27, 59, 43, 0.24);
+  border-right: 5px solid #A87620;
+  font-size: 1.14rem;
+  font-weight: 600;
+  line-height: 1.9;
+}
+
+.story-moral-box strong {
+  color: #0D2D1E;
+  font-weight: 800;
+}
+
+.chapter-cliffhanger {
+  color: #FFFFFF;
+  font-size: clamp(1.12rem, 1.05rem + 0.22vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.85;
+}
+
+.chapter-cliffhanger span {
+  font-size: 0.94rem;
+  color: #FFE082;
+}
+
+.chapter-progress-top {
+  font-size: 0.98rem;
+  color: #541227;
+}
+
+.series-feature-body h2 {
+  color: #2B0A16;
+  font-size: clamp(1.48rem, 1.32rem + 0.45vw, 1.85rem);
+}
+
+.series-feature-body p {
+  color: #1A1714;
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.85;
+}
+
+.recipe-body h3 {
+  color: #12291E;
+  font-size: 1.44rem;
+  line-height: 1.38;
+}
+
+.recipe-body p {
+  color: #1E1B18;
+  font-size: 1.03rem;
+  font-weight: 500;
+  line-height: 1.78;
+}
+
+.recipe-meta span:last-child {
+  color: #3A332C;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.story-pagination-label {
+  font-size: 0.98rem;
+  color: #4A0F22;
+}
+
+.page-num-btn {
+  color: #1F0A12;
+  border: 1.5px solid rgba(138, 30, 63, 0.42);
+  font-size: 1.02rem;
+}
+
+.story-nav-step {
+  font-size: 1.02rem;
+}
+
+.story-nav-step.prev {
+  color: #1F0A12;
+  border: 1.5px solid rgba(138, 30, 63, 0.4);
+}
