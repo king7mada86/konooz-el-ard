@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kunuz-al-ard-v40';
+const CACHE_NAME = 'kunuz-al-ard-v41';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -38,7 +38,7 @@ const CORE_ASSETS = [
   './quiz.html',
   './shopping-list.html',
   './calculators.html',
-  './js/quran.js?v=39',
+  './js/quran.js?v=41',
   './js/cards.js?v=39',
   './js/quiz.js?v=39',
   './js/shopping-list.js?v=39',

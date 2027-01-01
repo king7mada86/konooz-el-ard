@@ -138,6 +138,203 @@
       const target = quranAyahs.querySelector(`[data-ayah="${bm.ayah}"]`);
       if (target) target.classList.add('is-marked');
     }
+
+    // Update optional audio player source URL (no auto-download unless playing)
+    if (typeof syncAudioForSurah === 'function') syncAudioForSurah(data.number, autoAdvancePending);
+    autoAdvancePending = false;
+  }
+
+  // ==================== Optional Quran Audio Player (20 Verified Reciters) ====================
+  const STORAGE_RECITER = 'konooz_quran_reciter_v1';
+  const STORAGE_AUTONEXT = 'konooz_quran_autonext_v1';
+  const RECITER_GROUPS = [
+    {
+      group: '🇪🇬 عمالقة القراء المصريين',
+      items: [
+        { id: 'husary_m', name: 'محمود خليل الحصري (مرتل)', base: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/' },
+        { id: 'husary_j', name: 'محمود خليل الحصري (مجوّد)', base: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r2/' },
+        { id: 'husary_t', name: 'محمود خليل الحصري (المصحف المعلم)', base: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r6/' },
+        { id: 'minshawi_m', name: 'محمد صديق المنشاوي (مرتل)', base: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/' },
+        { id: 'minshawi_j', name: 'محمد صديق المنشاوي (مجوّد)', base: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/' },
+        { id: 'basit_j', name: 'عبد الباسط عبد الصمد (مجوّد)', base: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r1/' },
+        { id: 'basit_m', name: 'عبد الباسط عبد الصمد (مرتل)', base: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/' },
+        { id: 'ismail_j', name: 'مصطفى إسماعيل (مجوّد)', base: 'https://cdn.mp3quran.net/audio/mustafa-ismail/r2/' },
+        { id: 'tablawi_j', name: 'محمد محمود الطبلاوي (مجوّد)', base: 'https://cdn.mp3quran.net/audio/muhammad-tablawi/r2/' },
+        { id: 'banna_j', name: 'محمود علي البنا (مجوّد)', base: 'https://cdn.mp3quran.net/audio/mahmoud-banna/r2/' },
+        { id: 'naina_m', name: 'أحمد نعينع (مرتل)', base: 'https://cdn.mp3quran.net/audio/ahmad-naina/r1/' },
+        { id: 'jibreel_m', name: 'محمد جبريل (مرتل)', base: 'https://cdn.mp3quran.net/audio/muhammad-jibreel/r1/' }
+      ]
+    },
+    {
+      group: '🌟 أشهر القراء العرب والحرمين',
+      items: [
+        { id: 'afasy', name: 'مشاري راشد العفاسي', base: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/' },
+        { id: 'maher', name: 'ماهر المعيقلي', base: 'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/' },
+        { id: 'yasser', name: 'ياسر الدوسري', base: 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/' },
+        { id: 'bandar', name: 'بندر بليلة', base: 'https://cdn.mp3quran.net/audio/bandar-baleela/r1/' },
+        { id: 'jalil', name: 'خالد الجليل', base: 'https://cdn.mp3quran.net/audio/khalid-jalil/r1/' },
+        { id: 'qatami', name: 'ناصر القطامي', base: 'https://cdn.mp3quran.net/audio/nasser-qatami/r1/' },
+        { id: 'bukhatir', name: 'صلاح بو خاطر', base: 'https://cdn.mp3quran.net/audio/salah-bukhatir/r1/' },
+        { id: 'ghamdi', name: 'سعد الغامدي', base: 'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/' }
+      ]
+    }
+  ];
+  const ALL_RECITERS = RECITER_GROUPS.reduce((acc, g) => acc.concat(g.items), []);
+
+  const reciterSelect = document.getElementById('quranReciterSelect');
+  const audioEl = document.getElementById('quranAudioEl');
+  const qaPlayBtn = document.getElementById('qaPlayBtn');
+  const qaSpeedBtn = document.getElementById('qaSpeedBtn');
+  const qaDlLink = document.getElementById('qaDownloadLink');
+  const qaSeekBar = document.getElementById('qaSeekBar');
+  const qaCurTime = document.getElementById('qaCurTime');
+  const qaDurTime = document.getElementById('qaDurTime');
+  const qaAutoNext = document.getElementById('qaAutoNext');
+  const qaStatus = document.getElementById('qaStatus');
+
+  const SPEEDS = [1, 1.25, 1.5, 0.85];
+  let speedIdx = 0;
+  let loadedAudioUrl = '';
+  let autoAdvancePending = false;
+  let currentReciterId = localStorage.getItem(STORAGE_RECITER) || 'husary_m';
+  if (!ALL_RECITERS.some((r) => r.id === currentReciterId)) currentReciterId = 'husary_m';
+
+  function getReciter() {
+    return ALL_RECITERS.find((r) => r.id === currentReciterId) || ALL_RECITERS[0];
+  }
+  function buildSurahAudioUrl(surahNum) {
+    const padded = String(surahNum).padStart(3, '0');
+    return `${getReciter().base}${padded}.mp3`;
+  }
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+  function stopFloatingRadioIfPlaying() {
+    const radioBtn = document.getElementById('qrPlayBtn');
+    if (radioBtn && /إيقاف/.test(radioBtn.textContent || '')) {
+      radioBtn.click();
+    }
+  }
+  function setPlayUi(playing) {
+    if (!qaPlayBtn) return;
+    qaPlayBtn.classList.toggle('is-playing', playing);
+    qaPlayBtn.textContent = playing ? '⏸ إيقاف مؤقت' : '▶ استماع للسورة';
+  }
+  function syncAudioForSurah(surahNum, shouldAutoPlay) {
+    if (!audioEl) return;
+    const url = buildSurahAudioUrl(surahNum);
+    if (qaDlLink) {
+      qaDlLink.href = url;
+      qaDlLink.download = `surah-${String(surahNum).padStart(3, '0')}-${currentReciterId}.mp3`;
+    }
+    const wasPlaying = !audioEl.paused;
+    if (loadedAudioUrl !== url) {
+      audioEl.pause();
+      qaSeekBar.value = '0';
+      qaCurTime.textContent = '00:00';
+      qaDurTime.textContent = '00:00';
+      setPlayUi(false);
+      if (shouldAutoPlay || wasPlaying) {
+        loadedAudioUrl = url;
+        audioEl.src = url;
+        audioEl.playbackRate = SPEEDS[speedIdx];
+        stopFloatingRadioIfPlaying();
+        qaStatus.textContent = `جارٍ تشغيل تلاوة ${getReciter().name}...`;
+        audioEl.play().then(() => {
+          setPlayUi(true);
+          qaStatus.textContent = `يُتلى الآن بصوت: ${getReciter().name}`;
+        }).catch(() => {
+          qaStatus.textContent = 'اضغط «استماع للسورة» لبدء التلاوة';
+        });
+      } else {
+        loadedAudioUrl = '';
+        qaStatus.textContent = `جاهز بصوت ${getReciter().name} — القراءة بدون صوت متاحة دائماً`;
+      }
+    }
+  }
+
+  if (reciterSelect && audioEl) {
+    reciterSelect.innerHTML = RECITER_GROUPS.map((g) =>
+      `<optgroup label="${g.group}">` +
+      g.items.map((r) => `<option value="${r.id}" ${r.id === currentReciterId ? 'selected' : ''}>${r.name}</option>`).join('') +
+      `</optgroup>`
+    ).join('');
+
+    qaAutoNext.checked = localStorage.getItem(STORAGE_AUTONEXT) === '1';
+    qaAutoNext.addEventListener('change', () => {
+      localStorage.setItem(STORAGE_AUTONEXT, qaAutoNext.checked ? '1' : '0');
+    });
+
+    reciterSelect.addEventListener('change', () => {
+      currentReciterId = reciterSelect.value;
+      localStorage.setItem(STORAGE_RECITER, currentReciterId);
+      const wasPlaying = !audioEl.paused;
+      loadedAudioUrl = '';
+      syncAudioForSurah(currentSurah, wasPlaying);
+    });
+
+    qaPlayBtn.addEventListener('click', () => {
+      if (!audioEl.paused) {
+        audioEl.pause();
+        setPlayUi(false);
+        qaStatus.textContent = 'تم الإيقاف المؤقت';
+        return;
+      }
+      const url = buildSurahAudioUrl(currentSurah);
+      if (loadedAudioUrl !== url) {
+        loadedAudioUrl = url;
+        audioEl.src = url;
+      }
+      audioEl.playbackRate = SPEEDS[speedIdx];
+      stopFloatingRadioIfPlaying();
+      qaStatus.textContent = `جارٍ تحميل تلاوة ${getReciter().name}...`;
+      audioEl.play().then(() => {
+        setPlayUi(true);
+        qaStatus.textContent = `يُتلى الآن بصوت: ${getReciter().name}`;
+      }).catch(() => {
+        setPlayUi(false);
+        qaStatus.textContent = 'تعذّر تشغيل الصوت — تأكّد من الإنترنت وحاول مجدداً';
+      });
+    });
+
+    qaSpeedBtn.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      audioEl.playbackRate = SPEEDS[speedIdx];
+      qaSpeedBtn.textContent = SPEEDS[speedIdx] + 'x';
+    });
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      qaDurTime.textContent = fmtTime(audioEl.duration);
+    });
+    audioEl.addEventListener('timeupdate', () => {
+      if (audioEl.duration) {
+        qaSeekBar.value = String((audioEl.currentTime / audioEl.duration) * 100);
+        qaCurTime.textContent = fmtTime(audioEl.currentTime);
+      }
+    });
+    audioEl.addEventListener('pause', () => setPlayUi(false));
+    audioEl.addEventListener('play', () => setPlayUi(true));
+    audioEl.addEventListener('error', () => {
+      setPlayUi(false);
+      qaStatus.textContent = 'تعذّر جلب الملف الصوتي حالياً — جرّب قارئاً آخر أو أعد المحاولة';
+    });
+    audioEl.addEventListener('ended', () => {
+      setPlayUi(false);
+      if (qaAutoNext.checked && currentSurah < 114) {
+        autoAdvancePending = true;
+        loadSurah(currentSurah + 1, true);
+      } else {
+        qaStatus.textContent = 'انتهت تلاوة السورة — تقبّل الله منك';
+      }
+    });
+    qaSeekBar.addEventListener('input', () => {
+      if (audioEl.duration) {
+        audioEl.currentTime = (Number(qaSeekBar.value) / 100) * audioEl.duration;
+      }
+    });
   }
 
   async function loadSurah(num, scrollTop) {
@@ -271,7 +468,7 @@
   });
   shareBtn.addEventListener('click', async () => {
     const shareUrl = `${location.origin}${location.pathname}#surah=${currentSurah}`;
-    const text = `اقرأ ${currentName} بخط عثماني واضح من مصحف عطارة كنوز الأرض:\n${shareUrl}`;
+    const text = `اقرأ واستمع إلى ${currentName} بأصوات 20 قارئاً مصرياً وعربياً من مصحف عطارة كنوز الأرض:\n${shareUrl}`;
     if (navigator.share) {
       try { await navigator.share({ title: currentName, text, url: shareUrl }); return; } catch (e) {}
     }

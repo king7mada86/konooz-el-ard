@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=38" />
+  <link rel="stylesheet" href="css/styles.css?v=41" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -62,7 +62,7 @@
           <span>المصحف الشريف وختمة رمضان</span>
         </nav>
         <h1>📖 المصحف الشريف وختمة رمضان التفاعلية</h1>
-        <p>تصفّح سور القرآن الكريم الـ 114 بخط عثماني واضح ومريح للعين، مع حفظ تلقائي لآخر سورة وآية وصلت إليها، ومتابعة ختمة رمضان جزءاً بجزء على جهازك.</p>
+        <p>اقرأ واستمع إلى سور القرآن الكريم الـ 114 بخط عثماني واضح وبأصوات 20 قارئاً مصرياً وعربياً، مع حفظ آخر موضع قراءة وجدول ختمة رمضان.</p>
       </div>
     </section>
 
@@ -114,6 +114,35 @@
               </div>
               <button type="button" class="btn btn-outline btn-sm" id="saveSurahBookmarkBtn">🔖 حفظ هذه السورة</button>
             </div>
+
+            <!-- مشغّل التلاوة الصوتية الاختياري (لا يعمل تلقائياً إلا عند الضغط على تشغيل) -->
+            <div class="quran-audio-bar" id="quranAudioBar" aria-label="مشغل تلاوة القرآن الكريم">
+              <div class="qa-top-row">
+                <label class="qa-reciter-wrap" for="quranReciterSelect">
+                  <span class="qa-label">🎧 استماع اختياري:</span>
+                  <select id="quranReciterSelect" aria-label="اختر القارئ"></select>
+                </label>
+                <div class="qa-btns">
+                  <button type="button" class="qa-play-btn" id="qaPlayBtn">▶ استماع للسورة</button>
+                  <button type="button" class="qa-speed-btn" id="qaSpeedBtn" title="سرعة التلاوة">1x</button>
+                  <a class="qa-dl-btn" id="qaDownloadLink" href="#" download target="_blank" rel="noopener" title="تحميل السورة MP3">⬇️ تحميل MP3</a>
+                </div>
+              </div>
+              <div class="qa-progress-row">
+                <span class="qa-time" id="qaCurTime">00:00</span>
+                <input type="range" id="qaSeekBar" class="qa-seek" min="0" max="100" value="0" aria-label="شريط تقدم التلاوة" />
+                <span class="qa-time" id="qaDurTime">00:00</span>
+              </div>
+              <div class="qa-foot-row">
+                <label class="qa-auto-next">
+                  <input type="checkbox" id="qaAutoNext" />
+                  <span>تشغيل السورة التالية تلقائياً</span>
+                </label>
+                <span class="qa-status" id="qaStatus">جاهز — القراءة بدون صوت متاحة دائماً</span>
+              </div>
+              <audio id="quranAudioEl" preload="none"></audio>
+            </div>
+
             <div class="quran-basmala" id="quranBasmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
             <div class="quran-ayahs" id="quranAyahs">
               <p class="quran-loading">جارٍ تحميل السورة الكريمة...</p>
@@ -125,7 +154,7 @@
             </div>
           </article>
 
-          <p class="quran-source-note">النص العثماني من واجهة القراءة العامة <a href="https://alquran.cloud/" target="_blank" rel="noopener">AlQuran Cloud</a>، ويُحفظ محلياً على جهازك لسرعة التصفح.</p>
+          <p class="quran-source-note">النص العثماني من <a href="https://alquran.cloud/" target="_blank" rel="noopener">AlQuran Cloud</a>، والتلاوات الصوتية من <a href="https://mp3quran.net/" target="_blank" rel="noopener">MP3Quran</a> — لا يُحمَّل الصوت إلا عند الضغط على تشغيل.</p>
         </div>
 
         <!-- وضع ختمة رمضان -->
@@ -168,8 +197,8 @@
       </div>
     </div>
   </footer>
-  <script src="js/quran.js?v=37"></script>
-  <script src="js/radio.js?v=37"></script>
+  <script src="js/quran.js?v=41"></script>
+  <script src="js/radio.js?v=41"></script>
   <script src="js/site-search.js?v=37"></script>
 </body>
 </html>

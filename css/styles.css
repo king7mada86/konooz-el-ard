@@ -6731,3 +6731,105 @@ a {
 @media (max-width: 768px) {
   .kauth-pill { right: 12px; bottom: 124px; }
 }
+
+/* ==================== v41: Optional Quran Audio Player (20 Reciters) ==================== */
+.quran-audio-bar {
+  margin: 1rem 0 0.5rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #F1F8F4 0%, #FDF8EB 100%);
+  border: 1.5px solid #B7DAC6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.quran-reader-card.sepia-mode .quran-audio-bar {
+  background: #F2E7CF;
+  border-color: #D2BC8E;
+}
+.qa-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+.qa-reciter-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 240px;
+}
+.qa-label { font-weight: 800; color: var(--emerald); font-size: 0.92rem; white-space: nowrap; }
+#quranReciterSelect {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.48rem 0.75rem;
+  border: 1.5px solid #B8D4C4;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  background: #fff;
+  color: #111;
+}
+.qa-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.qa-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--emerald);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(14, 61, 40, 0.22);
+  transition: transform 0.12s, background 0.15s;
+}
+.qa-play-btn:hover { background: #18573B; transform: translateY(-1px); }
+.qa-play-btn.is-playing { background: #9C2E3F; }
+.qa-speed-btn, .qa-dl-btn {
+  padding: 0.42rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid #B8D4C4;
+  background: #fff;
+  color: var(--emerald);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.qa-speed-btn:hover, .qa-dl-btn:hover { background: #E7F4EC; border-color: var(--emerald); }
+.qa-progress-row { display: flex; align-items: center; gap: 0.6rem; direction: ltr; }
+.qa-time { font-size: 0.8rem; font-weight: 700; color: var(--emerald); min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; }
+.qa-seek {
+  flex: 1;
+  accent-color: var(--emerald);
+  cursor: pointer;
+  height: 6px;
+}
+.qa-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+.qa-auto-next { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; font-weight: 700; color: var(--emerald); }
+.qa-auto-next input { accent-color: var(--emerald); width: 1rem; height: 1rem; }
+.qa-status { color: var(--ink-muted); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .qa-btns { width: 100%; }
+  .qa-play-btn { flex: 1; justify-content: center; }
+}
