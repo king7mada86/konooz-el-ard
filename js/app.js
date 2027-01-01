@@ -1441,36 +1441,95 @@
         reloading = true;
         window.location.reload();
       });
-      navigator.serviceWorker
-        .register('./sw.js?v=22', { updateViaCache: 'none' })
-        .then((reg) => {
-          reg.update().catch(() => {});
-        })
-        .catch(() => {});
+      // Fallback registration in case js/pwa.js did not run yet
+      if (!window.__konoozPwaInited) {
+        navigator.serviceWorker
+          .register('./sw.js?v=22', { updateViaCache: 'none' })
+          .then((reg) => reg.update().catch(() => {}))
+          .catch(() => {});
+      }
+    }
+
+    const syncInstallUI = () => {
+      const isInstalled = Boolean(
+        window.__isStandaloneApp ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+      );
+      const hasPrompt = Boolean(window.__deferredInstallPrompt || state.deferredPrompt);
+      const directBtn = document.getElementById('modalDirectInstallBtn');
+      const inAppBox = document.getElementById('inAppBrowserWarn');
+      const installedBox = document.getElementById('alreadyInstalledNote');
+
+      if (inAppBox) inAppBox.hidden = !window.__isInAppBrowser || isInstalled;
+      if (installedBox) installedBox.hidden = !isInstalled;
+      if (directBtn) directBtn.hidden = !hasPrompt || isInstalled;
+
+      document.querySelectorAll('.js-install-app').forEach((btn) => {
+        if (isInstalled) {
+          btn.setAttribute('data-installed', 'true');
+          btn.setAttribute('aria-label', 'التطبيق مثبّت بالفعل');
+        } else if (hasPrompt) {
+          btn.setAttribute('data-ready', 'true');
+        }
+      });
+    };
+
+    if (window.__deferredInstallPrompt) {
+      state.deferredPrompt = window.__deferredInstallPrompt;
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       state.deferredPrompt = e;
-      document.querySelectorAll('.js-install-app').forEach((btn) => {
-        btn.setAttribute('data-ready', 'true');
-      });
+      window.__deferredInstallPrompt = e;
+      syncInstallUI();
     });
 
-    document.querySelectorAll('.js-install-app').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        if (state.deferredPrompt) {
-          state.deferredPrompt.prompt();
-          const { outcome } = await state.deferredPrompt.userChoice;
+    window.addEventListener('konooz:install-ready', () => {
+      if (window.__deferredInstallPrompt) {
+        state.deferredPrompt = window.__deferredInstallPrompt;
+      }
+      syncInstallUI();
+    });
+
+    window.addEventListener('konooz:app-installed', () => {
+      state.deferredPrompt = null;
+      window.__deferredInstallPrompt = null;
+      window.__isStandaloneApp = true;
+      showToast('تم تثبيت تطبيق عطارة كنوز الأرض بنجاح 🎉');
+      syncInstallUI();
+    });
+
+    const triggerInstall = async () => {
+      const promptEvent = state.deferredPrompt || window.__deferredInstallPrompt;
+      if (promptEvent) {
+        try {
+          promptEvent.prompt();
+          const { outcome } = await promptEvent.userChoice;
           if (outcome === 'accepted') {
             showToast('جاري تثبيت تطبيق عطارة كنوز الأرض على جهازك!');
+            closeAllOverlays();
           }
-          state.deferredPrompt = null;
-        } else {
-          openModal('installGuideModal');
-        }
-      });
+        } catch (err) {}
+        state.deferredPrompt = null;
+        window.__deferredInstallPrompt = null;
+        syncInstallUI();
+      } else {
+        syncInstallUI();
+        openModal('installGuideModal');
+      }
+    };
+
+    document.querySelectorAll('.js-install-app').forEach((btn) => {
+      btn.addEventListener('click', triggerInstall);
     });
+
+    const modalDirectBtn = document.getElementById('modalDirectInstallBtn');
+    if (modalDirectBtn) {
+      modalDirectBtn.addEventListener('click', triggerInstall);
+    }
+
+    syncInstallUI();
   }
 
   // =========================================================================

@@ -1,8 +1,9 @@
-const CACHE_NAME = 'kunuz-al-ard-v41';
+const CACHE_NAME = 'kunuz-al-ard-v42';
 const CORE_ASSETS = [
   './',
   './index.html',
   './rates.html',
+  './js/pwa.js?v=42',
   './js/news-ticker.js?v=39',
   './js/dhikr.js?v=39',
   './js/prayer.js?v=39',
@@ -52,7 +53,7 @@ const CORE_ASSETS = [
   './stories/seven-well-ch1.html',
   './css/styles.css?v=39',
   './js/data.js?v=39',
-  './js/app.js?v=39',
+  './js/app.js?v=42',
   './js/share.js?v=39',
   './js/protect.js?v=39',
   './manifest.webmanifest',
@@ -60,7 +61,8 @@ const CORE_ASSETS = [
   './assets/icons/logo.jpg?v=40',
   './assets/icons/apple-touch-icon.png?v=40',
   './assets/icons/icon-192.png?v=40',
-  './assets/icons/icon-512.png?v=40'
+  './assets/icons/icon-512.png?v=40',
+  './assets/icons/icon-maskable-512.png?v=40'
 ];
 
 self.addEventListener('install', (event) => {
