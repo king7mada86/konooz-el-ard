@@ -1451,21 +1451,28 @@
     }
 
     const syncInstallUI = () => {
-      const isInstalled = Boolean(
-        window.__isStandaloneApp ||
-          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
-      );
+      const isRunningStandalone = Boolean(
+        window.matchMedia && window.matchMedia('(display-mode: standalone)').matches
+      ) || window.navigator.standalone === true;
+      const isJustInstalled = Boolean(window.__wasJustInstalled);
       const hasPrompt = Boolean(window.__deferredInstallPrompt || state.deferredPrompt);
       const directBtn = document.getElementById('modalDirectInstallBtn');
       const inAppBox = document.getElementById('inAppBrowserWarn');
       const installedBox = document.getElementById('alreadyInstalledNote');
 
-      if (inAppBox) inAppBox.hidden = !window.__isInAppBrowser || isInstalled;
-      if (installedBox) installedBox.hidden = !isInstalled;
-      if (directBtn) directBtn.hidden = !hasPrompt || isInstalled;
+      if (inAppBox) inAppBox.hidden = !window.__isInAppBrowser || isRunningStandalone || isJustInstalled;
+      if (installedBox) {
+        installedBox.hidden = !(isRunningStandalone || isJustInstalled);
+        if (isRunningStandalone) {
+          installedBox.innerHTML = '✅ التطبيق مثبّت بالفعل على جهازك ويعمل الآن بوضع التطبيق الكامل.';
+        } else if (isJustInstalled) {
+          installedBox.innerHTML = '✅ <strong>تم تثبيت تطبيق «كنوز الأرض» على هاتفك!</strong><br><span style="font-weight:500; font-size:0.86rem; display:block; margin-top:0.35rem; line-height:1.6;">إذا لم تظهر الأيقونة على الشاشة الرئيسية (مثلاً لو ضغطت «إلغاء» في نافذة الإضافة): اسحب للأعلى لفتح <strong>قائمة التطبيقات</strong> ← ابحث عن <strong>«كنوز الأرض»</strong> ← اضغط مطولاً ← <strong>إضافة إلى الشاشة الرئيسية</strong>.</span>';
+        }
+      }
+      if (directBtn) directBtn.hidden = !hasPrompt || isRunningStandalone || isJustInstalled;
 
       document.querySelectorAll('.js-install-app').forEach((btn) => {
-        if (isInstalled) {
+        if (isRunningStandalone || isJustInstalled) {
           btn.setAttribute('data-installed', 'true');
           btn.setAttribute('aria-label', 'التطبيق مثبّت بالفعل');
         } else if (hasPrompt) {
@@ -1495,8 +1502,8 @@
     window.addEventListener('konooz:app-installed', () => {
       state.deferredPrompt = null;
       window.__deferredInstallPrompt = null;
-      window.__isStandaloneApp = true;
-      showToast('تم تثبيت تطبيق عطارة كنوز الأرض بنجاح 🎉');
+      window.__wasJustInstalled = true;
+      showToast('تم تثبيت تطبيق عطارة كنوز الأرض بنجاح 🎉 ابحث عنه في قائمة التطبيقات');
       syncInstallUI();
     });
 
