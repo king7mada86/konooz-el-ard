@@ -67,7 +67,7 @@
   function loadIndex() {
     if (indexData) return Promise.resolve(indexData);
     if (loadingPromise) return loadingPromise;
-    loadingPromise = fetch(base + 'assets/data/search-index.json?v=36')
+    loadingPromise = fetch(base + 'assets/data/search-index.json?v=37')
       .then(function (r) { return r.json(); })
       .then(function (json) {
         var list = (json && Array.isArray(json.items)) ? json.items : [];
