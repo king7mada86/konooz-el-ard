@@ -1464,15 +1464,15 @@
       if (installedBox) {
         installedBox.hidden = !(isRunningStandalone || isJustInstalled);
         if (isRunningStandalone) {
-          installedBox.innerHTML = '✅ التطبيق مثبّت بالفعل على جهازك ويعمل الآن بوضع التطبيق الكامل.';
+          installedBox.innerHTML = '✅ التطبيق مثبّت ويعمل الآن بوضع التطبيق الكامل.';
         } else if (isJustInstalled) {
-          installedBox.innerHTML = '✅ <strong>تم تثبيت تطبيق «كنوز الأرض» على هاتفك!</strong><br><span style="font-weight:500; font-size:0.86rem; display:block; margin-top:0.35rem; line-height:1.6;">إذا لم تظهر الأيقونة على الشاشة الرئيسية (مثلاً لو ضغطت «إلغاء» في نافذة الإضافة): اسحب للأعلى لفتح <strong>قائمة التطبيقات</strong> ← ابحث عن <strong>«كنوز الأرض»</strong> ← اضغط مطولاً ← <strong>إضافة إلى الشاشة الرئيسية</strong>.</span>';
+          installedBox.innerHTML = 'ℹ️ <strong>تم إرسال طلب التثبيت للمتصفح.</strong><br><span style="font-weight:500; font-size:0.86rem; display:block; margin-top:0.35rem; line-height:1.6;">• إذا ضغطت <strong>«إلغاء»</strong> ولم تجد الأيقونة على الشاشة الرئيسية أو في قائمة التطبيقات: <strong>أغلق هذا التبويب</strong> وأعد فتح الموقع في تبويب جديد ثم اضغط <strong>تثبيت ← إضافة</strong>.<br>• لو كان التثبيت قد اكتمل، افتح قائمة التطبيقات وابحث عن <strong>«كنوز الأرض»</strong>.</span>';
         }
       }
       if (directBtn) directBtn.hidden = !hasPrompt || isRunningStandalone || isJustInstalled;
 
       document.querySelectorAll('.js-install-app').forEach((btn) => {
-        if (isRunningStandalone || isJustInstalled) {
+        if (isRunningStandalone) {
           btn.setAttribute('data-installed', 'true');
           btn.setAttribute('aria-label', 'التطبيق مثبّت بالفعل');
         } else if (hasPrompt) {
@@ -1503,7 +1503,7 @@
       state.deferredPrompt = null;
       window.__deferredInstallPrompt = null;
       window.__wasJustInstalled = true;
-      showToast('تم تثبيت تطبيق عطارة كنوز الأرض بنجاح 🎉 ابحث عنه في قائمة التطبيقات');
+      showToast('تم إرسال طلب التثبيت — اضغط «إضافة» عند ظهور نافذة النظام');
       syncInstallUI();
     });
 
