@@ -221,17 +221,18 @@
 
   function getProductRatingMeta(p) {
     const pub = Array.isArray(PUBLISHED_PRODUCT_REVIEWS[p.id]) ? PUBLISHED_PRODUCT_REVIEWS[p.id] : [];
+    const live = window.KonoozFirebase ? window.KonoozFirebase.getProductReviews(p.id) : [];
     const localMap = getLocalProductReviewsMap();
     const loc = Array.isArray(localMap[p.id]) ? localMap[p.id] : [];
-    const extraCount = pub.length + loc.length;
-    if (!extraCount) {
-      return { rating: Number(p.rating) || 0, reviews: Number(p.reviews) || 0, pub, loc, hasLocal: false };
+    const extra = [...live, ...pub, ...loc];
+    if (!extra.length) {
+      return { rating: Number(p.rating) || 0, reviews: Number(p.reviews) || 0, live, pub, loc, hasLocal: false };
     }
     const baseSum = (Number(p.rating) || 0) * (Number(p.reviews) || 0);
-    const extraSum = [...pub, ...loc].reduce((s, r) => s + (Number(r.stars) || 5), 0);
-    const totalCount = (Number(p.reviews) || 0) + extraCount;
+    const extraSum = extra.reduce((s, r) => s + (Number(r.stars) || 5), 0);
+    const totalCount = (Number(p.reviews) || 0) + extra.length;
     const avg = totalCount ? Math.min(5, (baseSum + extraSum) / totalCount) : Number(p.rating) || 0;
-    return { rating: Math.round(avg * 10) / 10, reviews: totalCount, pub, loc, hasLocal: loc.length > 0 };
+    return { rating: Math.round(avg * 10) / 10, reviews: totalCount, live, pub, loc, hasLocal: loc.length > 0 || live.length > 0 };
   }
 
   function renderStarsText(n) {
@@ -794,6 +795,27 @@
     let draftStars = 5;
 
     function buildReviewsHtml(meta) {
+      const fb = window.KonoozFirebase;
+      const user = fb ? fb.getUser() : null;
+      const liveHtml = (meta.live || [])
+        .map((r) => {
+          const avatar = r.photoURL
+            ? `<img src="${escapeHtml(r.photoURL)}" alt="" class="qv-rev-avatar" referrerpolicy="no-referrer" />`
+            : `<span class="qv-rev-avatar-fallback">👤</span>`;
+          const delBtn = fb && fb.canDelete(r)
+            ? `<button type="button" class="qv-rev-del" data-del-live="${escapeHtml(r.id)}" title="حذف التعليق">🗑️ حذف</button>`
+            : '';
+          return `
+        <div class="qv-rev-item is-live">
+          <div class="qv-rev-item-head">
+            <div class="qv-rev-author">${avatar}<strong>${escapeHtml(r.name || 'عميل')}</strong></div>
+            <span class="rev-stars">${renderStarsText(r.stars)}</span>
+          </div>
+          <p>${escapeHtml(r.text || '')}</p>
+          <div class="qv-rev-meta"><span>تقييم موثّق بحساب Google • ${escapeHtml(r.date || '')}</span>${delBtn}</div>
+        </div>`;
+        })
+        .join('');
       const pubHtml = meta.pub
         .map(
           (r) => `
@@ -821,7 +843,20 @@
         )
         .join('');
 
-      const listBody = pubHtml + locHtml || `<p class="qv-rev-empty">كن أول من يضيف تعليقاً مكتوباً على «${escapeHtml(p.name)}»!</p>`;
+      const listBody = liveHtml + pubHtml + locHtml || `<p class="qv-rev-empty">كن أول من يضيف تعليقاً مكتوباً على «${escapeHtml(p.name)}»!</p>`;
+
+      const authBarHtml = user
+        ? `<div class="qv-auth-bar is-signed">
+             <span>${user.photoURL ? `<img src="${escapeHtml(user.photoURL)}" class="qv-rev-avatar" alt="" referrerpolicy="no-referrer" />` : '👤'} مرحباً <strong>${escapeHtml(user.displayName || 'بك')}</strong> — تقييمك سيظهر فوراً للجميع باسمك!</span>
+             <button type="button" class="kauth-out-btn" id="qvSignOutBtn">خروج</button>
+           </div>`
+        : `<div class="qv-auth-bar">
+             <span>للنشر المباشر للجميع باسمك (اختياري):</span>
+             <button type="button" class="kauth-google-inline" id="qvGoogleSignInBtn">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.83Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.9l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.73-4.96H1.26v3.11A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.37-2.29V6.6H1.26A12 12 0 0 0 0 12c0 1.94.46 3.77 1.26 5.4l4.01-3.11Z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.26 6.6l4.01 3.11c.95-2.85 3.6-4.96 6.73-4.96Z"/></svg>
+               دخول بجوجل
+             </button>
+           </div>`;
 
       return `
         <section class="qv-reviews-section" id="qvReviewSection">
@@ -832,6 +867,7 @@
           <div class="qv-rev-list">${listBody}</div>
           <form class="qv-rev-form" id="qvReviewForm">
             <div class="qv-rev-form-title">✍️ قيّم «${escapeHtml(p.name)}»</div>
+            ${authBarHtml}
             <div class="qv-star-picker" id="qvStarPicker" role="radiogroup" aria-label="اختر عدد النجوم">
               ${[5, 4, 3, 2, 1]
                 .map(
@@ -841,10 +877,10 @@
                 .join('')}
               <span class="qv-star-label" id="qvStarLabel">${RATING_TEXTS[draftStars]}</span>
             </div>
-            <input type="text" id="qvRevName" maxlength="40" placeholder="اسمك (اختياري)" />
+            <input type="text" id="qvRevName" maxlength="40" value="${user ? escapeHtml(user.displayName || '') : ''}" placeholder="اسمك (اختياري)" />
             <textarea id="qvRevText" rows="2" maxlength="320" required placeholder="اكتب رأيك في المنتج (الطعم، الجودة، السعر...)"></textarea>
-            <button type="submit" class="btn btn-primary btn-sm">💬 حفظ وإرسال التقييم واتساب</button>
-            <p class="qv-rev-note">يُحفظ تقييمك فوراً على جهازك ويُرسل للإدارة عبر واتساب لمراجعته وإضافته رسمياً لكل الزوار بدون سبام.</p>
+            <button type="submit" class="btn btn-primary btn-sm" id="qvRevSubmitBtn">${user ? '🚀 نشر التقييم فوراً للجميع' : '💬 حفظ وإرسال التقييم واتساب (بدون دخول)'}</button>
+            <p class="qv-rev-note">${user ? 'سيُنشر تقييمك مباشرةً باسمك وصورة حسابك في Google.' : 'تسجيل الدخول اختياري تماماً — يمكنك إرسال تقييمك مباشرة عبر واتساب دون تسجيل دخول.'}</p>
           </form>
         </section>`;
     }
@@ -897,6 +933,28 @@
         closeAllOverlays();
       });
 
+      // Auth & live delete handlers inside modal
+      document.getElementById('qvGoogleSignInBtn')?.addEventListener('click', () => {
+        window.KonoozFirebase?.signInWithGoogle().then(() => draw()).catch(() => {});
+      });
+      document.getElementById('qvSignOutBtn')?.addEventListener('click', () => {
+        window.KonoozFirebase?.signOut().then(() => draw());
+      });
+      modalBody.querySelectorAll('[data-del-live]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const docId = btn.getAttribute('data-del-live');
+          if (!confirm('هل تريد حذف هذا التعليق نهائياً؟')) return;
+          window.KonoozFirebase?.deleteProductReview(docId)
+            .then(() => window.KonoozFirebase.fetchAllProductReviews())
+            .then(() => {
+              showToast('تم حذف التعليق');
+              renderProducts();
+              draw();
+            })
+            .catch(() => alert('تعذّر حذف التعليق.'));
+        });
+      });
+
       // Interactive star picker
       const paintQvStars = () => {
         modalBody.querySelectorAll('[data-qv-star]').forEach((sb) => {
@@ -915,7 +973,26 @@
         e.preventDefault();
         const nm = (document.getElementById('qvRevName')?.value || '').trim() || 'عميل';
         const tx = (document.getElementById('qvRevText')?.value || '').trim();
-        if (!tx) return;
+        if (tx.length < 2) return alert('اكتب تعليقاً قصيراً (حرفين على الأقل).');
+        const fb = window.KonoozFirebase;
+        const user = fb ? fb.getUser() : null;
+        if (user) {
+          const sBtn = document.getElementById('qvRevSubmitBtn');
+          if (sBtn) { sBtn.disabled = true; sBtn.textContent = 'جارٍ النشر...'; }
+          fb.addProductReview({ productId: p.id, name: nm, stars: draftStars, text: tx })
+            .then(() => fb.fetchAllProductReviews())
+            .then(() => {
+              showToast('تم نشر تقييمك فوراً للجميع باسمك! شكراً لك');
+              renderProducts();
+              draw();
+            })
+            .catch(() => {
+              if (sBtn) { sBtn.disabled = false; sBtn.textContent = '🚀 نشر التقييم فوراً للجميع'; }
+              alert('تعذّر نشر التقييم حالياً — تأكّد من اتصالك بالإنترنت أو من حفظ Rules في Firebase.');
+            });
+          return;
+        }
+        // Optional fallback: no login required
         const today = new Date().toISOString().slice(0, 10);
         saveLocalProductReview(p.id, { name: nm, stars: draftStars, text: tx, date: today });
         const waMsg = `⭐ تقييم منتج جديد — عطارة كنوز الأرض\nالمنتج: ${p.name}\nالمعرف: ${p.id}\nالاسم: ${nm}\nالتقييم: ${renderStarsText(draftStars)} (${draftStars}/5)\nالتعليق: ${tx}\nالتاريخ: ${today}`;
@@ -1411,6 +1488,11 @@
     renderPhonePreview();
     updateBadges();
     initPWA();
+    if (window.KonoozFirebase) {
+      window.KonoozFirebase.fetchAllProductReviews().then(() => {
+        renderProducts();
+      });
+    }
 
     // فتح المنتج أو الوصفة مباشرة عند الدخول عبر رابط مُشارك
     const urlParams = new URLSearchParams(window.location.search);
