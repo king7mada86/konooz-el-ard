@@ -174,11 +174,69 @@
     } else if (state.sort === 'price-desc') {
       list.sort((a, b) => b.variants[0].price - a.variants[0].price);
     } else if (state.sort === 'rating') {
-      list.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+      list.sort((a, b) => {
+        const ma = getProductRatingMeta(a);
+        const mb = getProductRatingMeta(b);
+        return mb.rating - ma.rating || mb.reviews - ma.reviews;
+      });
     } else {
       list.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured));
     }
     return list;
+  }
+
+  // =========================================================================
+  // تقييمات وتعليقات المنتجات (الطريقة الآمنة: حفظ محلي + إرسال واتساب للمراجعة)
+  // لإضافة تقييم حقيقي معتمد يظهر لجميع الزوار، أضفه داخل PUBLISHED_PRODUCT_REVIEWS
+  // بمفتاح المنتج (مثال: 'saffron-kashmir': [{ name: '...', stars: 5, text: '...', date: '2027-01-01' }])
+  // =========================================================================
+  const PRODUCT_REVIEWS_KEY = 'konooz_product_reviews_v1';
+  const PUBLISHED_PRODUCT_REVIEWS = {};
+  const RATING_TEXTS = {
+    1: '1 / 5 — يحتاج تحسين',
+    2: '2 / 5 — مقبول',
+    3: '3 / 5 — جيد',
+    4: '4 / 5 — جيد جداً',
+    5: '5 / 5 — ممتاز جداً',
+  };
+
+  function getLocalProductReviewsMap() {
+    try {
+      const m = JSON.parse(localStorage.getItem(PRODUCT_REVIEWS_KEY) || '{}');
+      return m && typeof m === 'object' ? m : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveLocalProductReview(productId, rec) {
+    const map = getLocalProductReviewsMap();
+    const list = Array.isArray(map[productId]) ? map[productId] : [];
+    list.unshift(rec);
+    map[productId] = list.slice(0, 5);
+    try {
+      localStorage.setItem(PRODUCT_REVIEWS_KEY, JSON.stringify(map));
+    } catch {}
+  }
+
+  function getProductRatingMeta(p) {
+    const pub = Array.isArray(PUBLISHED_PRODUCT_REVIEWS[p.id]) ? PUBLISHED_PRODUCT_REVIEWS[p.id] : [];
+    const localMap = getLocalProductReviewsMap();
+    const loc = Array.isArray(localMap[p.id]) ? localMap[p.id] : [];
+    const extraCount = pub.length + loc.length;
+    if (!extraCount) {
+      return { rating: Number(p.rating) || 0, reviews: Number(p.reviews) || 0, pub, loc, hasLocal: false };
+    }
+    const baseSum = (Number(p.rating) || 0) * (Number(p.reviews) || 0);
+    const extraSum = [...pub, ...loc].reduce((s, r) => s + (Number(r.stars) || 5), 0);
+    const totalCount = (Number(p.reviews) || 0) + extraCount;
+    const avg = totalCount ? Math.min(5, (baseSum + extraSum) / totalCount) : Number(p.rating) || 0;
+    return { rating: Math.round(avg * 10) / 10, reviews: totalCount, pub, loc, hasLocal: loc.length > 0 };
+  }
+
+  function renderStarsText(n) {
+    const v = Math.max(1, Math.min(5, Math.round(Number(n) || 5)));
+    return '★'.repeat(v) + '☆'.repeat(5 - v);
   }
 
   function renderProducts() {
@@ -225,6 +283,7 @@
         const vIdx = state.selectedVariants[p.id] ?? 0;
         const variant = p.variants[vIdx] || p.variants[0];
         const isFav = state.wishlist.includes(p.id);
+        const rMeta = getProductRatingMeta(p);
         return `
         <article class="product-card" id="prod-${p.id}">
           <div class="product-media" data-quickview="${p.id}">
@@ -244,7 +303,7 @@
           <div class="product-body">
             <div class="product-origin-row">
               <span>${escapeHtml(p.origin)}</span>
-              <span class="product-rating">★ ${p.rating.toFixed(1)} (${p.reviews})</span>
+              <button type="button" class="product-rating-btn ${rMeta.hasLocal ? 'has-my-rate' : ''}" data-rate-product="${p.id}" title="اضغط لتقييم المنتج أو قراءة الآراء">★ ${rMeta.rating.toFixed(1)} (${rMeta.reviews})${rMeta.hasLocal ? ' ✓' : ''}</button>
             </div>
             <h3 class="product-title" data-quickview="${p.id}">${escapeHtml(p.name)}</h3>
             <p class="product-short">${escapeHtml(p.shortDesc)}</p>
@@ -319,8 +378,15 @@
       });
     });
 
+    grid.querySelectorAll('[data-rate-product]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openQuickView(btn.getAttribute('data-rate-product'), true);
+      });
+    });
+
     grid.querySelectorAll('[data-quickview]').forEach((el) => {
-      el.addEventListener('click', () => openQuickView(el.getAttribute('data-quickview')));
+      el.addEventListener('click', () => openQuickView(el.getAttribute('data-quickview'), false));
     });
   }
 
@@ -717,7 +783,7 @@
     openBackdrop();
   }
 
-  function openQuickView(productId) {
+  function openQuickView(productId, scrollToReviews) {
     const p = PRODUCTS.find((x) => x.id === productId);
     if (!p) return;
     const modalBody = document.getElementById('quickViewBody');
@@ -725,9 +791,67 @@
     if (!modalBody) return;
 
     let selectedIdx = state.selectedVariants[p.id] ?? 0;
+    let draftStars = 5;
+
+    function buildReviewsHtml(meta) {
+      const pubHtml = meta.pub
+        .map(
+          (r) => `
+        <div class="qv-rev-item">
+          <div class="qv-rev-item-head">
+            <strong>${escapeHtml(r.name || 'عميل')}</strong>
+            <span class="rev-stars">${renderStarsText(r.stars)}</span>
+          </div>
+          <p>${escapeHtml(r.text || '')}</p>
+          ${r.date ? `<div class="qv-rev-meta">${escapeHtml(r.date)}</div>` : ''}
+        </div>`
+        )
+        .join('');
+      const locHtml = meta.loc
+        .map(
+          (r) => `
+        <div class="qv-rev-item is-draft">
+          <div class="qv-rev-item-head">
+            <strong>${escapeHtml(r.name || 'تقييمك')}</strong>
+            <span class="rev-stars">${renderStarsText(r.stars)}</span>
+          </div>
+          <p>${escapeHtml(r.text || '')}</p>
+          <div class="qv-rev-meta">محفوظ على جهازك • قيد مراجعة الإدارة للنشر العام (${escapeHtml(r.date || '')})</div>
+        </div>`
+        )
+        .join('');
+
+      const listBody = pubHtml + locHtml || `<p class="qv-rev-empty">كن أول من يضيف تعليقاً مكتوباً على «${escapeHtml(p.name)}»!</p>`;
+
+      return `
+        <section class="qv-reviews-section" id="qvReviewSection">
+          <div class="qv-rev-head">
+            <h4>⭐ آراء وتقييمات هذا المنتج</h4>
+            <span class="qv-rev-pill">★ ${meta.rating.toFixed(1)} (${meta.reviews} تقييم)</span>
+          </div>
+          <div class="qv-rev-list">${listBody}</div>
+          <form class="qv-rev-form" id="qvReviewForm">
+            <div class="qv-rev-form-title">✍️ قيّم «${escapeHtml(p.name)}»</div>
+            <div class="qv-star-picker" id="qvStarPicker" role="radiogroup" aria-label="اختر عدد النجوم">
+              ${[5, 4, 3, 2, 1]
+                .map(
+                  (n) =>
+                    `<button type="button" class="qv-star-btn ${n <= draftStars ? 'active' : ''}" data-qv-star="${n}" aria-label="${n} نجوم">★</button>`
+                )
+                .join('')}
+              <span class="qv-star-label" id="qvStarLabel">${RATING_TEXTS[draftStars]}</span>
+            </div>
+            <input type="text" id="qvRevName" maxlength="40" placeholder="اسمك (اختياري)" />
+            <textarea id="qvRevText" rows="2" maxlength="320" required placeholder="اكتب رأيك في المنتج (الطعم، الجودة، السعر...)"></textarea>
+            <button type="submit" class="btn btn-primary btn-sm">💬 حفظ وإرسال التقييم واتساب</button>
+            <p class="qv-rev-note">يُحفظ تقييمك فوراً على جهازك ويُرسل للإدارة عبر واتساب لمراجعته وإضافته رسمياً لكل الزوار بدون سبام.</p>
+          </form>
+        </section>`;
+    }
 
     function draw() {
       const v = p.variants[selectedIdx];
+      const meta = getProductRatingMeta(p);
       modalTitle.textContent = p.name;
       modalBody.innerHTML = `
         <div class="quickview-grid">
@@ -735,7 +859,7 @@
             <img src="${p.image}" alt="${escapeHtml(p.name)}" />
           </div>
           <div>
-            <div style="font-size:0.84rem; color:var(--gold); font-weight:700; margin-bottom:0.35rem;">${escapeHtml(p.origin)} • ★ ${p.rating} (${p.reviews} تقييم)</div>
+            <div style="font-size:0.84rem; color:var(--gold); font-weight:700; margin-bottom:0.35rem;">${escapeHtml(p.origin)} • ★ ${meta.rating.toFixed(1)} (${meta.reviews} تقييم)</div>
             <p style="font-size:0.95rem; color:var(--ink-secondary); margin-bottom:0.9rem;">${escapeHtml(p.shortDesc)}</p>
             <div style="font-size:0.85rem; font-weight:700; color:var(--emerald); margin-bottom:0.45rem;">اختر الحجم أو الوزن:</div>
             <div class="variant-row" style="margin-bottom:1rem;">
@@ -756,7 +880,8 @@
             <button type="button" class="btn btn-primary btn-block" id="qvAddBtn">إضافة للسلة — ${fmtPrice(v.price)}</button>
             ${buildInlineShareMarkup(`${getBaseShareUrl()}?product=${encodeURIComponent(p.id)}`, `${p.name} — ${STORE_CONFIG.brandName}`, `${p.shortDesc} (${v.label}: ${fmtPrice(v.price)})`, 'شارك المنتج:')}
           </div>
-        </div>`;
+        </div>
+        ${buildReviewsHtml(meta)}`;
 
       modalBody.querySelectorAll('[data-qv-idx]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -772,6 +897,34 @@
         closeAllOverlays();
       });
 
+      // Interactive star picker
+      const paintQvStars = () => {
+        modalBody.querySelectorAll('[data-qv-star]').forEach((sb) => {
+          sb.classList.toggle('active', Number(sb.getAttribute('data-qv-star')) <= draftStars);
+        });
+        const lbl = document.getElementById('qvStarLabel');
+        if (lbl) lbl.textContent = RATING_TEXTS[draftStars] || '';
+      };
+      modalBody.querySelectorAll('[data-qv-star]').forEach((sb) => {
+        sb.addEventListener('click', () => {
+          draftStars = Number(sb.getAttribute('data-qv-star')) || 5;
+          paintQvStars();
+        });
+      });
+      document.getElementById('qvReviewForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nm = (document.getElementById('qvRevName')?.value || '').trim() || 'عميل';
+        const tx = (document.getElementById('qvRevText')?.value || '').trim();
+        if (!tx) return;
+        const today = new Date().toISOString().slice(0, 10);
+        saveLocalProductReview(p.id, { name: nm, stars: draftStars, text: tx, date: today });
+        const waMsg = `⭐ تقييم منتج جديد — عطارة كنوز الأرض\nالمنتج: ${p.name}\nالمعرف: ${p.id}\nالاسم: ${nm}\nالتقييم: ${renderStarsText(draftStars)} (${draftStars}/5)\nالتعليق: ${tx}\nالتاريخ: ${today}`;
+        window.open(`https://wa.me/${STORE_CONFIG.whatsappPhone}?text=${encodeURIComponent(waMsg)}`, '_blank', 'noopener');
+        showToast('شكراً لتقييمك! تم حفظه لديك وتجهيز الإرسال عبر واتساب');
+        renderProducts();
+        draw();
+      });
+
       bindInlineShare(
         modalBody,
         `${getBaseShareUrl()}?product=${encodeURIComponent(p.id)}`,
@@ -782,6 +935,11 @@
 
     draw();
     openModal('quickViewModal');
+    if (scrollToReviews) {
+      setTimeout(() => {
+        document.getElementById('qvReviewSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
   }
 
   function renderRecipes() {
