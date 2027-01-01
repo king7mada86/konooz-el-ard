@@ -19,7 +19,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png?v=40" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=40" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <script src="js/pwa.js?v=42" data-pwa-base="./"></script>
+  <script src="js/pwa.js?v=45" data-pwa-base="./"></script>
 
   <!-- الخطوط العربية من Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -551,9 +551,6 @@
               </svg>
               تثبيت التطبيق الآن
             </button>
-            <a href="assets/app/konooz-el-ard.apk" download="konooz-el-ard.apk" class="btn btn-gold" id="appSectionApkBtn" style="font-weight:800;">
-              📥 تحميل ملف APK (أندرويد)
-            </a>
             <button type="button" class="btn btn-outline" data-close-ignore onclick="document.getElementById('track').scrollIntoView({behavior:'smooth'})">
               جرّب تتبع الطلبات
             </button>
@@ -823,20 +820,17 @@
       <div id="alreadyInstalledNote" hidden style="background:#e9f7ef; border:1px solid #8fd1a6; color:#1B3B2B; border-radius:14px; padding:0.9rem 1rem; margin-bottom:0.9rem; font-size:0.92rem; font-weight:700;">
         ✅ التطبيق مثبّت بالفعل على جهازك ويعمل بوضع التطبيق الكامل.
       </div>
-      <div id="inAppBrowserWarn" hidden style="background:#fff4e5; border:1px solid #f0b45a; color:#6b3b00; border-radius:14px; padding:0.9rem 1rem; margin-bottom:0.9rem; font-size:0.9rem; line-height:1.6;">
-        <strong style="display:block; margin-bottom:0.25rem;">⚠️ تفتح الموقع الآن من متصفح داخلي (فيسبوك أو واتساب)</strong>
-        لتثبيت التطبيق الحقيقي <strong>بدون شعار المتصفح</strong>: اضغط القائمة <strong>(⋮)</strong> بالأعلى ثم اختر <strong>«الفتح في Chrome»</strong> وبعدها اضغط تثبيت التطبيق.
+      <div id="inAppBrowserWarn" hidden style="background:#fff4e5; border:1px solid #f0b45a; color:#6b3b00; border-radius:14px; padding:0.95rem 1rem; margin-bottom:0.9rem; font-size:0.9rem; line-height:1.6;">
+        <strong style="display:block; margin-bottom:0.3rem;">⚠️ أنت تتصفح من داخل فيسبوك / واتساب</strong>
+        المتصفح الداخلي لهذه التطبيقات يمنع أي موقع من التثبيت المباشر. اضغط الزر بالأسفل لفتح الموقع في <strong>Chrome</strong> حيث يظهر زر التثبيت بضغطة واحدة بدون شعار كروم:
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+          <a id="openInChromeBtn" href="#" class="btn btn-primary btn-sm" style="flex:1; min-width:150px; text-align:center;">🚀 فتح في Chrome</a>
+          <button type="button" id="copySiteLinkBtn" class="btn btn-outline btn-sm" style="flex:1; min-width:120px;">📋 نسخ الرابط</button>
+        </div>
       </div>
-      <button type="button" class="btn btn-gold btn-block" id="modalDirectInstallBtn" hidden style="margin-bottom:0.85rem; font-weight:800;">
+      <button type="button" class="btn btn-gold btn-block" id="modalDirectInstallBtn" hidden style="margin-bottom:0.9rem; font-weight:800;">
         📲 تثبيت التطبيق الآن (مباشر)
       </button>
-      <div style="background:linear-gradient(135deg,#1B3B2B,#132A1F); border:1px solid rgba(212,168,67,0.55); color:#FBF7F0; border-radius:14px; padding:0.95rem; margin-bottom:0.9rem; text-align:center;">
-        <strong style="color:#E8C76A; display:block; margin-bottom:0.3rem; font-size:0.95rem;">🤖 تطبيق أندرويد الرسمي المستقل (APK)</strong>
-        <p style="font-size:0.83rem; line-height:1.55; margin:0 0 0.7rem; opacity:0.92;">يتثبّت مباشرة بشعار «كنوز الأرض» الذهبي <strong>بدون شعار كروم</strong> على جميع هواتف أندرويد، ويتحدث تلقائياً دائماً — الحجم 562 KB فقط.</p>
-        <a href="assets/app/konooz-el-ard.apk" download="konooz-el-ard.apk" class="btn btn-gold btn-block" id="modalApkDownloadBtn" style="font-weight:800;">
-          📥 تحميل تطبيق أندرويد (APK)
-        </a>
-      </div>
       <p style="color:var(--ink-secondary); margin-bottom:0.9rem; font-size:0.92rem; line-height:1.6;">
         يمكنك تثبيت الموقع كتطبيق مستقل <strong>بدون شعار كروم</strong> على شاشة هاتفك:
       </p>
@@ -875,7 +869,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <script src="js/firebase-reviews.js?v=39"></script>
   <script src="js/data.js?v=39"></script>
-  <script src="js/app.js?v=42"></script>
+  <script src="js/app.js?v=45"></script>
   <script src="js/news-ticker.js?v=39"></script>
   <script src="js/dhikr.js?v=39"></script>
   <script src="js/radio.js?v=39"></script>

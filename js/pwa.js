@@ -6,7 +6,7 @@
   var base = (scriptEl && scriptEl.getAttribute('data-pwa-base')) || './';
   if (!base.endsWith('/')) base += '/';
 
-  // Capture beforeinstallprompt immediately before other scripts load
+  // Capture beforeinstallprompt immediately before any other scripts load
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     window.__deferredInstallPrompt = e;
@@ -24,22 +24,21 @@
     window.dispatchEvent(new CustomEvent('konooz:app-installed'));
   });
 
-  // Register unified Service Worker from any page (root, articles/, stories/)
+  // Register unified Service Worker immediately (no waiting for window.load / ads)
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var swUrl = base + 'sw.js?v=22';
-    window.addEventListener('load', function () {
-      navigator.serviceWorker
-        .register(swUrl, { updateViaCache: 'none', scope: base })
-        .then(function (reg) {
-          reg.update().catch(function () {});
-        })
-        .catch(function () {});
-    });
+    navigator.serviceWorker
+      .register(swUrl, { updateViaCache: 'none', scope: base })
+      .then(function (reg) {
+        reg.update().catch(function () {});
+      })
+      .catch(function () {});
   }
 
   // Detect if running inside an in-app browser (Facebook, WhatsApp, Instagram, TikTok, etc.)
   var ua = navigator.userAgent || '';
-  window.__isInAppBrowser = /FBAN|FBAV|Instagram|Line\/|Twitter|TikTok|Snapchat|MicroMessenger|Telegram|; wv\)/i.test(ua);
+  window.__isInAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Twitter|TikTok|Snapchat|MicroMessenger|Telegram|WhatsApp|; wv\)/i.test(ua);
+  window.__isAndroid = /Android/i.test(ua);
   window.__isStandaloneApp =
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     window.navigator.standalone === true;

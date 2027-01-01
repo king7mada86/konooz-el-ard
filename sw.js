@@ -1,12 +1,12 @@
-const CACHE_NAME = 'kunuz-al-ard-v43';
+const CACHE_NAME = 'kunuz-al-ard-v45';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/styles.css?v=39',
-  './js/pwa.js?v=42',
+  './js/pwa.js?v=45',
   './js/data.js?v=39',
-  './js/app.js?v=42',
+  './js/app.js?v=45',
   './assets/icons/app-192.png'
 ];
 

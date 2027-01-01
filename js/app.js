@@ -1529,6 +1529,32 @@
       modalDirectBtn.addEventListener('click', triggerInstall);
     }
 
+    const openInChromeBtn = document.getElementById('openInChromeBtn');
+    if (openInChromeBtn) {
+      const targetUrl = location.origin + location.pathname;
+      const intentHostPath = targetUrl.replace(/^https?:\/\//i, '');
+      const fallbackEnc = encodeURIComponent(targetUrl);
+      if (/Android/i.test(navigator.userAgent || '')) {
+        openInChromeBtn.href = `intent://${intentHostPath}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${fallbackEnc};end`;
+      } else {
+        openInChromeBtn.href = targetUrl;
+        openInChromeBtn.hidden = true;
+      }
+    }
+
+    const copySiteLinkBtn = document.getElementById('copySiteLinkBtn');
+    if (copySiteLinkBtn) {
+      copySiteLinkBtn.addEventListener('click', async () => {
+        const url = location.origin + location.pathname;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('تم نسخ الرابط — الصقه في Google Chrome لتثبيت التطبيق');
+        } catch (err) {
+          window.prompt('انسخ الرابط وافتحه في Chrome:', url);
+        }
+      });
+    }
+
     syncInstallUI();
   }
 
