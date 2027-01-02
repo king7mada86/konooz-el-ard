@@ -337,6 +337,30 @@
     });
   }
 
+  const OFFLINE_CACHE_NAME = 'konooz-quran-offline-v1';
+  const OFFLINE_FLAG_KEY = 'konooz_quran_offline_ready_v1';
+  const OFFLINE_BASE = 'https://konooz-offline.local/';
+
+  async function readOfflineSurah(num) {
+    if (!('caches' in window)) return null;
+    try {
+      const cache = await caches.open(OFFLINE_CACHE_NAME);
+      const match = await cache.match(`${OFFLINE_BASE}surah/${num}.json`);
+      if (match) return await match.json();
+    } catch (e) {}
+    return null;
+  }
+
+  async function readOfflineSurahList() {
+    if (!('caches' in window)) return null;
+    try {
+      const cache = await caches.open(OFFLINE_CACHE_NAME);
+      const match = await cache.match(`${OFFLINE_BASE}surah-list.json`);
+      if (match) return await match.json();
+    } catch (e) {}
+    return null;
+  }
+
   async function loadSurah(num, scrollTop) {
     num = Math.max(1, Math.min(114, parseInt(num, 10) || 1));
     quranAyahs.innerHTML = '<p class="quran-loading">جارٍ تحميل السورة الكريمة...</p>';
@@ -350,6 +374,13 @@
       }
     } catch (e) {}
 
+    const offlineData = await readOfflineSurah(num);
+    if (offlineData) {
+      renderSurah(offlineData);
+      if (scrollTop) readerCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
     try {
       const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
       const json = await res.json();
@@ -361,7 +392,7 @@
         throw new Error('bad response');
       }
     } catch (err) {
-      quranAyahs.innerHTML = `<div class="quran-error"><p>تعذّر تحميل السورة حالياً. تأكّد من اتصالك بالإنترنت ثم أعد المحاولة.</p><button type="button" class="btn btn-primary btn-sm" id="retrySurahBtn">إعادة المحاولة</button></div>`;
+      quranAyahs.innerHTML = `<div class="quran-error"><p>تعذّر تحميل السورة حالياً. تأكّد من اتصالك بالإنترنت (أو استخدم زر «تحميل المصحف كاملاً» بالأعلى للقراءة بدون إنترنت).</p><button type="button" class="btn btn-primary btn-sm" id="retrySurahBtn">إعادة المحاولة</button></div>`;
       const rb = document.getElementById('retrySurahBtn');
       if (rb) rb.addEventListener('click', () => loadSurah(num, false));
     }
@@ -375,6 +406,13 @@
         populateSelect('');
       }
     } catch (e) {}
+    if (!surahList.length) {
+      const offList = await readOfflineSurahList();
+      if (Array.isArray(offList) && offList.length === 114) {
+        surahList = offList;
+        populateSelect('');
+      }
+    }
     if (!surahList.length) {
       try {
         const res = await fetch('https://api.alquran.cloud/v1/surah');
@@ -491,8 +529,114 @@
     }
   });
 
+  // ==================== Optional Full Quran Offline Download (114 Surahs, Text Only) ====================
+  const offlineBar = document.getElementById('quranOfflineBar');
+  const offlineStatus = document.getElementById('quranOfflineStatus');
+  const dlFullQuranBtn = document.getElementById('downloadFullQuranBtn');
+  const delOfflineQuranBtn = document.getElementById('deleteOfflineQuranBtn');
+
+  function syncOfflineUi(isReady) {
+    if (!offlineBar || !offlineStatus || !dlFullQuranBtn || !delOfflineQuranBtn) return;
+    offlineBar.classList.toggle('is-ready', isReady);
+    if (isReady) {
+      dlFullQuranBtn.textContent = '✅ المصحف الكامل محفوظ (114 سورة)';
+      dlFullQuranBtn.disabled = true;
+      delOfflineQuranBtn.hidden = false;
+      offlineStatus.textContent = 'تم حفظ نص القرآن الكريم كاملاً على جهازك — يمكنك القراءة بدون إنترنت في أي وقت (التلاوة الصوتية تحتاج إنترنت).';
+    } else {
+      dlFullQuranBtn.textContent = '📥 تحميل المصحف كاملاً';
+      dlFullQuranBtn.disabled = false;
+      delOfflineQuranBtn.hidden = true;
+      offlineStatus.textContent = 'يمكنك حفظ نص المصحف كاملاً (114 سورة • ~2 MB فقط، النص بدون الصوت) للقراءة في أي وقت بدون إنترنت.';
+    }
+  }
+
+  async function initOfflineQuran() {
+    if (!dlFullQuranBtn) return;
+    if (!('caches' in window)) {
+      offlineStatus.textContent = 'متصفحك لا يدعم الحفظ الكامل، لكن السور التي تفتحها تُحفظ تلقائياً.';
+      dlFullQuranBtn.disabled = true;
+      return;
+    }
+
+    let isReady = localStorage.getItem(OFFLINE_FLAG_KEY) === '1';
+    if (isReady) {
+      const check = await readOfflineSurah(114);
+      if (!check) {
+        isReady = false;
+        localStorage.removeItem(OFFLINE_FLAG_KEY);
+      }
+    }
+    syncOfflineUi(isReady);
+
+    dlFullQuranBtn.addEventListener('click', async () => {
+      dlFullQuranBtn.disabled = true;
+      dlFullQuranBtn.textContent = '⏳ جارٍ تحميل المصحف...';
+      offlineStatus.textContent = 'جارٍ تحميل نص الـ 114 سورة من AlQuran Cloud (~2 MB)... يُرجى الانتظار لحظات.';
+      try {
+        const res = await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani');
+        if (!res.ok) throw new Error('network');
+        const json = await res.json();
+        const surahs = json && json.code === 200 && json.data && Array.isArray(json.data.surahs) ? json.data.surahs : null;
+        if (!surahs || surahs.length !== 114) throw new Error('invalid');
+
+        const cache = await caches.open(OFFLINE_CACHE_NAME);
+        const listMeta = surahs.map((s) => ({
+          number: s.number,
+          name: s.name,
+          englishName: s.englishName,
+          englishNameTranslation: s.englishNameTranslation,
+          revelationType: s.revelationType,
+          numberOfAyahs: Array.isArray(s.ayahs) ? s.ayahs.length : 0
+        }));
+
+        await cache.put(
+          `${OFFLINE_BASE}surah-list.json`,
+          new Response(JSON.stringify(listMeta), { headers: { 'Content-Type': 'application/json' } })
+        );
+
+        for (let i = 0; i < surahs.length; i++) {
+          const s = surahs[i];
+          const payload = {
+            number: s.number,
+            name: s.name,
+            englishName: s.englishName,
+            revelationType: s.revelationType,
+            numberOfAyahs: Array.isArray(s.ayahs) ? s.ayahs.length : 0,
+            ayahs: s.ayahs
+          };
+          await cache.put(
+            `${OFFLINE_BASE}surah/${s.number}.json`,
+            new Response(JSON.stringify(payload), { headers: { 'Content-Type': 'application/json' } })
+          );
+          if ((i + 1) % 20 === 0 || i === 113) {
+            offlineStatus.textContent = `جارٍ الحفظ على جهازك... (${i + 1} / 114 سورة)`;
+          }
+        }
+
+        try { localStorage.setItem(OFFLINE_FLAG_KEY, '1'); } catch (e) {}
+        if (!surahList.length) {
+          surahList = listMeta;
+          populateSelect('');
+        }
+        syncOfflineUi(true);
+      } catch (err) {
+        syncOfflineUi(false);
+        offlineStatus.textContent = 'تعذّر تحميل المصحف الآن — تأكّد من اتصال الإنترنت وأعد المحاولة.';
+      }
+    });
+
+    delOfflineQuranBtn.addEventListener('click', async () => {
+      if (!confirm('هل تريد حذف نسخة المصحف المحفوظة للقراءة بدون إنترنت؟')) return;
+      try { await caches.delete(OFFLINE_CACHE_NAME); } catch (e) {}
+      try { localStorage.removeItem(OFFLINE_FLAG_KEY); } catch (e) {}
+      syncOfflineUi(false);
+    });
+  }
+
   applyAppearance();
   renderKhatma();
+  initOfflineQuran();
   if (location.hash === '#khatma') switchTab('khatma');
   initSurahList();
 })();

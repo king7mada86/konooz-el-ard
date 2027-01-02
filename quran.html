@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=41" />
+  <link rel="stylesheet" href="css/styles.css?v=49" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4273118063396301" crossorigin="anonymous"></script>
   <link rel="manifest" href="manifest.webmanifest" />
   <script src="js/pwa.js?v=42" data-pwa-base="./"></script>
@@ -106,6 +106,16 @@
                 </div>
               </div>
             </div>
+            <div class="quran-offline-bar" id="quranOfflineBar">
+              <div class="qoff-info">
+                <strong>📚 القراءة بدون إنترنت (اختياري)</strong>
+                <span id="quranOfflineStatus">يمكنك حفظ نص المصحف كاملاً (114 سورة • ~2 MB فقط، النص بدون الصوت) للقراءة في أي وقت بدون إنترنت.</span>
+              </div>
+              <div class="qoff-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="downloadFullQuranBtn">📥 تحميل المصحف كاملاً</button>
+                <button type="button" class="btn btn-outline btn-sm" id="deleteOfflineQuranBtn" hidden>🗑️ حذف النسخة</button>
+              </div>
+            </div>
           </div>
 
           <article class="quran-reader-card" id="quranReaderCard">
@@ -188,7 +198,7 @@
 
   <footer class="site-footer">
     <div class="container footer-bottom">
-      <span>© 2026 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <span>© 2027 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
       <div class="legal-footer-links">
         <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
         <a href="index.html">الرئيسية</a>
@@ -199,7 +209,7 @@
       </div>
     </div>
   </footer>
-  <script src="js/quran.js?v=41"></script>
+  <script src="js/quran.js?v=49"></script>
   <script src="js/radio.js?v=41"></script>
   <script src="js/site-search.js?v=37"></script>
 </body>
