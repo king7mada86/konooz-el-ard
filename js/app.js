@@ -27,6 +27,7 @@
     selectedGov: GOVERNORATES[0].name,
     phoneTab: 'home',
     deferredPrompt: null,
+    visibleCount: 12,
   };
 
   // أدوات مساعدة
@@ -243,9 +244,17 @@
   function renderProducts() {
     const grid = document.getElementById('productsGrid');
     const summary = document.getElementById('resultsSummary');
+    const moreWrap = document.getElementById('productsLoadMoreWrap');
     if (!grid) return;
 
     const list = getFilteredProducts();
+    const isDefaultUnfiltered =
+      state.department === 'all' && state.category === 'all' && !state.search.trim();
+    const visibleList = isDefaultUnfiltered
+      ? list.slice(0, state.visibleCount)
+      : list;
+    const remaining = list.length - visibleList.length;
+
     const activeCatObj = CATEGORIES.find((c) => c.id === state.category);
     if (summary) {
       const countLabel =
@@ -256,10 +265,15 @@
           : list.length <= 10
           ? `${list.length} منتجات`
           : `${list.length} منتجاً`;
-      summary.textContent = `عرض ${countLabel}${state.category !== 'all' ? ` في قسم «${activeCatObj?.name}»` : ''}${state.search ? ` لنتائج البحث «${state.search}»` : ''}`;
+      if (isDefaultUnfiltered && remaining > 0) {
+        summary.textContent = `عرض ${visibleList.length} من أصل ${countLabel}`;
+      } else {
+        summary.textContent = `عرض ${countLabel}${state.category !== 'all' ? ` في قسم «${activeCatObj?.name}»` : ''}${state.search ? ` لنتائج البحث «${state.search}»` : ''}`;
+      }
     }
 
     if (!list.length) {
+      if (moreWrap) moreWrap.innerHTML = '';
       grid.innerHTML = `
         <div class="empty-state">
           <h3>لم نعثر على منتجات مطابقة</h3>
@@ -270,6 +284,7 @@
         state.department = 'all';
         state.category = 'all';
         state.search = '';
+        state.visibleCount = 12;
         const si = document.getElementById('searchInput');
         if (si) si.value = '';
         renderDepartments();
@@ -279,7 +294,7 @@
       return;
     }
 
-    grid.innerHTML = list
+    grid.innerHTML = visibleList
       .map((p) => {
         const vIdx = state.selectedVariants[p.id] ?? 0;
         const variant = p.variants[vIdx] || p.variants[0];
@@ -335,6 +350,33 @@
         </article>`;
       })
       .join('');
+
+    if (moreWrap) {
+      if (isDefaultUnfiltered && remaining > 0) {
+        const nextStep = Math.min(12, remaining);
+        moreWrap.innerHTML = `
+          <button type="button" class="btn btn-primary btn-load-more" id="loadMoreProductsBtn">عرض المزيد (+${nextStep} منتجاً)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="showAllProductsBtn">عرض الكل (${list.length})</button>`;
+        document.getElementById('loadMoreProductsBtn')?.addEventListener('click', () => {
+          state.visibleCount += 12;
+          renderProducts();
+        });
+        document.getElementById('showAllProductsBtn')?.addEventListener('click', () => {
+          state.visibleCount = list.length;
+          renderProducts();
+        });
+      } else if (isDefaultUnfiltered && list.length > 12 && state.visibleCount > 12) {
+        moreWrap.innerHTML = `
+          <button type="button" class="btn btn-outline btn-sm" id="collapseProductsBtn">↑ اختصار العرض لأول 12 منتجاً</button>`;
+        document.getElementById('collapseProductsBtn')?.addEventListener('click', () => {
+          state.visibleCount = 12;
+          renderProducts();
+          document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      } else {
+        moreWrap.innerHTML = '';
+      }
+    }
 
     // أحداث البطاقات
     grid.querySelectorAll('.variant-chip').forEach((chip) => {
