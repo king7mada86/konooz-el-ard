@@ -7050,3 +7050,84 @@ a {
     margin-bottom: 1.15rem !important;
   }
 }
+
+/* ==================== v51: Prominent Radio Button + Live Badge ==================== */
+.quran-radio-fab {
+  gap: 0.5rem !important;
+  padding: 0.68rem 1.15rem !important;
+  min-height: 48px;
+  border: 2px solid rgba(244, 220, 165, 0.78) !important;
+  font-size: 0.94rem !important;
+  box-shadow: 0 12px 28px rgba(10, 35, 22, 0.36) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.quran-radio-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(10, 35, 22, 0.42) !important;
+}
+.qr-fab-svg {
+  width: 24px;
+  height: 24px;
+  color: #F4DCA5;
+  flex-shrink: 0;
+}
+.qr-fab-label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.qr-fab-text-short { display: none; }
+.qr-live-badge {
+  display: none;
+  align-items: center;
+  gap: 0.28rem;
+  background: rgba(225, 29, 72, 0.95);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+.qr-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  animation: qrLivePulse 1.2s ease-in-out infinite;
+}
+.quran-radio-fab.is-playing {
+  background: linear-gradient(135deg, #6E1632 0%, #145338 100%) !important;
+  border-color: rgba(255, 195, 208, 0.85) !important;
+}
+.quran-radio-fab.is-playing .qr-live-badge {
+  display: inline-flex;
+}
+@keyframes qrLivePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.72); }
+}
+
+.quran-radio-panel {
+  bottom: 80px !important;
+}
+.kauth-pill {
+  bottom: 82px !important;
+}
+
+@media (max-width: 680px) {
+  .quran-radio-fab {
+    bottom: 80px !important;
+    right: 12px !important;
+    padding: 0.58rem 0.92rem !important;
+    min-height: 46px;
+    font-size: 0.88rem !important;
+  }
+  .qr-fab-text-full { display: none; }
+  .qr-fab-text-short { display: inline; }
+  .qr-fab-svg { width: 22px; height: 22px; }
+  .quran-radio-panel { bottom: 138px !important; }
+  .kauth-pill { right: 12px !important; bottom: 138px !important; }
+}

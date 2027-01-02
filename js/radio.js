@@ -28,7 +28,17 @@
     fab.className = 'quran-radio-fab';
     fab.id = 'quranRadioFab';
     fab.setAttribute('aria-label', 'إذاعة القرآن الكريم بث مباشر');
-    fab.innerHTML = '<span>📻</span><span class="qr-fab-text">القرآن الكريم</span>';
+    fab.innerHTML =
+      '<svg class="qr-fab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/>' +
+        '<path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/>' +
+        '<rect x="5" y="9" width="14" height="11" rx="2" fill="rgba(244,220,165,0.16)"/>' +
+        '<path d="m7 9 9-5"/>' +
+        '<circle cx="9.5" cy="14.5" r="2.2"/>' +
+        '<path d="M14.5 13h2.5M14.5 16h2.5"/>' +
+      '</svg>' +
+      '<span class="qr-fab-label"><span class="qr-fab-text-full">راديو القرآن</span><span class="qr-fab-text-short">راديو</span></span>' +
+      '<span class="qr-live-badge" aria-hidden="true"><span class="qr-live-dot"></span>مباشر</span>';
     document.body.appendChild(fab);
 
     panel = document.createElement('aside');
