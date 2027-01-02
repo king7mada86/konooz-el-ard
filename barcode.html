@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>نظام الباركود والطباعة (لوحة المالك) | عطارة كنوز الأرض</title>
+  <meta name="description" content="أداة داخلية خاصة بمالك متجر عطارة كنوز الأرض لتوليد وطباعة باركود EAN-13 لجميع الأصناف والأوزان وتصدير ملف الكاشير." />
+  <meta name="theme-color" content="#123024" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png?v=40" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=40" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=51" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <script src="js/pwa.js?v=45" data-pwa-base="./"></script>
+  <style>
+    /* ====== تنسيقات لوحة الباركود الخاصة بصاحب المحل ====== */
+    .bc-hero {
+      background: linear-gradient(135deg, #12291E 0%, #1B3B2B 65%, #2A5740 100%);
+      color: #FBF7F0;
+      padding: 2rem 0 2.2rem;
+      border-bottom: 3px solid #C2913B;
+    }
+    .bc-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      margin: 0.4rem 0 0.5rem;
+      color: #fff;
+    }
+    .bc-hero p {
+      margin: 0;
+      color: rgba(251, 247, 240, 0.9);
+      max-width: 720px;
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+    .bc-owner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(194, 145, 59, 0.22);
+      border: 1px solid rgba(216, 173, 92, 0.55);
+      color: #F3E6C8;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .bc-section { padding: 1.5rem 0 3rem; }
+
+    /* إحصائيات */
+    .bc-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .bc-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      box-shadow: var(--shadow-xs);
+      text-align: center;
+    }
+    .bc-stat-card strong {
+      display: block;
+      font-size: 1.55rem;
+      color: var(--emerald);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    .bc-stat-card span {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    /* شريط التحميلات السريعة */
+    .bc-download-bar {
+      background: var(--gold-soft);
+      border: 1.5px solid rgba(194, 145, 59, 0.45);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .bc-download-bar-info h2 {
+      margin: 0 0 0.2rem;
+      font-size: 1.05rem;
+      color: var(--emerald-deep);
+    }
+    .bc-download-bar-info p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+    .bc-download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    /* بطاقات الإعداد والمعاينة واختبار السكانر */
+    .bc-top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .bc-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-xs);
+    }
+    .bc-panel h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.05rem;
+      color: var(--emerald-deep);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .bc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+    .bc-field label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .bc-select, .bc-input {
+      width: 100%;
+      min-height: 42px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    .bc-select:focus, .bc-input:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(27, 59, 43, 0.12);
+    }
+    .bc-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+    .bc-toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .bc-toggle-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--emerald);
+    }
+    .bc-preview-box {
+      background: var(--bg-cream);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 165px;
+    }
+    .bc-preview-meta {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      text-align: center;
+    }
+
+    /* اختبار السكانر */
+    .bc-scan-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .bc-scan-result {
+      border-radius: 12px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--border);
+    }
+    .bc-scan-result.is-found {
+      background: #E7EFEA;
+      border-color: #2A5740;
+      color: #12291E;
+    }
+    .bc-scan-result.is-missing {
+      background: #F8EAE6;
+      border-color: #A54830;
+      color: #5C2214;
+    }
+    .bc-scan-status { font-weight: 800; margin-bottom: 0.25rem; }
+    .bc-scan-result h4 { margin: 0.2rem 0; font-size: 1rem; }
+    .bc-scan-result p { margin: 0.2rem 0 0; font-size: 0.88rem; }
+    .bc-scan-found-body {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .bc-scan-found-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+    /* شريط الفلاتر والبحث */
+    .bc-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 1rem;
+    }
+    .bc-toolbar-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .bc-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .bc-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .bc-chip {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-ivory);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bc-chip.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .bc-batch-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .bc-list-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    /* بطاقات الأصناف */
+    .bc-items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .bc-item-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 0.95rem;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .bc-item-card.is-selected {
+      border-color: var(--emerald);
+      background: #F4F9F6;
+    }
+    .bc-item-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .bc-item-info { min-width: 0; flex: 1; }
+    .bc-item-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+    .bc-item-title-row h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--emerald-deep);
+      line-height: 1.35;
+    }
+    .bc-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+    }
+    .bc-tag--custom { background: #F3E6C8; color: #7C5816; }
+    .bc-tag--manual { background: #E7EFEA; color: #1B3B2B; }
+    .bc-item-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-bottom: 0.2rem;
+    }
+    .bc-item-sub strong { color: var(--emerald); }
+    .bc-item-sku {
+      font-family: 'Courier New', monospace;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      direction: ltr;
+      text-align: right;
+    }
+    .bc-item-svg {
+      width: 148px;
+      flex-shrink: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+    }
+    .bc-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .bc-invalid-code {
+      font-family: monospace;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .bc-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.6rem;
+    }
+    .bc-qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .bc-qty-btn {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      background: var(--bg-cream);
+      color: var(--emerald-deep);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .bc-qty-btn:hover { background: var(--gold-soft); }
+    .bc-qty-input {
+      width: 48px;
+      height: 34px;
+      border: 0;
+      border-inline: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .bc-row-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .bc-del-btn { color: #A54830 !important; border-color: rgba(165,72,48,0.4) !important; }
+    .bc-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-secondary);
+    }
+    .bc-load-more { text-align: center; margin-top: 1.25rem; }
+
+    /* شكل الملصق (معاينة + طباعة) */
+    .bc-label {
+      background: #fff;
+      color: #000;
+      border: 1px solid #d4d4d4;
+      border-radius: 4px;
+      padding: 2.2mm 2.5mm 1.8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-sizing: border-box;
+      overflow: hidden;
+      direction: rtl;
+    }
+    .bc-label--preview {
+      width: 245px;
+      min-height: 126px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      padding: 10px 12px 8px;
+    }
+    .lbl-store {
+      flex: 0 0 auto;
+      font-size: 7.2pt;
+      font-weight: 800;
+      color: #1B3B2B;
+      line-height: 1.3;
+    }
+    .lbl-name {
+      flex: 0 0 auto;
+      font-size: 8.3pt;
+      font-weight: 800;
+      color: #000;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+    .lbl-code-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 96%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0.5px auto;
+    }
+    .lbl-code-wrap .bc-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 18mm;
+    }
+    .bc-label--preview .lbl-code-wrap .bc-svg {
+      max-height: 76px;
+    }
+    .lbl-meta {
+      flex: 0 0 auto;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      font-size: 7.6pt;
+      font-weight: 800;
+      color: #000;
+      line-height: 1.25;
+      padding-inline: 1px;
+    }
+    .lbl-price { color: #000; white-space: nowrap; flex: 0 0 auto; }
+    .lbl-weight { color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* النوافذ المنبثقة */
+    .bc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 41, 30, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1200;
+    }
+    .bc-modal-backdrop[hidden] { display: none; }
+    .bc-modal {
+      background: #fff;
+      border-radius: 16px;
+      width: min(480px, 100%);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .bc-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .bc-modal-head h3 { margin: 0; font-size: 1.1rem; color: var(--emerald-deep); }
+    .bc-modal-close {
+      border: 0;
+      background: var(--bg-cream);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .bc-error { color: #A54830; font-size: 0.85rem; font-weight: 700; min-height: 1.2em; margin: 0.25rem 0 0.5rem; }
+    .bc-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .bc-edit-preview {
+      max-width: 240px;
+      margin: 0.5rem auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+    }
+    .bc-toast {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--emerald-deep);
+      color: #fff;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1500;
+    }
+    .bc-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* دليل الإرشادات */
+    .bc-guide {
+      margin-top: 1.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+    }
+    .bc-guide h2 { margin: 0 0 0.75rem; font-size: 1.08rem; color: var(--emerald-deep); }
+    .bc-guide ul { margin: 0; padding-right: 1.25rem; line-height: 1.85; font-size: 0.93rem; color: var(--ink-secondary); }
+
+    /* ====== منطقة الطباعة المخفية على الشاشة ====== */
+    .bc-print-root { display: none; }
+
+    /* ====== استجابة الموبايل ====== */
+    @media (max-width: 900px) {
+      .bc-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bc-top-grid { grid-template-columns: 1fr; }
+      .bc-items-grid { grid-template-columns: 1fr; }
+      .bc-toolbar-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .bc-item-main { flex-direction: column; align-items: stretch; }
+      .bc-item-svg { width: 100%; max-width: 220px; align-self: center; }
+      .bc-download-actions { width: 100%; }
+      .bc-download-actions .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
+    }
+
+    /* ====== قواعد الطباعة الدقيقة (@media print) ====== */
+    @media print {
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print,
+      .site-header,
+      .bc-hero,
+      main,
+      .site-footer,
+      .bc-modal-backdrop,
+      .bc-toast { display: none !important; }
+
+      .bc-print-root { display: block !important; }
+
+      .bc-a4-page {
+        display: grid;
+        box-sizing: border-box;
+        page-break-after: always;
+        break-after: page;
+        width: 100%;
+      }
+      .bc-a4-page:last-child { page-break-after: auto; break-after: auto; }
+
+      .bc-a4-grid--a4-24 {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 34.2mm;
+        gap: 2.2mm 2.6mm;
+      }
+      .bc-a4-grid--a4-30 {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 27.1mm;
+        gap: 1.6mm 2.4mm;
+      }
+      .bc-a4-page .bc-label {
+        border: 0.4pt dashed #999;
+        border-radius: 0;
+        padding: 1.6mm 2mm 1.2mm;
+        height: 100%;
+        break-inside: avoid;
+      }
+      .bc-a4-grid--a4-30 .lbl-store { font-size: 6.5pt; }
+      .bc-a4-grid--a4-30 .lbl-name { font-size: 7.4pt; -webkit-line-clamp: 1; max-height: 1.3em; }
+      .bc-a4-grid--a4-30 .lbl-meta { font-size: 7pt; }
+
+      .bc-thermal-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .bc-thermal-page:last-child { page-break-after: auto; break-after: auto; }
+      .is-thermal-40x30 .bc-thermal-page { width: 40mm; height: 30mm; }
+      .is-thermal-50x25 .bc-thermal-page { width: 50mm; height: 25mm; }
+      .bc-thermal-page .bc-label {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 0;
+        padding: 1.2mm 1.8mm 1mm;
+      }
+      .is-thermal-40x30 .lbl-store { font-size: 6.2pt; }
+      .is-thermal-40x30 .lbl-name { font-size: 7.2pt; }
+      .is-thermal-40x30 .lbl-meta { font-size: 6.8pt; }
+      .is-thermal-50x25 .lbl-store { font-size: 5.8pt; }
+      .is-thermal-50x25 .lbl-name { font-size: 6.8pt; -webkit-line-clamp: 1; }
+      .is-thermal-50x25 .lbl-meta { font-size: 6.5pt; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header scrolled no-print">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark"><img src="assets/icons/logo.jpg?v=40" alt="شعار عطارة كنوز الأرض" /></div>
+        <div class="brand-text">
+          <span class="brand-name">عطارة كنوز الأرض</span>
+          <span class="brand-sub">نظام الباركود الداخلي</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="التنقل">
+        <a href="index.html" class="nav-link">المتجر الرئيسي</a>
+        <a href="tools.html" class="nav-link">كل الأدوات</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="printSelectedBtn" disabled>
+          🖨️ طباعة المحدد (<span id="printSelectedBadge">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="bc-hero no-print">
+    <div class="container">
+      <span class="bc-owner-pill">🔒 أداة خاصة بصاحب المحل — غير مفهرسة في جوجل</span>
+      <h1>🏷️ نظام الباركود الجاهز للطباعة (EAN-13)</h1>
+      <p>باركود داخلي ثابت وفريد لكل صنف وكل وزن وحجم في عطارة كنوز الأرض. يمكنك تحميل ملف PDF الجاهز فوراً أو ملف Excel للكاشير، أو اختيار أصناف محددة للطباعة على ورق A4 أو طابعات الرول الحراري.</p>
+    </div>
+  </section>
+
+  <main class="no-print">
+    <section class="bc-section">
+      <div class="container">
+        <!-- الإحصائيات -->
+        <div class="bc-stats-grid">
+          <div class="bc-stat-card"><strong id="statProducts">164</strong><span>صنف بالكتالوج</span></div>
+          <div class="bc-stat-card"><strong id="statSkus">501</strong><span>باركود (وزن/حجم)</span></div>
+          <div class="bc-stat-card"><strong id="statSelected">0</strong><span>ملصق محدد للطباعة</span></div>
+          <div class="bc-stat-card"><strong id="statPages">0</strong><span>صفحة متوقعة</span></div>
+        </div>
+
+        <!-- التحميلات الجاهزة -->
+        <div class="bc-download-bar">
+          <div class="bc-download-bar-info">
+            <h2>⚡ ملفات جاهزة للطباعة والتشغيل الفوري</h2>
+            <p>ملف PDF يضم كل الـ 501 باركود على 21 صفحة A4 (3×8 ملصقات/صفحة) وملف CSV يفتح مباشرة في Excel وبرنامج الكاشير.</p>
+          </div>
+          <div class="bc-download-actions">
+            <a href="assets/data/konooz-barcodes-A4.pdf" download class="btn btn-primary">📄 تحميل PDF جاهز (501 باركود)</a>
+            <button type="button" class="btn btn-outline" id="exportCsvBtn">📥 تحميل Excel / CSV</button>
+            <button type="button" class="btn btn-outline" id="openManualBtn">➕ إضافة صنف يدوي</button>
+            <button type="button" class="btn btn-outline" id="printAllBtn">🖨️ طباعة الكل ×1</button>
+          </div>
+        </div>
+
+        <!-- إعدادات الملصق + اختبار السكانر -->
+        <div class="bc-top-grid">
+          <div class="bc-panel">
+            <h2>⚙️ شكل الملصق ومقاس الورق</h2>
+            <div class="bc-field">
+              <label for="layoutSelect">اختر مقاس ورق الطباعة / الطابعة</label>
+              <select id="layoutSelect" class="bc-select">
+                <option value="a4-24">ورق A4 — 3×8 (24 ملصق/صفحة) — موصى به للأكياس والبرطمانات</option>
+                <option value="a4-30">ورق A4 — 3×10 (30 ملصق/صفحة) — اقتصادي للأكياس الصغيرة</option>
+                <option value="thermal-40x30">طابعة حرارية رول — 40×30 مم (Xprinter / Zebra)</option>
+                <option value="thermal-50x25">طابعة حرارية رول — 50×25 مم</option>
+              </select>
+            </div>
+            <div class="bc-toggles">
+              <label class="bc-toggle-item"><input type="checkbox" id="togglePrice" checked /> عرض السعر على الملصق</label>
+              <label class="bc-toggle-item"><input type="checkbox" id="toggleStore" checked /> اسم المحل</label>
+              <label class="bc-toggle-item"><input type="checkbox" id="toggleWeight" checked /> الوزن / الحجم</label>
+            </div>
+            <div class="bc-preview-box">
+              <div id="previewStage"></div>
+              <div class="bc-preview-meta" id="previewMeta">معاينة حية للملصق</div>
+            </div>
+          </div>
+
+          <div class="bc-panel">
+            <h2>🔫 تجربة جهاز قارئ الباركود (Scanner)</h2>
+            <p style="margin:0 0 0.75rem;font-size:0.88rem;color:var(--ink-secondary);line-height:1.6;">
+              وصّل جهاز الباركود (USB أو بلوتوث)، ضع المؤشر داخل الخانة التالية، ثم امسح أي ملصق أو اكتب رقمه واضغط <strong>Enter</strong>.
+            </p>
+            <div class="bc-scan-row">
+              <input type="text" id="scanInput" class="bc-input" dir="ltr" placeholder="مثال: 2000000000015" autocomplete="off" />
+              <button type="button" class="btn btn-primary" id="scanBtn">فحص</button>
+            </div>
+            <div id="scanResult" class="bc-scan-result" hidden></div>
+            <div style="margin-top:0.85rem;font-size:0.82rem;color:var(--ink-muted);line-height:1.65;">
+              💡 <strong>نصيحة للمنتجات الجاهزة:</strong> الأصناف التي عليها باركود مصنع جاهز (مثل النوتيلا أو الشاي أو المنظفات) اضغط أمامها <strong>«✏️ تعديل الكود»</strong> وامسح باركود العلبة لحفظه بدلاً من الكود الداخلي.<br />
+              📁 النسخة الثابتة لملف الكاشير: <a href="assets/data/konooz-barcodes.csv" download>konooz-barcodes.csv</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- شريط البحث والفلاتر -->
+        <div class="bc-toolbar">
+          <div class="bc-toolbar-row">
+            <input type="search" id="searchInput" class="bc-input" placeholder="ابحث باسم الصنف، الوزن، القسم، أو رقم الباركود..." autocomplete="off" />
+            <select id="categorySelect" class="bc-select">
+              <option value="all">كل الأقسام</option>
+            </select>
+            <button type="button" class="btn btn-outline" id="clearFiltersBtn">مسح الفلاتر</button>
+          </div>
+          <div class="bc-chips-row">
+            <div class="bc-chips" role="tablist">
+              <button type="button" class="bc-chip active" data-chip="all">الكل</button>
+              <button type="button" class="bc-chip" data-chip="selected">المحددة للطباعة فقط</button>
+              <button type="button" class="bc-chip" data-chip="custom">باركود مصنع/معدّل</button>
+              <button type="button" class="bc-chip" data-chip="manual">أصناف يدوية</button>
+            </div>
+            <div class="bc-batch-btns">
+              <button type="button" class="btn btn-outline btn-sm" id="selectVisibleBtn">تحديد الظاهر ×1</button>
+              <button type="button" class="btn btn-outline btn-sm" id="selectAllBtn">تحديد الكل ×1</button>
+              <button type="button" class="btn btn-outline btn-sm" id="clearSelectionBtn">مسح التحديد</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bc-list-meta">
+          <span id="listSummary">جارٍ تحميل الكتالوج...</span>
+          <span>الأكواد الداخلية تبدأ بـ <code dir="ltr">200</code> (نطاق GS1 المخصص للمتاجر)</span>
+        </div>
+
+        <div id="itemsList" class="bc-items-grid"></div>
+        <div id="loadMoreWrap" class="bc-load-more" hidden>
+          <button type="button" class="btn btn-outline" id="loadMoreBtn">عرض المزيد</button>
+        </div>
+
+        <div class="bc-guide">
+          <h2>📌 دليل سريع لطباعة واستخدام الباركود في المحل</h2>
+          <ul>
+            <li><strong>الطباعة على طابعة عادية (A4):</strong> اشترِ ورق استيكر A4 أبيض لاصق (سعره رخيص في المكتبات)، افتح ملف الـ PDF أو اضغط «طباعة المحدد»، وتأكد من اختيار <strong>حجم فعلي 100% (Actual Size)</strong> وإيقاف خيار «رأس وتذييل الصفحة».</li>
+            <li><strong>الطباعة على طابعة باركود حرارية:</strong> اختر مقاس <strong>40×30 مم</strong> أو <strong>50×25 مم</strong> من القائمة بالأعلى ثم اطبع مباشرة.</li>
+            <li><strong>عند تغيّر الأسعار:</strong> يمكنك إخفاء السعر من الملصق بضغطة واحدة (إلغاء علامة «عرض السعر») حتى تظل الملصقات صالحة دائماً دون إعادة طباعة، ويظهر السعر الحقيقي تلقائياً من جهاز الكاشير.</li>
+            <li><strong>حفظ التعديلات:</strong> أي باركود مصنع تعدّله أو صنف يدوي تضيفه يُحفظ في متصفحك تلقائياً ويُدرَج داخل ملف <strong>Excel / CSV</strong> عند التحميل.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-bottom">
+      <span>© 2027 عطارة كنوز الأرض. جميع الحقوق محفوظة.</span>
+      <div class="legal-footer-links">
+        <a href="https://www.dmca.com/site-report/king7mada86.github.io" target="_blank" rel="noopener" class="dmca-verified-badge" title="تقرير الملكية الموثّق على DMCA.com — مالك موثّق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>DMCA • مالك موثّق</span></a>
+        <a href="index.html">الرئيسية</a>
+        <a href="tools.html">كل الأدوات</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- منطقة الطباعة الفعلية -->
+  <div id="printRoot" class="bc-print-root"></div>
+
+  <!-- نافذة تعديل كود الصنف (لباركود المصنع الجاهز) -->
+  <div id="editModal" class="bc-modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="bc-modal">
+      <div class="bc-modal-head">
+        <h3 id="editModalTitle">✏️ تعديل باركود الصنف</h3>
+        <button type="button" class="bc-modal-close" id="editCloseX" aria-label="إغلاق">×</button>
+      </div>
+      <p id="editItemInfo" style="margin:0 0 0.75rem;font-size:0.88rem;color:var(--ink-secondary);"></p>
+      <div class="bc-field">
+        <label for="editBarcodeInput">أدخل باركود المصنع (13 رقماً أو 12 لحساب رقم التدقيق)</label>
+        <input type="text" id="editBarcodeInput" class="bc-input" dir="ltr" inputmode="numeric" maxlength="13" placeholder="مثال: 6223001234567" />
+      </div>
+      <div id="editPreview" class="bc-edit-preview"></div>
+      <div id="editError" class="bc-error"></div>
+      <div class="bc-modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="editRestoreBtn" hidden>↺ استعادة الكود الأصلي</button>
+        <button type="button" class="btn btn-outline btn-sm" id="editCancelBtn">إلغاء</button>
+        <button type="button" class="btn btn-primary btn-sm" id="editSaveBtn">💾 حفظ الكود</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة صنف يدوي غير موجود على الموقع -->
+  <div id="manualModal" class="bc-modal-backdrop no-print" hidden role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
+    <div class="bc-modal">
+      <div class="bc-modal-head">
+        <h3 id="manualModalTitle">➕ إضافة صنف يدوي بالمحل</h3>
+        <button type="button" class="bc-modal-close" id="manualCloseX" aria-label="إغلاق">×</button>
+      </div>
+      <div class="bc-field">
+        <label for="mName">اسم الصنف *</label>
+        <input type="text" id="mName" class="bc-input" placeholder="مثال: شاي العروسة أو عسل جبلي خاص" />
+      </div>
+      <div class="bc-field">
+        <label for="mWeight">الوزن أو الحجم</label>
+        <input type="text" id="mWeight" class="bc-input" placeholder="مثال: 250 جم / عبوة / قطعة" />
+      </div>
+      <div class="bc-field">
+        <label for="mCategory">القسم</label>
+        <select id="mCategory" class="bc-select"></select>
+      </div>
+      <div class="bc-field">
+        <label for="mPrice">السعر (ج.م)</label>
+        <input type="number" id="mPrice" class="bc-input" min="0" step="0.5" placeholder="مثال: 65" />
+      </div>
+      <div class="bc-field">
+        <label for="mBarcode">باركود المصنع (اختياري — اتركه فارغاً للتوليد التلقائي)</label>
+        <input type="text" id="mBarcode" class="bc-input" dir="ltr" inputmode="numeric" maxlength="13" placeholder="اتركه فارغاً لتوليد كود 200..." />
+      </div>
+      <div id="manualError" class="bc-error"></div>
+      <div class="bc-modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="manualCancelBtn">إلغاء</button>
+        <button type="button" class="btn btn-primary btn-sm" id="manualSaveBtn">✅ إضافة وتحديد للطباعة</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="bc-toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=39"></script>
+  <script src="js/barcode.js?v=53"></script>
+</body>
+</html>
